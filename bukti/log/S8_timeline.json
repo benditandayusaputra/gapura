@@ -1,0 +1,59 @@
+{
+  "scenario": "S8",
+  "honeytoken": "DOC-HR-0099",
+  "total_s": 1.002,
+  "target_s": 60,
+  "mttd_s": 0.049,
+  "steps": [
+    {
+      "langkah": "Penyerang membuka honeytoken (gateway mengizinkan)",
+      "waktu": "2026-12-03T01:31:06.470+07:00",
+      "offset_s": 0.0
+    },
+    {
+      "langkah": "svc-hr mencatat akses honeytoken",
+      "waktu": "2026-12-03T01:31:06.470+07:00",
+      "offset_s": 0.0
+    },
+    {
+      "langkah": "Wazuh menyalakan aturan 100100 (level 15)",
+      "waktu": "2026-12-03T01:31:06.519+07:00",
+      "offset_s": 0.049
+    },
+    {
+      "langkah": "SOAR menerima alert",
+      "waktu": "2026-12-03T01:31:07.437+07:00",
+      "offset_s": 0.967
+    },
+    {
+      "langkah": "SOAR mengirim CAEP session-revoked",
+      "waktu": "2026-12-03T01:31:07.453+07:00",
+      "offset_s": 0.983
+    },
+    {
+      "langkah": "Gateway mencabut sesi (CAEP diterima)",
+      "waktu": "2026-12-03T01:31:07.453+07:00",
+      "offset_s": 0.983
+    },
+    {
+      "langkah": "Keycloak me-logout semua sesi Dimas",
+      "waktu": "2026-12-03T01:31:07.470+07:00",
+      "offset_s": 1.0
+    },
+    {
+      "langkah": "Permintaan penyerang berikutnya DITOLAK 401",
+      "waktu": "2026-12-03T01:31:07.472+07:00",
+      "offset_s": 1.002
+    },
+    {
+      "langkah": "Akun Dimas dikarantina",
+      "waktu": "2026-12-03T01:31:07.497+07:00",
+      "offset_s": 1.027
+    },
+    {
+      "langkah": "Langkah respons dicatat ke ledger (blok #49, ML-DSA-65)",
+      "waktu": "2026-12-03T01:31:07.614+07:00",
+      "offset_s": 1.144
+    }
+  ]
+}

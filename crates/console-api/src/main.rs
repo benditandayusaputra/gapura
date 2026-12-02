@@ -105,6 +105,8 @@ async fn main() -> Result<()> {
         .route("/api/env", get(env_info))
         .route("/api/sim/{service}/{action}", post(sim))
         .route("/api/reset", post(reset))
+        .route("/api/observe", post(observe))
+        .route("/api/quarantine/release", post(release))
         .route("/api/me", get(me))
         .layer(axum::middleware::from_fn_with_state(app.clone(), require_assertion));
     let web = PathBuf::from(env("WEB_DIR", "/srv/web"));
@@ -276,9 +278,11 @@ async fn sim(State(a): State<A>, Path((service, action)): Path<(String, String)>
         (s, "resume") if s.starts_with("svc-") => "/sim/heartbeat/resume",
         ("svc-order", "lateral") => "/sim/lateral",
         ("svc-order", "rls-probe") => "/sim/rls-probe",
+        ("ledger", "tamper") => "/sim/tamper",
         _ => return (StatusCode::NOT_FOUND, "aksi simulasi tidak dikenal").into_response(),
     };
-    let mut rb = a.mtls.post(format!("https://{service}:9444{path}"));
+    let port = if service == "ledger" { 8443 } else { 9444 };
+    let mut rb = a.mtls.post(format!("https://{service}:{port}{path}"));
     if let Some(s) = h.get(common::ident::H_SCENARIO) {
         rb = rb.header(common::ident::H_SCENARIO, s);
     }
@@ -319,6 +323,22 @@ async fn reset(State(a): State<A>) -> Json<Value> {
     a.runs.lock().unwrap().clear();
     a.emitter.emit(json!({"class":"system","activity":"reset","detail":"Ruang Kendali dikembalikan ke kondisi awal demo"}));
     Json(json!({"gateway": gw, "soar": soar, "ledger": ledger}))
+}
+
+/// Observations reported by the attacker container (z1): what it could and could not reach.
+async fn observe(State(a): State<A>, Json(mut b): Json<Value>) -> Json<Value> {
+    if let Some(o) = b.as_object_mut() {
+        o.insert("source".into(), json!("redteam"));
+        o.entry("class").or_insert(json!("system"));
+        o.entry("activity").or_insert(json!("redteam_observation"));
+    }
+    a.emitter.emit(b);
+    Json(json!({"recorded": true}))
+}
+
+async fn release(State(a): State<A>, Json(b): Json<Value>) -> Json<Value> {
+    let r = a.plain.post(format!("{}/internal/release", a.gateway)).json(&b).send().await;
+    Json(json!({"status": r.map(|r| r.status().as_u16()).unwrap_or(0)}))
 }
 
 // ---------------------------------------------------------------- recordings / replay

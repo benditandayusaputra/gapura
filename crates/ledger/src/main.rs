@@ -45,6 +45,7 @@ async fn main() -> Result<()> {
         .route("/verify", get(verify))
         .route("/info", get(info))
         .route("/reset", post(reset))
+        .route("/sim/tamper", post(sim_tamper))
         .route("/healthz", get(|| async { "ok" }))
         .with_state(st);
     let cfg = tls::mtls_server_config(svid, &ca)?;
@@ -117,4 +118,19 @@ async fn info(State(s): State<S>) -> Json<Value> {
 async fn reset(State(s): State<S>) -> Json<Value> {
     let _ = s.ledger.lock().unwrap().reset();
     Json(json!({"reset": true}))
+}
+
+/// Simulation control (S10): an attacker with host access edits one block directly in SQLite.
+async fn sim_tamper(State(s): State<S>, body: String) -> Response {
+    let seq = serde_json::from_str::<Value>(&body).ok().and_then(|v| v["seq"].as_i64());
+    let r = s.ledger.lock().unwrap().tamper(seq);
+    match r {
+        Ok(n) => {
+            s.emitter.emit(json!({"class":"system","activity":"ledger_tampered","simulated": true,"severity":"high",
+                "scenario":"S10","ledger": {"seq": n},
+                "detail": format!("simulasi penyerang: blok #{n} diubah langsung di SQLite (deny menjadi allow), tanpa tanda tangan ulang")}));
+            Json(json!({"tampered": n})).into_response()
+        }
+        Err(e) => (StatusCode::CONFLICT, Json(json!({"error": e.to_string()}))).into_response(),
+    }
 }

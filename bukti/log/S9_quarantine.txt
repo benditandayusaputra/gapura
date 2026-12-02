@@ -1,0 +1,24 @@
+# 2026-12-02 18:25:23 WIB
+heartbeat hilang: 2026-12-03T01:25:19.403+07:00 (heartbeat svc-hr hilang 15.9 detik (batas 15 detik))
+Wazuh 100140: 2026-12-03T01:25:19.456+07:00
+karantina: 2026-12-03T01:25:20.379+07:00
+GET /documents -> 503 svc-hr dikarantina oleh SOAR sejak 2026-12-03T01:25:20.379+07:00.
+
+# 2026-12-02 18:28:25 WIB
+heartbeat hilang: 2026-12-03T01:28:18.509+07:00 (heartbeat svc-hr hilang 15.0 detik (batas 15 detik))
+Wazuh 100140: 2026-12-03T01:28:18.570+07:00
+karantina: 2026-12-03T01:28:19.567+07:00
+GET /documents -> 503 svc-hr dikarantina oleh SOAR sejak 2026-12-03T01:28:19.567+07:00.
+
+# 2026-12-02 18:29:59 WIB
+heartbeat hilang: 2026-12-03T01:29:53.591+07:00 (heartbeat svc-hr hilang 15.1 detik (batas 15 detik))
+Wazuh 100140: 2026-12-03T01:29:53.651+07:00
+karantina: 2026-12-03T01:29:54.349+07:00
+GET /documents -> 503 svc-hr dikarantina oleh SOAR sejak 2026-12-03T01:29:54.349+07:00.
+
+# 2026-12-02 18:31:33 WIB
+heartbeat hilang: 2026-12-03T01:31:28.720+07:00 (heartbeat svc-hr hilang 15.2 detik (batas 15 detik))
+Wazuh 100140: 2026-12-03T01:31:28.773+07:00
+karantina: 2026-12-03T01:31:29.233+07:00
+GET /documents -> 503 svc-hr dikarantina oleh SOAR sejak 2026-12-03T01:31:29.233+07:00.
+

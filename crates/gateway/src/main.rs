@@ -548,6 +548,18 @@ async fn pipeline(
     gw.risk.note_key(&user, &proof_key);
     t = rec.lap(gw, "dpop", t);
 
+    // A quarantined service is not contacted at all (not even for PIP lookups).
+    let early_service = if console { "console-api" } else { service_for_path(parts.uri.path()) };
+    if let Some(q) = gw.quarantined.get(early_service) {
+        rec.set("decision", json!("deny"));
+        rec.set("reason", json!("service_quarantined"));
+        rec.set("policy", json!(["soar: layanan dikarantina"]));
+        rec.set("resource", json!({"type": "Service", "id": early_service}));
+        let since = q.get("time").and_then(Value::as_str).unwrap_or("").to_string();
+        return json_resp(StatusCode::SERVICE_UNAVAILABLE, json!({"error":"quarantined",
+            "message": format!("{early_service} dikarantina oleh SOAR sejak {since}.")}), extra);
+    }
+
     // Resolve target (route + PIP attributes).
     let body = match axum::body::to_bytes(body, 1 << 20).await {
         Ok(b) => b,
@@ -610,6 +622,11 @@ async fn pipeline(
         json!({"region": claims.region.clone().unwrap_or_default(), "department": claims.department.clone().unwrap_or_default()})
     };
     let roles = claims.roles();
+    // Display-only attributes (title) are not part of the Cedar schema.
+    let mut cedar_attrs = target.attrs.clone();
+    if let Some(o) = cedar_attrs.as_object_mut() {
+        o.remove("title");
+    }
     let verdict = gw.pdp.decide(&Ask {
         principal_type: claims.principal_type(),
         principal_id: &user,
@@ -618,7 +635,7 @@ async fn pipeline(
         action: &target.action,
         resource_type: target.rtype,
         resource_id: &target.rid,
-        resource_attrs: target.attrs.clone(),
+        resource_attrs: cedar_attrs,
         context: ctx,
     });
     t = rec.lap(gw, "cedar", t);
@@ -664,13 +681,6 @@ async fn pipeline(
     }
 
     // 9. forward over hybrid mTLS with a signed identity assertion
-    if let Some(q) = gw.quarantined.get(target.service) {
-        rec.set("decision", json!("deny"));
-        rec.set("reason", json!("service_quarantined"));
-        let since = q.get("time").and_then(Value::as_str).unwrap_or("").to_string();
-        return json_resp(StatusCode::SERVICE_UNAVAILABLE, json!({"error":"quarantined",
-            "message": format!("{} dikarantina oleh SOAR sejak {since}.", target.service)}), extra);
-    }
     let assertion = Assertion {
         sub: principal.clone(),
         user: user.clone(),
@@ -740,6 +750,15 @@ impl Gw {
             self.meta.insert(key, v.clone());
         }
         Some(v)
+    }
+}
+
+fn service_for_path(path: &str) -> &'static str {
+    match path.trim_start_matches('/').split('/').next().unwrap_or("") {
+        "orders" => "svc-order",
+        "customers" | "approvals" => "svc-customer",
+        "documents" => "svc-hr",
+        _ => "",
     }
 }
 

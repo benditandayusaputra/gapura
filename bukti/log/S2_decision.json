@@ -333,3 +333,204 @@
   "trace_id": "84b8bc49e385453eb586affcd3ce2794"
 }
 
+# 2026-12-02 18:27:14 WIB
+{
+  "action": "order:read",
+  "activity": "decide",
+  "actor": {
+    "dpop_jkt": "l-TdsSb8z4LL_HqGLbil-O1UMpBBcEQi5MGQTOGgbUg",
+    "ip": "172.30.1.66",
+    "principal": "Customer::\"sari\"",
+    "roles": [
+      "customer"
+    ],
+    "session": "xfzscQB04CV_px_jeK1pRhMh",
+    "user": "sari"
+  },
+  "class": "authorization",
+  "decision": "allow",
+  "http": {
+    "host": "api.gapura.localhost",
+    "method": "GET",
+    "path": "/orders"
+  },
+  "ingested_at": "2026-12-03T01:27:13.597+07:00",
+  "latency_us": {
+    "cedar": 364,
+    "dpop": 122,
+    "jwt": 138,
+    "pip": 8,
+    "risk": 5,
+    "tls": 0,
+    "total": 2977,
+    "upstream": 2301
+  },
+  "policy": [
+    "customer-own-orders"
+  ],
+  "resource": {
+    "id": "own:sari",
+    "owner": "Customer::\"sari\"",
+    "type": "Order"
+  },
+  "risk": {
+    "band": "allow",
+    "behavior": 20,
+    "device": 20,
+    "identity": 40,
+    "r": 22,
+    "threat": 0,
+    "weights": [
+      0.3,
+      0.25,
+      0.25,
+      0.2
+    ]
+  },
+  "scenario": "S2",
+  "severity": "info",
+  "simulated": false,
+  "source": "gateway",
+  "status": 200,
+  "time": "2026-12-03T01:27:13.567+07:00",
+  "tls": {
+    "group": "X25519MLKEM768",
+    "version": "TLSv1.3"
+  },
+  "trace_id": "4b251e83bb37480e9ed108ac9536ceaa"
+}
+
+# 2026-12-02 18:28:53 WIB
+{
+  "action": "order:read",
+  "activity": "decide",
+  "actor": {
+    "dpop_jkt": "IYTnOofwpJBa9gHNsRz7_TGaOfbfsl0fWVjkHDwmyWg",
+    "ip": "172.30.1.66",
+    "principal": "Customer::\"sari\"",
+    "roles": [
+      "customer"
+    ],
+    "session": "tmchttWr-avzuRwUo09cBQAb",
+    "user": "sari"
+  },
+  "class": "authorization",
+  "decision": "allow",
+  "http": {
+    "host": "api.gapura.localhost",
+    "method": "GET",
+    "path": "/orders"
+  },
+  "ingested_at": "2026-12-03T01:28:53.022+07:00",
+  "latency_us": {
+    "cedar": 594,
+    "dpop": 176,
+    "jwt": 197,
+    "pip": 12,
+    "risk": 8,
+    "tls": 0,
+    "total": 4138,
+    "upstream": 3110
+  },
+  "policy": [
+    "customer-own-orders"
+  ],
+  "resource": {
+    "id": "own:sari",
+    "owner": "Customer::\"sari\"",
+    "type": "Order"
+  },
+  "risk": {
+    "band": "allow",
+    "behavior": 20,
+    "device": 20,
+    "identity": 40,
+    "r": 22,
+    "threat": 0,
+    "weights": [
+      0.3,
+      0.25,
+      0.25,
+      0.2
+    ]
+  },
+  "scenario": "S2",
+  "severity": "info",
+  "simulated": false,
+  "source": "gateway",
+  "status": 200,
+  "time": "2026-12-03T01:28:52.996+07:00",
+  "tls": {
+    "group": "X25519MLKEM768",
+    "version": "TLSv1.3"
+  },
+  "trace_id": "b292059f98c9494d95a3b0db88275ae3"
+}
+
+# 2026-12-02 18:30:26 WIB
+{
+  "action": "order:read",
+  "activity": "decide",
+  "actor": {
+    "dpop_jkt": "LTg1xSPRtS2LuxWlqePFMupeMC6BngYVd-5MSudR9gY",
+    "ip": "172.30.1.66",
+    "principal": "Customer::\"sari\"",
+    "roles": [
+      "customer"
+    ],
+    "session": "hUM574OnIkTq0PUeLsp5THCX",
+    "user": "sari"
+  },
+  "class": "authorization",
+  "decision": "allow",
+  "http": {
+    "host": "api.gapura.localhost",
+    "method": "GET",
+    "path": "/orders"
+  },
+  "ingested_at": "2026-12-03T01:30:25.630+07:00",
+  "latency_us": {
+    "cedar": 303,
+    "dpop": 140,
+    "jwt": 190,
+    "pip": 9,
+    "risk": 5,
+    "tls": 0,
+    "total": 3167,
+    "upstream": 2487
+  },
+  "policy": [
+    "customer-own-orders"
+  ],
+  "resource": {
+    "id": "own:sari",
+    "owner": "Customer::\"sari\"",
+    "type": "Order"
+  },
+  "risk": {
+    "band": "allow",
+    "behavior": 20,
+    "device": 20,
+    "identity": 40,
+    "r": 22,
+    "threat": 0,
+    "weights": [
+      0.3,
+      0.25,
+      0.25,
+      0.2
+    ]
+  },
+  "scenario": "S2",
+  "severity": "info",
+  "simulated": false,
+  "source": "gateway",
+  "status": 200,
+  "time": "2026-12-03T01:30:25.597+07:00",
+  "tls": {
+    "group": "X25519MLKEM768",
+    "version": "TLSv1.3"
+  },
+  "trace_id": "9d7a19b30d26480bb7b4d7da08c72065"
+}
+
