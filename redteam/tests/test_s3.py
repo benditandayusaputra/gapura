@@ -11,6 +11,7 @@ def test_s3_rpid_mismatch_rejected(soc, evidence):
     try:
         cdp, aid = gapura.virtual_authenticator(ctx, page, "sari")
         page.goto("https://phish.localhost/")
+        page.wait_for_selector("text=SIMULASI PHISHING", timeout=15000)  # SPA must finish loading first
         assert page.locator("text=SIMULASI PHISHING").first.is_visible()
         before = [c["signCount"] for c in cdp.send("WebAuthn.getCredentials", {"authenticatorId": aid})["credentials"]]
         page.click("[data-testid=phish-login]")
