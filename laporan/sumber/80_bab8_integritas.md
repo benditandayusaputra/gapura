@@ -30,3 +30,7 @@ sha256sum -c MANIFEST.sha256
 ```
 
 Perubahan satu bit pada berkas bukti mana pun membuat `sha256sum -c` gagal pada berkas tersebut; perubahan pada manifest membuat tanda tangan tidak valid.
+
+![Gambar 8.1 Hasil just verifikasi-bukti: 199 berkas cocok, tanda tangan ML-DSA-65 valid menurut gapura-ledger dan OpenSSL 3.5](bukti/ss/SS-31_verifikasi_bukti.png){width=15.5cm}
+
+Gambar 8.1 dirender dari keluaran asli `just verifikasi-bukti` setelah manifest terakhir ditandatangani. Kedua implementasi menyatakan tanda tangan valid, dan semua 199 berkas yang tercantum cocok dengan *hash*-nya.

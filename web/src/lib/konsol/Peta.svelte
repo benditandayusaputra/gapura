@@ -234,7 +234,7 @@
     {#if feed.length === 0}
       <p class="empty">Belum ada event. Jalankan skenario dari Mode Juri atau nyalakan generator trafik di Sinyal.</p>
     {:else}
-      <ol>
+      <ol tabindex="0" aria-label="Daftar keputusan terbaru">
         {#each feed as e, i (e.trace_id + i)}
           <li>
             <span class="t mono">{clockMs(e.time)}</span>

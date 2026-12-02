@@ -1,0 +1,218 @@
+[
+  {
+    "ss": "SS-09",
+    "file": "SS-09_niaga_pesanan_saya.png",
+    "time": "2026-12-03 04:32:55",
+    "ok": true
+  },
+  {
+    "ss": "SS-12",
+    "file": "SS-12_niaga_akses_ditolak.png",
+    "time": "2026-12-03 04:32:58",
+    "ok": true
+  },
+  {
+    "ss": "SS-11",
+    "file": "SS-11_phishing_securityerror.png",
+    "time": "2026-12-03 04:33:01",
+    "ok": true
+  },
+  {
+    "ss": "SS-17",
+    "file": "SS-17_niaga_stepup.png",
+    "time": "2026-12-03 04:33:17",
+    "ok": true
+  },
+  {
+    "ss": "SS-16",
+    "file": "SS-16_sinyal_pita_stepup.png",
+    "time": "2026-12-03 04:33:20",
+    "ok": true
+  },
+  {
+    "ss": "SS-01",
+    "file": "SS-01_peta_trafik.png",
+    "time": "2026-12-03 04:33:50",
+    "ok": true
+  },
+  {
+    "scenario": "S1",
+    "status": "passed",
+    "duration_ms": 5159,
+    "summary": "2 passed in 4.21s"
+  },
+  {
+    "ss": "SS-S1",
+    "file": "SS-S1_juri_S1.png",
+    "time": "2026-12-03 04:34:10",
+    "ok": true
+  },
+  {
+    "scenario": "S2",
+    "status": "passed",
+    "duration_ms": 7347,
+    "summary": "1 passed in 4.07s"
+  },
+  {
+    "ss": "SS-S2",
+    "file": "SS-S2_juri_S2.png",
+    "time": "2026-12-03 04:34:24",
+    "ok": true
+  },
+  {
+    "ss": "SS-10",
+    "file": "SS-10_keputusan_S2_rinci.png",
+    "time": "2026-12-03 04:34:29",
+    "ok": true
+  },
+  {
+    "scenario": "S3",
+    "status": "passed",
+    "duration_ms": 4785,
+    "summary": "1 passed in 3.65s"
+  },
+  {
+    "ss": "SS-S3",
+    "file": "SS-S3_juri_S3.png",
+    "time": "2026-12-03 04:34:43",
+    "ok": true
+  },
+  {
+    "scenario": "S4",
+    "status": "passed",
+    "duration_ms": 15947,
+    "summary": "3 passed in 12.49s"
+  },
+  {
+    "ss": "SS-13",
+    "file": "SS-13_juri_S4.png",
+    "time": "2026-12-03 04:35:08",
+    "ok": true
+  },
+  {
+    "scenario": "S5",
+    "status": "passed",
+    "duration_ms": 11850,
+    "summary": "1 passed in 8.50s"
+  },
+  {
+    "ss": "SS-14",
+    "file": "SS-14_juri_S5.png",
+    "time": "2026-12-03 04:35:28",
+    "ok": true
+  },
+  {
+    "ss": "SS-15",
+    "file": "SS-15_wazuh_100110.png",
+    "time": "2026-12-03 04:35:51",
+    "ok": true
+  },
+  {
+    "scenario": "S6",
+    "status": "passed",
+    "duration_ms": 13914,
+    "summary": "1 passed in 12.51s"
+  },
+  {
+    "ss": "SS-19",
+    "file": "SS-19_juri_S6_ditolak_caep.png",
+    "time": "2026-12-03 04:36:15",
+    "ok": true
+  },
+  {
+    "ss": "SS-18",
+    "file": "SS-18_keputusan_S6_baca_saja.png",
+    "time": "2026-12-03 04:36:19",
+    "ok": true
+  },
+  {
+    "scenario": "S7",
+    "status": "passed",
+    "duration_ms": 26364,
+    "summary": "2 passed in 23.05s"
+  },
+  {
+    "ss": "SS-20",
+    "file": "SS-20_juri_S7.png",
+    "time": "2026-12-03 04:36:53",
+    "ok": true
+  },
+  {
+    "scenario": "S8",
+    "status": "passed",
+    "duration_ms": 9477,
+    "summary": "1 passed in 8.36s"
+  },
+  {
+    "ss": "SS-21",
+    "file": "SS-21_juri_S8_timeline.png",
+    "time": "2026-12-03 04:37:12",
+    "ok": true
+  },
+  {
+    "ss": "SS-22",
+    "file": "SS-22_insiden_S8.png",
+    "time": "2026-12-03 04:37:15",
+    "ok": true
+  },
+  {
+    "ss": "SS-23",
+    "file": "SS-23_wazuh_100100.png",
+    "time": "2026-12-03 04:37:37",
+    "ok": true
+  },
+  {
+    "ss": "SS-24",
+    "file": "SS-24_keycloak_sesi_dimas.png",
+    "time": "2026-12-03 04:37:57",
+    "ok": true
+  },
+  {
+    "ss": "SS-25",
+    "file": "SS-25_peta_svc_hr_dikarantina.png",
+    "time": "2026-12-03 04:38:19",
+    "ok": true
+  },
+  {
+    "scenario": "S9",
+    "status": "passed",
+    "duration_ms": 26723,
+    "summary": "1 passed in 23.44s"
+  },
+  {
+    "ss": "SS-S9",
+    "file": "SS-S9_juri_S9.png",
+    "time": "2026-12-03 04:39:20",
+    "ok": true
+  },
+  {
+    "ss": "SS-26",
+    "file": "SS-26_ledger_valid.png",
+    "time": "2026-12-03 04:39:25",
+    "ok": true
+  },
+  {
+    "scenario": "S10",
+    "status": "passed",
+    "duration_ms": 16655,
+    "summary": "1 passed in 13.52s"
+  },
+  {
+    "ss": "SS-S10",
+    "file": "SS-S10_juri_S10.png",
+    "time": "2026-12-03 04:39:49",
+    "ok": true
+  },
+  {
+    "ss": "SS-27",
+    "file": "SS-27_ledger_dirusak.png",
+    "time": "2026-12-03 04:39:54",
+    "ok": true
+  },
+  {
+    "ss": "SS-29",
+    "file": "SS-29_kinerja.png",
+    "time": "2026-12-03 04:39:57",
+    "ok": true
+  }
+]

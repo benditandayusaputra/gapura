@@ -1,0 +1,42 @@
+# 2026-12-02 21:34:53 WIB
+ORD-2026-00107 owner=Customer::"budi" -> 403 customer-own-orders (tidak cocok) R=21 B=16
+ORD-2026-00108 owner=Customer::"budi" -> 403 customer-own-orders (tidak cocok) R=25 B=31
+ORD-2026-00113 owner=Customer::"CUS-00170" -> 403 customer-own-orders (tidak cocok) R=28 B=46
+ORD-2026-00120 owner=Customer::"CUS-00261" -> 403 customer-own-orders (tidak cocok) R=32 B=60
+
+# 2026-12-02 21:41:50 WIB
+ORD-2026-00107 owner=Customer::"budi" -> 403 customer-own-orders (tidak cocok) R=22 B=19
+ORD-2026-00108 owner=Customer::"budi" -> 403 customer-own-orders (tidak cocok) R=26 B=34
+ORD-2026-00113 owner=Customer::"CUS-00170" -> 403 customer-own-orders (tidak cocok) R=29 B=49
+ORD-2026-00120 owner=Customer::"CUS-00261" -> 403 customer-own-orders (tidak cocok) R=33 B=63
+
+# 2026-12-02 21:43:38 WIB
+ORD-2026-00107 owner=Customer::"budi" -> 403 customer-own-orders (tidak cocok) R=22 B=19
+ORD-2026-00108 owner=Customer::"budi" -> 403 customer-own-orders (tidak cocok) R=26 B=34
+ORD-2026-00113 owner=Customer::"CUS-00170" -> 403 customer-own-orders (tidak cocok) R=29 B=49
+ORD-2026-00120 owner=Customer::"CUS-00261" -> 403 customer-own-orders (tidak cocok) R=33 B=63
+
+# 2026-12-02 21:45:36 WIB
+ORD-2026-00107 owner=Customer::"budi" -> 403 customer-own-orders (tidak cocok) R=22 B=19
+ORD-2026-00108 owner=Customer::"budi" -> 403 customer-own-orders (tidak cocok) R=26 B=34
+ORD-2026-00113 owner=Customer::"CUS-00170" -> 403 customer-own-orders (tidak cocok) R=29 B=49
+ORD-2026-00120 owner=Customer::"CUS-00261" -> 403 customer-own-orders (tidak cocok) R=33 B=63
+
+# 2026-12-02 21:48:25 WIB
+ORD-2026-00107 owner=Customer::"budi" -> 403 customer-own-orders (tidak cocok) R=22 B=19
+ORD-2026-00108 owner=Customer::"budi" -> 403 customer-own-orders (tidak cocok) R=26 B=34
+ORD-2026-00113 owner=Customer::"CUS-00170" -> 403 customer-own-orders (tidak cocok) R=29 B=49
+ORD-2026-00120 owner=Customer::"CUS-00261" -> 403 customer-own-orders (tidak cocok) R=33 B=63
+
+# 2026-12-02 21:50:19 WIB
+ORD-2026-00107 owner=Customer::"budi" -> 403 customer-own-orders (tidak cocok) R=22 B=19
+ORD-2026-00108 owner=Customer::"budi" -> 403 customer-own-orders (tidak cocok) R=26 B=34
+ORD-2026-00113 owner=Customer::"CUS-00170" -> 403 customer-own-orders (tidak cocok) R=29 B=49
+ORD-2026-00120 owner=Customer::"CUS-00261" -> 403 customer-own-orders (tidak cocok) R=33 B=63
+
+# 2026-12-02 21:52:18 WIB
+ORD-2026-00107 owner=Customer::"budi" -> 403 customer-own-orders (tidak cocok) R=22 B=19
+ORD-2026-00108 owner=Customer::"budi" -> 403 customer-own-orders (tidak cocok) R=26 B=34
+ORD-2026-00113 owner=Customer::"CUS-00170" -> 403 customer-own-orders (tidak cocok) R=29 B=49
+ORD-2026-00120 owner=Customer::"CUS-00261" -> 403 customer-own-orders (tidak cocok) R=33 B=63
+

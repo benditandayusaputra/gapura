@@ -1,0 +1,42 @@
+# 2026-12-02 21:39:13 WIB
+heartbeat hilang: 2026-12-03T04:39:04.894+07:00 (heartbeat svc-hr hilang 15.9 detik (batas 15 detik))
+Wazuh 100140: 2026-12-03T04:39:04.956+07:00
+karantina: 2026-12-03T04:39:06.527+07:00
+GET /documents -> 503 svc-hr dikarantina oleh SOAR sejak 2026-12-03T04:39:06.527+07:00.
+
+# 2026-12-02 21:42:53 WIB
+heartbeat hilang: 2026-12-03T04:42:46.430+07:00 (heartbeat svc-hr hilang 15.1 detik (batas 15 detik))
+Wazuh 100140: 2026-12-03T04:42:46.484+07:00
+karantina: 2026-12-03T04:42:49.864+07:00
+GET /documents -> 503 svc-hr dikarantina oleh SOAR sejak 2026-12-03T04:42:49.864+07:00.
+
+# 2026-12-02 21:44:48 WIB
+heartbeat hilang: 2026-12-03T04:44:44.840+07:00 (heartbeat svc-hr hilang 15.2 detik (batas 15 detik))
+Wazuh 100140: 2026-12-03T04:44:44.900+07:00
+karantina: 2026-12-03T04:44:45.892+07:00
+GET /documents -> 503 svc-hr dikarantina oleh SOAR sejak 2026-12-03T04:44:45.892+07:00.
+
+# 2026-12-02 21:46:38 WIB
+heartbeat hilang: 2026-12-03T04:46:31.154+07:00 (heartbeat svc-hr hilang 15.2 detik (batas 15 detik))
+Wazuh 100140: 2026-12-03T04:46:31.207+07:00
+karantina: 2026-12-03T04:46:33.899+07:00
+GET /documents -> 503 svc-hr dikarantina oleh SOAR sejak 2026-12-03T04:46:33.899+07:00.
+
+# 2026-12-02 21:49:31 WIB
+heartbeat hilang: 2026-12-03T04:49:28.817+07:00 (heartbeat svc-hr hilang 15.4 detik (batas 15 detik))
+Wazuh 100140: 2026-12-03T04:49:28.877+07:00
+karantina: 2026-12-03T04:49:30.068+07:00
+GET /documents -> 503 svc-hr dikarantina oleh SOAR sejak 2026-12-03T04:49:30.068+07:00.
+
+# 2026-12-02 21:51:30 WIB
+heartbeat hilang: 2026-12-03T04:51:27.250+07:00 (heartbeat svc-hr hilang 15.5 detik (batas 15 detik))
+Wazuh 100140: 2026-12-03T04:51:27.303+07:00
+karantina: 2026-12-03T04:51:28.285+07:00
+GET /documents -> 503 svc-hr dikarantina oleh SOAR sejak 2026-12-03T04:51:28.285+07:00.
+
+# 2026-12-02 21:53:26 WIB
+heartbeat hilang: 2026-12-03T04:53:18.585+07:00 (heartbeat svc-hr hilang 15.6 detik (batas 15 detik))
+Wazuh 100140: 2026-12-03T04:53:18.638+07:00
+karantina: 2026-12-03T04:53:19.418+07:00
+GET /documents -> 503 svc-hr dikarantina oleh SOAR sejak 2026-12-03T04:53:19.418+07:00.
+

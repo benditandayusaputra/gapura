@@ -1,0 +1,56 @@
+[
+  {
+    "screen": "konsol/",
+    "violations": [],
+    "serious_or_critical": 0,
+    "passes": 38
+  },
+  {
+    "screen": "konsol/juri",
+    "violations": [],
+    "serious_or_critical": 0,
+    "passes": 39
+  },
+  {
+    "screen": "konsol/keputusan",
+    "violations": [],
+    "serious_or_critical": 0,
+    "passes": 44
+  },
+  {
+    "screen": "konsol/insiden",
+    "violations": [],
+    "serious_or_critical": 0,
+    "passes": 39
+  },
+  {
+    "screen": "konsol/kinerja",
+    "violations": [],
+    "serious_or_critical": 0,
+    "passes": 40
+  },
+  {
+    "screen": "konsol/ledger",
+    "violations": [],
+    "serious_or_critical": 0,
+    "passes": 38
+  },
+  {
+    "screen": "konsol/sinyal",
+    "violations": [],
+    "serious_or_critical": 0,
+    "passes": 45
+  },
+  {
+    "screen": "niaga/pesanan",
+    "violations": [],
+    "serious_or_critical": 0,
+    "passes": 32
+  },
+  {
+    "screen": "niaga/pesanan/ORD-2026-00107",
+    "violations": [],
+    "serious_or_critical": 0,
+    "passes": 28
+  }
+]

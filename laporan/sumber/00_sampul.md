@@ -19,7 +19,7 @@ IT System Architecture Competition DEFORKA FEST 2026, Subtema 3 Zero Trust Secur
 :::
 
 ::: {custom-style="Subtitle"}
-Tanggal uji: @TANGGAL_UJI@
+Tanggal uji: 3 Desember 2026
 :::
 
 ```{=openxml}

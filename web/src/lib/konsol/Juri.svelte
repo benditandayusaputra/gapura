@@ -178,7 +178,7 @@
     {#if rows.length === 0}
       <p class="empty">{cur?.status === 'running' ? 'Menunggu event pertama.' : 'Belum ada event untuk skenario ini. Tekan Jalankan.'}</p>
     {:else}
-      <ol class="steps">
+      <ol class="steps" tabindex="0" aria-label="Langkah skenario">
         {#each rows as r, i (i)}
           <li>
             <span class="n mono">{i + 1}</span>
@@ -193,7 +193,7 @@
 
   <aside class="panel facts" aria-label="Bukti langsung">
     <header class="ph"><h2>Bukti langsung</h2></header>
-    <dl>
+    <dl tabindex="0">
       <dt>Hasil tes</dt>
       <dd>{#if cur?.result}{cur.status === 'passed' ? 'LULUS' : 'GAGAL'} <span class="mono">{cur.result.summary}</span>{:else}-{/if}</dd>
       <dt>Mulai</dt>

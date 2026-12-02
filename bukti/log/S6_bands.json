@@ -1,0 +1,658 @@
+# 2026-12-02 21:36:08 WIB
+[
+  {
+    "langkah": "1 ekspor dari perangkat terkelola",
+    "http": 200,
+    "keputusan": "allow",
+    "R": 17,
+    "I": 40,
+    "P": 0,
+    "B": 20,
+    "A": 0,
+    "kebijakan": [
+      "analyst-export"
+    ],
+    "waktu": "2026-12-03T04:36:00.774+07:00"
+  },
+  {
+    "langkah": "3 IP masuk daftar IOC, ekspor",
+    "http": 401,
+    "keputusan": "step_up",
+    "R": 55,
+    "I": 40,
+    "P": 80,
+    "B": 20,
+    "A": 90,
+    "kebijakan": [
+      "step-up-band"
+    ],
+    "waktu": "2026-12-03T04:36:01.297+07:00"
+  },
+  {
+    "langkah": "4 setelah step-up passkey, ekspor",
+    "http": 200,
+    "keputusan": "allow",
+    "R": 55,
+    "I": 40,
+    "P": 80,
+    "B": 20,
+    "A": 90,
+    "kebijakan": [
+      "analyst-export"
+    ],
+    "waktu": "2026-12-03T04:36:03.041+07:00"
+  },
+  {
+    "langkah": "5 kunci baru dan enumerasi, ekspor",
+    "http": 403,
+    "keputusan": "read_only",
+    "R": 65,
+    "I": 40,
+    "P": 80,
+    "B": 59,
+    "A": 90,
+    "kebijakan": [
+      "read-only-band"
+    ],
+    "waktu": "2026-12-03T04:36:05.504+07:00"
+  },
+  {
+    "langkah": "5 baca data pelanggan",
+    "http": 200,
+    "keputusan": "allow",
+    "R": 65,
+    "I": 40,
+    "P": 80,
+    "B": 59,
+    "A": 90,
+    "kebijakan": [
+      "analyst-read-customers"
+    ],
+    "waktu": "2026-12-03T04:36:06.020+07:00"
+  },
+  {
+    "langkah": "6 setelah token dicoba kunci lain, baca",
+    "http": 403,
+    "keputusan": "deny",
+    "R": 83,
+    "I": 100,
+    "P": 80,
+    "B": 59,
+    "A": 90,
+    "kebijakan": [
+      "deny-high-risk"
+    ],
+    "waktu": "2026-12-03T04:36:06.536+07:00"
+  },
+  {
+    "langkah": "6 sesi dicabut lewat CAEP",
+    "http": 401,
+    "keputusan": "session_revoked",
+    "waktu": "2026-12-03T04:36:07.701+07:00"
+  }
+]
+
+# 2026-12-02 21:42:01 WIB
+[
+  {
+    "langkah": "1 ekspor dari perangkat terkelola",
+    "http": 200,
+    "keputusan": "allow",
+    "R": 8,
+    "I": 10,
+    "P": 0,
+    "B": 20,
+    "A": 0,
+    "kebijakan": [
+      "analyst-export"
+    ],
+    "waktu": "2026-12-03T04:41:55.530+07:00"
+  },
+  {
+    "langkah": "3 IP masuk daftar IOC, ekspor",
+    "http": 401,
+    "keputusan": "step_up",
+    "R": 46,
+    "I": 10,
+    "P": 80,
+    "B": 20,
+    "A": 90,
+    "kebijakan": [
+      "step-up-band"
+    ],
+    "waktu": "2026-12-03T04:41:56.047+07:00"
+  },
+  {
+    "langkah": "4 setelah step-up passkey, ekspor",
+    "http": 200,
+    "keputusan": "allow",
+    "R": 46,
+    "I": 10,
+    "P": 80,
+    "B": 20,
+    "A": 90,
+    "kebijakan": [
+      "analyst-export"
+    ],
+    "waktu": "2026-12-03T04:41:57.710+07:00"
+  },
+  {
+    "langkah": "5 kunci baru dan enumerasi, ekspor",
+    "http": 403,
+    "keputusan": "read_only",
+    "R": 70,
+    "I": 40,
+    "P": 80,
+    "B": 79,
+    "A": 90,
+    "kebijakan": [
+      "read-only-band"
+    ],
+    "waktu": "2026-12-03T04:41:59.774+07:00"
+  },
+  {
+    "langkah": "5 baca data pelanggan",
+    "http": 200,
+    "keputusan": "allow",
+    "R": 70,
+    "I": 40,
+    "P": 80,
+    "B": 79,
+    "A": 90,
+    "kebijakan": [
+      "analyst-read-customers"
+    ],
+    "waktu": "2026-12-03T04:42:00.286+07:00"
+  },
+  {
+    "langkah": "6 setelah token dicoba kunci lain, baca",
+    "http": 403,
+    "keputusan": "deny",
+    "R": 88,
+    "I": 100,
+    "P": 80,
+    "B": 79,
+    "A": 90,
+    "kebijakan": [
+      "deny-high-risk"
+    ],
+    "waktu": "2026-12-03T04:42:00.797+07:00"
+  },
+  {
+    "langkah": "6 sesi dicabut lewat CAEP",
+    "http": 401,
+    "keputusan": "session_revoked",
+    "waktu": "2026-12-03T04:42:01.414+07:00"
+  }
+]
+
+# 2026-12-02 21:43:59 WIB
+[
+  {
+    "langkah": "1 ekspor dari perangkat terkelola",
+    "http": 200,
+    "keputusan": "allow",
+    "R": 8,
+    "I": 10,
+    "P": 0,
+    "B": 20,
+    "A": 0,
+    "kebijakan": [
+      "analyst-export"
+    ],
+    "waktu": "2026-12-03T04:43:53.250+07:00"
+  },
+  {
+    "langkah": "3 IP masuk daftar IOC, ekspor",
+    "http": 401,
+    "keputusan": "step_up",
+    "R": 46,
+    "I": 10,
+    "P": 80,
+    "B": 20,
+    "A": 90,
+    "kebijakan": [
+      "step-up-band"
+    ],
+    "waktu": "2026-12-03T04:43:53.767+07:00"
+  },
+  {
+    "langkah": "4 setelah step-up passkey, ekspor",
+    "http": 200,
+    "keputusan": "allow",
+    "R": 46,
+    "I": 10,
+    "P": 80,
+    "B": 20,
+    "A": 90,
+    "kebijakan": [
+      "analyst-export"
+    ],
+    "waktu": "2026-12-03T04:43:55.400+07:00"
+  },
+  {
+    "langkah": "5 kunci baru dan enumerasi, ekspor",
+    "http": 403,
+    "keputusan": "read_only",
+    "R": 70,
+    "I": 40,
+    "P": 80,
+    "B": 79,
+    "A": 90,
+    "kebijakan": [
+      "read-only-band"
+    ],
+    "waktu": "2026-12-03T04:43:57.400+07:00"
+  },
+  {
+    "langkah": "5 baca data pelanggan",
+    "http": 200,
+    "keputusan": "allow",
+    "R": 70,
+    "I": 40,
+    "P": 80,
+    "B": 79,
+    "A": 90,
+    "kebijakan": [
+      "analyst-read-customers"
+    ],
+    "waktu": "2026-12-03T04:43:57.912+07:00"
+  },
+  {
+    "langkah": "6 setelah token dicoba kunci lain, baca",
+    "http": 403,
+    "keputusan": "deny",
+    "R": 88,
+    "I": 100,
+    "P": 80,
+    "B": 79,
+    "A": 90,
+    "kebijakan": [
+      "deny-high-risk"
+    ],
+    "waktu": "2026-12-03T04:43:58.423+07:00"
+  },
+  {
+    "langkah": "6 sesi dicabut lewat CAEP",
+    "http": 401,
+    "keputusan": "session_revoked",
+    "waktu": "2026-12-03T04:43:59.605+07:00"
+  }
+]
+
+# 2026-12-02 21:45:46 WIB
+[
+  {
+    "langkah": "1 ekspor dari perangkat terkelola",
+    "http": 200,
+    "keputusan": "allow",
+    "R": 8,
+    "I": 10,
+    "P": 0,
+    "B": 20,
+    "A": 0,
+    "kebijakan": [
+      "analyst-export"
+    ],
+    "waktu": "2026-12-03T04:45:40.717+07:00"
+  },
+  {
+    "langkah": "3 IP masuk daftar IOC, ekspor",
+    "http": 401,
+    "keputusan": "step_up",
+    "R": 46,
+    "I": 10,
+    "P": 80,
+    "B": 20,
+    "A": 90,
+    "kebijakan": [
+      "step-up-band"
+    ],
+    "waktu": "2026-12-03T04:45:41.232+07:00"
+  },
+  {
+    "langkah": "4 setelah step-up passkey, ekspor",
+    "http": 200,
+    "keputusan": "allow",
+    "R": 46,
+    "I": 10,
+    "P": 80,
+    "B": 20,
+    "A": 90,
+    "kebijakan": [
+      "analyst-export"
+    ],
+    "waktu": "2026-12-03T04:45:42.851+07:00"
+  },
+  {
+    "langkah": "5 kunci baru dan enumerasi, ekspor",
+    "http": 403,
+    "keputusan": "read_only",
+    "R": 70,
+    "I": 40,
+    "P": 80,
+    "B": 79,
+    "A": 90,
+    "kebijakan": [
+      "read-only-band"
+    ],
+    "waktu": "2026-12-03T04:45:44.881+07:00"
+  },
+  {
+    "langkah": "5 baca data pelanggan",
+    "http": 200,
+    "keputusan": "allow",
+    "R": 70,
+    "I": 40,
+    "P": 80,
+    "B": 79,
+    "A": 90,
+    "kebijakan": [
+      "analyst-read-customers"
+    ],
+    "waktu": "2026-12-03T04:45:45.392+07:00"
+  },
+  {
+    "langkah": "6 setelah token dicoba kunci lain, baca",
+    "http": 403,
+    "keputusan": "deny",
+    "R": 88,
+    "I": 100,
+    "P": 80,
+    "B": 79,
+    "A": 90,
+    "kebijakan": [
+      "deny-high-risk"
+    ],
+    "waktu": "2026-12-03T04:45:45.902+07:00"
+  },
+  {
+    "langkah": "6 sesi dicabut lewat CAEP",
+    "http": 401,
+    "keputusan": "session_revoked",
+    "waktu": "2026-12-03T04:45:46.446+07:00"
+  }
+]
+
+# 2026-12-02 21:48:42 WIB
+[
+  {
+    "langkah": "1 ekspor dari perangkat terkelola",
+    "http": 200,
+    "keputusan": "allow",
+    "R": 8,
+    "I": 10,
+    "P": 0,
+    "B": 20,
+    "A": 0,
+    "kebijakan": [
+      "analyst-export"
+    ],
+    "waktu": "2026-12-03T04:48:33.674+07:00"
+  },
+  {
+    "langkah": "3 IP masuk daftar IOC, ekspor",
+    "http": 401,
+    "keputusan": "step_up",
+    "R": 46,
+    "I": 10,
+    "P": 80,
+    "B": 20,
+    "A": 90,
+    "kebijakan": [
+      "step-up-band"
+    ],
+    "waktu": "2026-12-03T04:48:34.191+07:00"
+  },
+  {
+    "langkah": "4 setelah step-up passkey, ekspor",
+    "http": 200,
+    "keputusan": "allow",
+    "R": 46,
+    "I": 10,
+    "P": 80,
+    "B": 20,
+    "A": 90,
+    "kebijakan": [
+      "analyst-export"
+    ],
+    "waktu": "2026-12-03T04:48:35.810+07:00"
+  },
+  {
+    "langkah": "5 kunci baru dan enumerasi, ekspor",
+    "http": 403,
+    "keputusan": "read_only",
+    "R": 70,
+    "I": 40,
+    "P": 80,
+    "B": 79,
+    "A": 90,
+    "kebijakan": [
+      "read-only-band"
+    ],
+    "waktu": "2026-12-03T04:48:38.050+07:00"
+  },
+  {
+    "langkah": "5 baca data pelanggan",
+    "http": 200,
+    "keputusan": "allow",
+    "R": 70,
+    "I": 40,
+    "P": 80,
+    "B": 79,
+    "A": 90,
+    "kebijakan": [
+      "analyst-read-customers"
+    ],
+    "waktu": "2026-12-03T04:48:38.561+07:00"
+  },
+  {
+    "langkah": "6 setelah token dicoba kunci lain, baca",
+    "http": 403,
+    "keputusan": "deny",
+    "R": 88,
+    "I": 100,
+    "P": 80,
+    "B": 79,
+    "A": 90,
+    "kebijakan": [
+      "deny-high-risk"
+    ],
+    "waktu": "2026-12-03T04:48:39.074+07:00"
+  },
+  {
+    "langkah": "6 sesi dicabut lewat CAEP",
+    "http": 401,
+    "keputusan": "session_revoked",
+    "waktu": "2026-12-03T04:48:39.531+07:00"
+  }
+]
+
+# 2026-12-02 21:50:38 WIB
+[
+  {
+    "langkah": "1 ekspor dari perangkat terkelola",
+    "http": 200,
+    "keputusan": "allow",
+    "R": 8,
+    "I": 10,
+    "P": 0,
+    "B": 20,
+    "A": 0,
+    "kebijakan": [
+      "analyst-export"
+    ],
+    "waktu": "2026-12-03T04:50:32.515+07:00"
+  },
+  {
+    "langkah": "3 IP masuk daftar IOC, ekspor",
+    "http": 401,
+    "keputusan": "step_up",
+    "R": 46,
+    "I": 10,
+    "P": 80,
+    "B": 20,
+    "A": 90,
+    "kebijakan": [
+      "step-up-band"
+    ],
+    "waktu": "2026-12-03T04:50:33.031+07:00"
+  },
+  {
+    "langkah": "4 setelah step-up passkey, ekspor",
+    "http": 200,
+    "keputusan": "allow",
+    "R": 46,
+    "I": 10,
+    "P": 80,
+    "B": 20,
+    "A": 90,
+    "kebijakan": [
+      "analyst-export"
+    ],
+    "waktu": "2026-12-03T04:50:34.729+07:00"
+  },
+  {
+    "langkah": "5 kunci baru dan enumerasi, ekspor",
+    "http": 403,
+    "keputusan": "read_only",
+    "R": 70,
+    "I": 40,
+    "P": 80,
+    "B": 79,
+    "A": 90,
+    "kebijakan": [
+      "read-only-band"
+    ],
+    "waktu": "2026-12-03T04:50:36.837+07:00"
+  },
+  {
+    "langkah": "5 baca data pelanggan",
+    "http": 200,
+    "keputusan": "allow",
+    "R": 70,
+    "I": 40,
+    "P": 80,
+    "B": 79,
+    "A": 90,
+    "kebijakan": [
+      "analyst-read-customers"
+    ],
+    "waktu": "2026-12-03T04:50:37.349+07:00"
+  },
+  {
+    "langkah": "6 setelah token dicoba kunci lain, baca",
+    "http": 403,
+    "keputusan": "deny",
+    "R": 88,
+    "I": 100,
+    "P": 80,
+    "B": 79,
+    "A": 90,
+    "kebijakan": [
+      "deny-high-risk"
+    ],
+    "waktu": "2026-12-03T04:50:37.860+07:00"
+  },
+  {
+    "langkah": "6 sesi dicabut lewat CAEP",
+    "http": 401,
+    "keputusan": "session_revoked",
+    "waktu": "2026-12-03T04:50:38.668+07:00"
+  }
+]
+
+# 2026-12-02 21:52:38 WIB
+[
+  {
+    "langkah": "1 ekspor dari perangkat terkelola",
+    "http": 200,
+    "keputusan": "allow",
+    "R": 8,
+    "I": 10,
+    "P": 0,
+    "B": 20,
+    "A": 0,
+    "kebijakan": [
+      "analyst-export"
+    ],
+    "waktu": "2026-12-03T04:52:31.417+07:00"
+  },
+  {
+    "langkah": "3 IP masuk daftar IOC, ekspor",
+    "http": 401,
+    "keputusan": "step_up",
+    "R": 46,
+    "I": 10,
+    "P": 80,
+    "B": 20,
+    "A": 90,
+    "kebijakan": [
+      "step-up-band"
+    ],
+    "waktu": "2026-12-03T04:52:31.942+07:00"
+  },
+  {
+    "langkah": "4 setelah step-up passkey, ekspor",
+    "http": 200,
+    "keputusan": "allow",
+    "R": 46,
+    "I": 10,
+    "P": 80,
+    "B": 20,
+    "A": 90,
+    "kebijakan": [
+      "analyst-export"
+    ],
+    "waktu": "2026-12-03T04:52:33.682+07:00"
+  },
+  {
+    "langkah": "5 kunci baru dan enumerasi, ekspor",
+    "http": 403,
+    "keputusan": "read_only",
+    "R": 70,
+    "I": 40,
+    "P": 80,
+    "B": 79,
+    "A": 90,
+    "kebijakan": [
+      "read-only-band"
+    ],
+    "waktu": "2026-12-03T04:52:35.969+07:00"
+  },
+  {
+    "langkah": "5 baca data pelanggan",
+    "http": 200,
+    "keputusan": "allow",
+    "R": 70,
+    "I": 40,
+    "P": 80,
+    "B": 79,
+    "A": 90,
+    "kebijakan": [
+      "analyst-read-customers"
+    ],
+    "waktu": "2026-12-03T04:52:36.481+07:00"
+  },
+  {
+    "langkah": "6 setelah token dicoba kunci lain, baca",
+    "http": 403,
+    "keputusan": "deny",
+    "R": 88,
+    "I": 100,
+    "P": 80,
+    "B": 79,
+    "A": 90,
+    "kebijakan": [
+      "deny-high-risk"
+    ],
+    "waktu": "2026-12-03T04:52:36.995+07:00"
+  },
+  {
+    "langkah": "6 sesi dicabut lewat CAEP",
+    "http": 401,
+    "keputusan": "session_revoked",
+    "waktu": "2026-12-03T04:52:38.119+07:00"
+  }
+]
+

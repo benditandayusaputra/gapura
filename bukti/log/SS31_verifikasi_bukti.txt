@@ -1,0 +1,13 @@
+$ gapura-ledger verify-manifest kunci/ledger_mldsa65.pub MANIFEST.sha256 MANIFEST.sig
+algoritma        : ML-DSA-65
+sidik jari kunci : sha256:5f436ad198d0a79b50d476fad90c7c2989a65822255a3acc19be33a7332b3cd0
+tanda tangan     : VALID
+berkas cocok     : 199
+berkas berbeda   : 0
+
+$ openssl version
+OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)
+$ openssl pkeyutl -verify -pubin -inkey kunci/ledger_mldsa65.pub -rawin -in MANIFEST.sha256 -sigfile MANIFEST.sig.bin
+ML-DSA-65 Public-Key:
+Signature Verified Successfully
+HASIL: manifest dan tanda tangan ML-DSA-65 VALID (dua implementasi independen)

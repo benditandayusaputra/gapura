@@ -11,6 +11,8 @@ Jalur *upstream* sama untuk kedua profil: mTLS hibrida ke svc-order, lalu Postgr
 
 Beban dibuat k6 1.8.3 dengan laju tetap 500 permintaan per detik (beban puncak studi kasus), pemanasan 30 detik, pengukuran 120 detik, tiga kali per kombinasi. Dua pola koneksi diuji: koneksi dipakai ulang (kondisi normal) dan koneksi baru per permintaan (menonjolkan biaya *handshake*). Angka yang dilaporkan adalah median dari tiga pengulangan. Data mentah setiap permintaan (sekitar 60.000 per run) tersimpan di `bukti/bench/raw/`, diolah `scripts/bench_summary.py` menjadi `bukti/bench/summary.json`. CPU dan RAM container gateway direkam setiap detik dengan `docker stats`.
 
+Benchmark dijalankan pukul 02.58 sampai 03.35 WIB pada commit `ce5cd79`. Perubahan sesudahnya tidak menyentuh jalur `GET /orders/{id}` selain satu kebijakan Cedar tambahan (`approval:read`) yang dievaluasi bersama kebijakan lain.
+
 Seluruh komponen berjalan di satu laptop (Intel Core i7-11800H, RAM 23,7 GB, 17 container), termasuk k6 sendiri, Wazuh, dan Keycloak. Generator trafik dijeda selama pengukuran.
 
 ## 6.2 Hasil

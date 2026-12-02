@@ -62,7 +62,7 @@
 </script>
 
 <div class="ins">
-  <section class="panel list" aria-label="Daftar insiden">
+  <section class="panel list" aria-label="Daftar insiden" tabindex="0">
     <header class="ph"><h2>Insiden</h2></header>
     {#if incidents.length === 0}
       <p class="empty">Belum ada insiden. Insiden dibuat SOAR saat Wazuh mengirim alert level 10 ke atas.</p>
@@ -83,7 +83,7 @@
   </section>
 
   {#if detail}
-    <section class="panel main" aria-label="Detail insiden">
+    <section class="panel main" aria-label="Detail insiden" tabindex="0">
       <header class="ph">
         <h2><span class="mono">{detail.id}</span> {PLAYBOOK[inc.playbook] ?? inc.playbook}</h2>
         <span class="sev {detail.severity}">{detail.severity === 'critical' ? 'KRITIS' : 'TINGGI'}</span>
@@ -105,7 +105,7 @@
         {/each}
       </ol>
     </section>
-    <aside class="panel side" aria-label="Fakta insiden">
+    <aside class="panel side" aria-label="Fakta insiden" tabindex="0">
       <dl>
         <dt>Aturan Wazuh</dt><dd class="mono">{detail.rule} (level {detail.level})</dd>
         <dt>Waktu alert</dt><dd class="mono">{detail.alert_time ? dateTime(detail.alert_time) + ' WIB' : '-'}</dd>

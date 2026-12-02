@@ -1,0 +1,22 @@
+Grup 4588 = 0x11EC = X25519MLKEM768, 29 = X25519. Kolom: waktu, sumber, tujuan, tipe (1 ClientHello, 2 ServerHello), panjang handshake, grup key_share, panjang key_share
+
+## S1_publik_hibrida.pcapng
+Dec  2\, 2026 21:40:06.482239430 UTC,172.30.1.66,172.30.1.10,1,1495,4588,1216,
+Dec  2\, 2026 21:40:06.482681839 UTC,172.30.1.10,172.30.1.66,2,1206,4588,1120,
+
+## S1_klien_klasik_ditolak.pcapng
+Dec  2\, 2026 21:40:24.962809542 UTC,172.30.1.66,172.30.1.10,1,319,29,32,
+Dec  2\, 2026 21:40:24.962925749 UTC,172.30.1.10,172.30.1.66,,,,,40
+
+## S1_hop_internal.pcapng
+Dec  2\, 2026 21:40:45.377831352 UTC,172.30.3.10,172.30.3.11,1,1517,4588,1216,
+Dec  2\, 2026 21:40:45.379495371 UTC,172.30.3.11,172.30.3.10,2,1212,4588,1120,
+
+## rincian key_share ClientHello hibrida (tshark -V)
+            Extension: key_share (len=1222) X25519MLKEM768
+                Type: key_share (51)
+                Length: 1222
+                Key Share extension
+                    Client Key Share Length: 1220
+                    Key Share Entry: Group: X25519MLKEM768, Key Exchange length: 1216
+                        Group: X25519MLKEM768 (4588)

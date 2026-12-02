@@ -8,8 +8,8 @@ Klaim P7 proposal (100% kanal hibrida pascakuantum) diperiksa dari tiga sumber y
 | --- | --- | --- | --- |
 | Gateway sendiri | grup yang dinegosiasikan setiap koneksi, dibaca dari rustls dan dicatat di setiap event | X25519MLKEM768 untuk semua koneksi ke `api`; X25519 hanya muncul sebagai cadangan di host browser dan selalu memicu event peringatan | event `tls`, kolom Grup TLS di Keputusan Akses (SS-10) |
 | `openssl s_client` (OpenSSL 3.5.9, Debian trixie) | klien hibrida dan klien klasik ke `api.gapura.localhost` | hibrida: `Negotiated TLS1.3 group: X25519MLKEM768`; klasik: *alert handshake failure* (40) | SS-06, `bukti/log/S1_openssl.txt` |
-| tshark 4.4.19 (pcap di namespace jaringan gateway) | `key_share` pada ClientHello dan ServerHello | grup 4588 (0x11EC, X25519MLKEM768) dengan panjang *key share* 1.216 byte (klien) dan 1.120 byte (server) | SS-07, `bukti/pcap/`, `bukti/log/S1_tshark.txt` |
-| Chrome (browser presenter) | panel Security DevTools di `niaga.gapura.localhost` | X25519MLKEM768 | SS-05 |
+| tshark 4.4.19 (pcap di namespace jaringan gateway) | `key_share` pada ClientHello dan ServerHello | grup 4588 (0x11EC, X25519MLKEM768) dengan panjang *key share* 1.216 byte (klien) dan 1.120 byte (server) | SS-07b (Gambar 5.2), `bukti/pcap/`, `bukti/log/S1_tshark.txt` |
+| Chrome 158 di Windows | koneksi browser asli ke `api.gapura.localhost` saat Nusa Niaga dipakai | X25519MLKEM768, ditampilkan panel Info keamanan koneksi dari header gateway; `api` tidak menawarkan grup lain, jadi koneksi Chrome yang berhasil pasti hibrida | SS-09 (Gambar 5.3) |
 
 Table: Tabel 7.1 Bukti grup pertukaran kunci dari beberapa sumber
 

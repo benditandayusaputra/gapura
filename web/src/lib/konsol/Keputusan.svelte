@@ -59,7 +59,7 @@
   {#if fresh > 0}
     <button class="fresh" onclick={() => { scroller.scrollTop = 0; frozen = null; }}>{fresh} keputusan baru di atas</button>
   {/if}
-  <div class="scroll" bind:this={scroller} onscroll={onScroll}>
+  <div class="scroll" bind:this={scroller} onscroll={onScroll} tabindex="0" role="region" aria-label="Tabel keputusan">
     {#if rows.length === 0}
       <p class="empty">Belum ada event. Jalankan skenario dari Mode Juri atau nyalakan generator trafik di Sinyal.</p>
     {:else}

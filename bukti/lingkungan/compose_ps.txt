@@ -1,19 +1,19 @@
-NAME                       IMAGE                                                                                                   STATUS                   PORTS
-gapura-console-api-1       sha256:7f1a1a1b546a001ddc5774e1bad84f997d5118551a2e9deb9a2816b0f39166ba                                 Up 2 minutes             
-gapura-gateway-1           gapura/rust:dev                                                                                         Up 2 minutes (healthy)   127.0.0.1:443->443/tcp
-gapura-keycloak-1          gapura/keycloak:26.8.2                                                                                  Up 2 hours (healthy)     8080/tcp, 8443/tcp, 9000/tcp
-gapura-ledger-1            sha256:c85a079657c48d786cef50b604ed1ba05bec9ba17dd5020e39ad57c77d7c02a0                                 Up 3 hours               
-gapura-pki-1               sha256:f846b48ce364ddb9a6b73f2db9d87c6ef9acfdd69840d5f02ced4741dccd3394                                 Up 3 hours               
-gapura-postgres-1          gapura/postgres:18.7                                                                                    Up 3 hours (healthy)     5432/tcp
-gapura-redteam-1           gapura/redteam:dev                                                                                      Up 3 hours               
-gapura-registry-1          registry:3.1.2                                                                                          Up About an hour         127.0.0.1:5000->5000/tcp
-gapura-soar-1              sha256:92afb5ce18d609f857ac46bf27e5f676de4522e3487328ad501610fe4f0df481                                 Up 2 hours               
-gapura-svc-customer-1      sha256:f846b48ce364ddb9a6b73f2db9d87c6ef9acfdd69840d5f02ced4741dccd3394                                 Up 3 hours               
-gapura-svc-hr-1            sha256:f846b48ce364ddb9a6b73f2db9d87c6ef9acfdd69840d5f02ced4741dccd3394                                 Up 3 hours               
-gapura-svc-order-1         sha256:7f1a1a1b546a001ddc5774e1bad84f997d5118551a2e9deb9a2816b0f39166ba                                 Up About an hour         
-gapura-trafficgen-1        gapura/redteam:dev                                                                                      Up 3 hours               
-gapura-vector-1            timberio/vector:0.63.0-debian@sha256:66a72f7c2ba5e0a8a188cf8d5ea50eb7f9802b24150190fed33e577eb60bba54   Up 2 hours               
-gapura-vector-relay-1      sha256:25808163b7ac9a631ac8ead4882abb0f8efb43c7a23b1923ebb635be6c620957                                 Up 2 hours               
-gapura-wazuh-dashboard-1   wazuh/wazuh-dashboard:4.14.11@sha256:af5d20412a212fe26cabce3e25325ed374d878c5a394524870709697d437d3b4   Up 3 hours               443/tcp
-gapura-wazuh-indexer-1     wazuh/wazuh-indexer:4.14.11@sha256:d7ebaad728e966403060912bc015a2618e152ac0459b66e8cc91db9ef06eeaea     Up 3 hours               9200/tcp
-gapura-wazuh-manager-1     gapura/wazuh-manager:4.14.11                                                                            Up 3 hours               1514-1516/tcp, 514/udp, 55000/tcp
+NAME                       IMAGE                                                                                                   STATUS                    PORTS
+gapura-console-api-1       gapura/rust:dev                                                                                         Up 17 seconds             
+gapura-gateway-1           gapura/rust:dev                                                                                         Up 15 seconds (healthy)   127.0.0.1:443->443/tcp
+gapura-keycloak-1          gapura/keycloak:26.8.2                                                                                  Up 3 hours (healthy)      8080/tcp, 8443/tcp, 9000/tcp
+gapura-ledger-1            gapura/rust:dev                                                                                         Up 16 seconds             
+gapura-pki-1               gapura/rust:dev                                                                                         Up 16 seconds             
+gapura-postgres-1          gapura/postgres:18.7                                                                                    Up 3 hours (healthy)      5432/tcp
+gapura-redteam-1           gapura/redteam:dev                                                                                      Up 3 hours                
+gapura-registry-1          registry:3.1.2                                                                                          Up 2 hours                127.0.0.1:5000->5000/tcp
+gapura-soar-1              gapura/rust:dev                                                                                         Up 16 seconds             
+gapura-svc-customer-1      gapura/rust:dev                                                                                         Up 15 seconds             
+gapura-svc-hr-1            gapura/rust:dev                                                                                         Up 14 seconds             
+gapura-svc-order-1         gapura/rust:dev                                                                                         Up 14 seconds             
+gapura-trafficgen-1        gapura/redteam:dev                                                                                      Up 3 hours                
+gapura-vector-1            timberio/vector:0.63.0-debian@sha256:66a72f7c2ba5e0a8a188cf8d5ea50eb7f9802b24150190fed33e577eb60bba54   Up 3 hours                
+gapura-vector-relay-1      gapura/rust:dev                                                                                         Up 16 seconds             
+gapura-wazuh-dashboard-1   wazuh/wazuh-dashboard:4.14.11@sha256:af5d20412a212fe26cabce3e25325ed374d878c5a394524870709697d437d3b4   Up 3 hours                443/tcp
+gapura-wazuh-indexer-1     wazuh/wazuh-indexer:4.14.11@sha256:d7ebaad728e966403060912bc015a2618e152ac0459b66e8cc91db9ef06eeaea     Up 3 hours                9200/tcp
+gapura-wazuh-manager-1     gapura/wazuh-manager:4.14.11                                                                            Up 3 hours                1514-1516/tcp, 514/udp, 55000/tcp

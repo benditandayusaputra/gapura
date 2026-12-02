@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="3.662" timestamp="2026-12-02T21:34:32.696698+00:00" hostname="31dfd8a4cf02"><testcase classname="tests.test_s3" name="test_s3_rpid_mismatch_rejected" time="3.501" /></testsuite></testsuites>

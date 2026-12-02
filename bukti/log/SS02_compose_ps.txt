@@ -1,0 +1,19 @@
+NAME                       STATUS                    PORTS
+gapura-console-api-1       Up About a minute         
+gapura-gateway-1           Up 14 minutes (healthy)   127.0.0.1:443->443/tcp
+gapura-keycloak-1          Up 3 hours (healthy)      8080/tcp, 8443/tcp, 9000/tcp
+gapura-ledger-1            Up 14 minutes             
+gapura-pki-1               Up 14 minutes             
+gapura-postgres-1          Up 3 hours (healthy)      5432/tcp
+gapura-redteam-1           Up 3 hours                
+gapura-registry-1          Up 2 hours                127.0.0.1:5000->5000/tcp
+gapura-soar-1              Up 14 minutes             
+gapura-svc-customer-1      Up 14 minutes             
+gapura-svc-hr-1            Up 14 minutes             
+gapura-svc-order-1         Up 14 minutes             
+gapura-trafficgen-1        Up 3 hours                
+gapura-vector-1            Up 3 hours                
+gapura-vector-relay-1      Up 14 minutes             
+gapura-wazuh-dashboard-1   Up 3 hours                443/tcp
+gapura-wazuh-indexer-1     Up 3 hours                9200/tcp
+gapura-wazuh-manager-1     Up 3 hours                1514-1516/tcp, 514/udp, 55000/tcp

@@ -62,8 +62,9 @@ def font(style, size=11, bold=None, italic=None, color=None, before=None, after=
         pf.alignment = align
 
 
-for name in ("Normal", "Body Text", "First Paragraph", "Compact", "Block Text"):
+for name in ("Normal", "Body Text", "First Paragraph", "Block Text"):
     font(name, 11, after=6)
+font("Compact", 9.5, after=0)
 font("Body Text", 11, after=6, align=WD_ALIGN_PARAGRAPH.JUSTIFY)
 font("First Paragraph", 11, after=6, align=WD_ALIGN_PARAGRAPH.JUSTIFY)
 font("Title", 16, bold=True, after=12, align=WD_ALIGN_PARAGRAPH.CENTER)

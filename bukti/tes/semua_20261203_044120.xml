@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="gapura-20261203_044120" errors="0" failures="1" skipped="0" tests="15" time="72.117" timestamp="2026-12-02T21:41:37.544688+00:00" hostname="31dfd8a4cf02"><testcase classname="tests.test_s1" name="test_s1_hybrid_only_on_api" time="2.322" /><testcase classname="tests.test_s1" name="test_s1_internal_hop_hybrid" time="1.620" /><testcase classname="tests.test_s2" name="test_s2_passkey_login_and_allow" time="1.610" /><testcase classname="tests.test_s3" name="test_s3_rpid_mismatch_rejected" time="1.275"><failure message="AssertionError: assert False&#10; +  where False = is_visible()&#10; +    where is_visible = &lt;Locator frame=&lt;Frame name= url='https://phish.localhost/'&gt; selector='text=SIMULASI PHISHING &gt;&gt; nth=0'&gt;.is_visible&#10; +      where &lt;Locator frame=&lt;Frame name= url='https://phish.localhost/'&gt; selector='text=SIMULASI PHISHING &gt;&gt; nth=0'&gt; = &lt;Locator frame=&lt;Frame name= url='https://phish.localhost/'&gt; selector='text=SIMULASI PHISHING'&gt;.first&#10;[+2 more lines; full report in element text]">soc = Session(user='anggit', key=&lt;gapura.DpopKey object at 0x7b80b1b31940&gt;, token='eyJhbGciOiJFUzI1NiIsInR5cCIgOiAiSldUIiwia...VUEifQ.B3yxGdwNGIzOyUgnaBZPTr-Cmp-_UrciIcB9q_ScCZ_NK5tiMunhzrX-s71eCAaDoxo5SWMwPQyXv4y5PRJlag', client_id='konsol-web')
+evidence = &lt;function evidence.&lt;locals&gt;.write at 0x7b80b0e59580&gt;
+
+    def test_s3_rpid_mismatch_rejected(soc, evidence):
+        gapura.login("sari")  # make sure Sari has an enrolled passkey in the virtual authenticator
+        ctx = gapura.browser().new_context()
+        page = ctx.new_page()
+        try:
+            cdp, aid = gapura.virtual_authenticator(ctx, page, "sari")
+            page.goto("https://phish.localhost/")
+&gt;           assert page.locator("text=SIMULASI PHISHING").first.is_visible()
+E           AssertionError: assert False
+E            +  where False = is_visible()
+E            +    where is_visible = &lt;Locator frame=&lt;Frame name= url='https://phish.localhost/'&gt; selector='text=SIMULASI PHISHING &gt;&gt; nth=0'&gt;.is_visible
+E            +      where &lt;Locator frame=&lt;Frame name= url='https://phish.localhost/'&gt; selector='text=SIMULASI PHISHING &gt;&gt; nth=0'&gt; = &lt;Locator frame=&lt;Frame name= url='https://phish.localhost/'&gt; selector='text=SIMULASI PHISHING'&gt;.first
+E            +        where &lt;Locator frame=&lt;Frame name= url='https://phish.localhost/'&gt; selector='text=SIMULASI PHISHING'&gt; = locator('text=SIMULASI PHISHING')
+E            +          where locator = &lt;Page url='https://phish.localhost/'&gt;.locator
+
+tests/test_s3.py:14: AssertionError</failure></testcase><testcase classname="tests.test_s4" name="test_s4_bola_denied_by_cedar" time="3.145" /><testcase classname="tests.test_s4" name="test_s4_rls_second_layer" time="0.021" /><testcase classname="tests.test_s4" name="test_s4_enumeration_alert" time="1.013" /><testcase classname="tests.test_s5" name="test_s5_token_theft" time="2.153" /><testcase classname="tests.test_s6" name="test_s6_bands_40_60_80" time="8.619" /><testcase classname="tests.test_s7" name="test_s7_z1_cannot_reach_internal" time="20.155" /><testcase classname="tests.test_s7" name="test_s7_mtls_peer_rejected" time="0.539" /><testcase classname="tests.test_s8" name="test_s8_honeytoken_to_revocation_under_60s" time="7.783" /><testcase classname="tests.test_s9" name="test_s9_heartbeat_loss_quarantine" time="18.579" /><testcase classname="tests.test_s10" name="test_s10_ledger_tamper_detected" time="2.737" /><testcase classname="tests.test_s11" name="test_s11_unsigned_image_refused" time="0.006" /></testsuite></testsuites>

@@ -1,0 +1,15 @@
+== putaran 1/3 (2026-12-03 04:41:04 WIB)
+reset selesai dalam 11 detik
+1 failed, 14 passed in 72.11s (0:01:12)
+hasil putaran 1: GAGAL
+E           AssertionError: assert False
+tests/test_s3.py:14: AssertionError
+FAILED tests/test_s3.py::test_s3_rpid_mismatch_rejected - AssertionError: ass...
+== putaran 2/3 (2026-12-03 04:42:55 WIB)
+reset selesai dalam 11 detik
+15 passed in 80.05s (0:01:20)
+hasil putaran 2: LULUS
+== putaran 3/3 (2026-12-03 04:44:53 WIB)
+reset selesai dalam 10 detik
+15 passed in 72.73s (0:01:12)
+hasil putaran 3: LULUS

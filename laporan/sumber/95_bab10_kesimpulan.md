@@ -1,0 +1,8 @@
+# BAB 10 Kesimpulan
+
+1. Arsitektur GAPURA dapat dibangun dan dijalankan: 18 container di satu laptop, dengan GAPURA Gateway berbahasa Rust sebagai satu-satunya titik masuk dari internet.
+2. Kanal hibrida pascakuantum bekerja di jalur yang diklaim: `api` hanya menerima X25519MLKEM768 dan menolak klien klasik, begitu pula hop antarlayanan, PostgreSQL, dan masuknya telemetri. Ukuran *handshake* bertambah 2.264 byte, sesuai materi kunci ML-KEM-768 yang diperkirakan proposal (2.272 byte).
+3. Sebelas skenario serangan dan alur sah lulus sebagai tes otomatis, tiga putaran berturut-turut dari kondisi bersih (45 dari 45). Token curian ditolak karena DPoP, BOLA ditolak Cedar dan RLS, ambang risiko 40, 60, dan 80 menghasilkan *step-up*, baca-saja, dan penolakan sesuai rancangan, dan *image* tanpa tanda tangan tidak terpasang.
+4. Siklus deteksi dan respons tertutup terukur dalam detik: akses *honeytoken* sampai sesi penyerang ditolak 1,00 detik, Wazuh menyala 0,05 detik setelah akses, dan layanan yang telemetrinya dimatikan dikarantina 0,83 detik setelah heartbeat dinyatakan hilang. Indikator P4 (MTTD paling lama 5 menit) dan P6 (penahanan kurang dari 1 menit) terpenuhi.
+5. Jejak audit ber-ML-DSA-65 mendeteksi perubahan satu blok secara tepat, dan seluruh bukti laporan ini ditandatangani dengan kunci yang sama serta lolos verifikasi aws-lc-rs dan OpenSSL 3.5.
+6. Biaya kontrol keamanan di dalam gateway rata-rata 1,39 ms per permintaan. Target tambahan latensi paling banyak 10 ms pada p95 tercapai untuk koneksi dipakai ulang (8,96 ms) tetapi tidak untuk koneksi baru per permintaan (16,55 ms) di laptop bersama. Pengukuran ulang di mesin terdedikasi dengan klien beban terpisah dan *session resumption* adalah langkah berikutnya.

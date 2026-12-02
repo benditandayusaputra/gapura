@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="8.367" timestamp="2026-12-02T21:36:58.031977+00:00" hostname="31dfd8a4cf02"><testcase classname="tests.test_s8" name="test_s8_honeytoken_to_revocation_under_60s" time="8.205" /></testsuite></testsuites>

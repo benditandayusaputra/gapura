@@ -1,0 +1,103 @@
+[SS-09] Nusa Niaga, Pesanan saya (Sari)
+  saved SS-09_niaga_pesanan_saya.png
+  saved SS-12_niaga_akses_ditolak.png
+[SS-11] Halaman phishing tiruan (S3)
+  saved SS-11_phishing_securityerror.png
+[SS-16] Step-up Tono di Nusa Niaga dengan sinyal simulasi (SS-16, SS-17)
+  saved SS-17_niaga_stepup.png
+  saved SS-16_sinyal_pita_stepup.png
+[SS-01] Peta saat trafik berjalan
+  saved SS-01_peta_trafik.png
+[SS-S1] Mode Juri S1
+  saved SS-S1_juri_S1.png
+[SS-10] Mode Juri S2 dan Keputusan Akses S2
+  saved SS-S2_juri_S2.png
+  saved SS-10_keputusan_S2_rinci.png
+[SS-S3] Mode Juri S3
+  saved SS-S3_juri_S3.png
+[SS-13] Mode Juri S4
+  saved SS-13_juri_S4.png
+[SS-14] Mode Juri S5 dan Wazuh 100110
+  saved SS-14_juri_S5.png
+  saved SS-15_wazuh_100110.png
+[SS-18] Mode Juri S6, pita baca-saja dan R >= 80
+  saved SS-19_juri_S6_ditolak_caep.png
+  saved SS-18_keputusan_S6_baca_saja.png
+[SS-20] Mode Juri S7
+  saved SS-20_juri_S7.png
+[SS-21] Mode Juri S8, Insiden, Wazuh 100100, Keycloak
+  saved SS-21_juri_S8_timeline.png
+  saved SS-22_insiden_S8.png
+  saved SS-23_wazuh_100100.png
+  saved SS-24_keycloak_sesi_dimas.png
+[SS-25] Peta dengan svc-hr dikarantina, lalu Mode Juri S9
+  saved SS-25_peta_svc_hr_dikarantina.png
+  saved SS-S9_juri_S9.png
+[SS-26] Ledger valid, Mode Juri S10, ledger setelah dirusak
+  saved SS-26_ledger_valid.png
+  saved SS-S10_juri_S10.png
+  saved SS-27_ledger_dirusak.png
+[SS-29] Layar Kinerja
+  saved SS-29_kinerja.png
+[
+ {
+  "scenario": "S1",
+  "status": "passed",
+  "duration_ms": 5159,
+  "summary": "2 passed in 4.21s"
+ },
+ {
+  "scenario": "S2",
+  "status": "passed",
+  "duration_ms": 7347,
+  "summary": "1 passed in 4.07s"
+ },
+ {
+  "scenario": "S3",
+  "status": "passed",
+  "duration_ms": 4785,
+  "summary": "1 passed in 3.65s"
+ },
+ {
+  "scenario": "S4",
+  "status": "passed",
+  "duration_ms": 15947,
+  "summary": "3 passed in 12.49s"
+ },
+ {
+  "scenario": "S5",
+  "status": "passed",
+  "duration_ms": 11850,
+  "summary": "1 passed in 8.50s"
+ },
+ {
+  "scenario": "S6",
+  "status": "passed",
+  "duration_ms": 13914,
+  "summary": "1 passed in 12.51s"
+ },
+ {
+  "scenario": "S7",
+  "status": "passed",
+  "duration_ms": 26364,
+  "summary": "2 passed in 23.05s"
+ },
+ {
+  "scenario": "S8",
+  "status": "passed",
+  "duration_ms": 9477,
+  "summary": "1 passed in 8.36s"
+ },
+ {
+  "scenario": "S9",
+  "status": "passed",
+  "duration_ms": 26723,
+  "summary": "1 passed in 23.44s"
+ },
+ {
+  "scenario": "S10",
+  "status": "passed",
+  "duration_ms": 16655,
+  "summary": "1 passed in 13.52s"
+ }
+]
