@@ -51,7 +51,7 @@
 
 <style>
   .root { min-height: 100vh; }
-  .ribbon { position: sticky; top: 0; z-index: 5; background: var(--s-tolak); color: var(--n-brand-ink); text-align: center; font-weight: var(--w-strong); line-height: 36px; }
+  .ribbon { position: sticky; top: 0; z-index: 5; background: var(--n-text); color: var(--n-surface); border-bottom: 2px dashed var(--n-surface); text-align: center; font-weight: var(--w-strong); line-height: 36px; }
   .top { padding: var(--sp-4) var(--sp-8); background: var(--n-surface); border-bottom: var(--line) solid var(--n-line); }
   .word { font-family: var(--font-serif); font-weight: var(--w-strong); font-size: 22px; color: var(--n-brand); }
   main { max-width: 720px; margin: 0 auto; padding: var(--sp-8); display: grid; gap: var(--sp-4); }

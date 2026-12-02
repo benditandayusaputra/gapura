@@ -40,7 +40,7 @@
       }
       start();
       // Evidence automation calls the API with this page's own session (same token and DPoP key).
-      (window as any).gapuraApi = (m: string, p: string, b?: unknown) => api(m, p, b).then((r) => r.data);
+      (window as any).gapuraApi = (m: string, p: string, b?: unknown) => api(m, p, b ?? undefined).then((r) => r.data);
       phase = 'ready';
     })();
     return () => window.removeEventListener('resize', check);
@@ -66,7 +66,8 @@
       <StatusBar />
       <div class="body">
         <Rail {path} />
-        <main class="screen">
+        <main class="screen" tabindex="0">
+          <h1 class="sr-only">GAPURA Ruang Kendali</h1>
           {#if path.startsWith('/juri')}<Juri />
           {:else if path.startsWith('/keputusan')}<Keputusan />
           {:else if path.startsWith('/insiden')}<Insiden />

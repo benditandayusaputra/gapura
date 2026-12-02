@@ -41,9 +41,9 @@
       <span class="muted">{info ? `${fmtInt(info.blocks)} blok . ${info.alg} . kunci publik ${fmtInt(info.public_key_bytes)} byte` : ''}</span>
       <button class="primary" onclick={verify} disabled={busy}>Verifikasi ledger</button>
     </header>
-    <div class="strip" role="list" aria-label="Blok terakhir">
+    <div class="strip" aria-label="Blok terakhir">
       {#each blocks as b (b.seq)}
-        <button role="listitem" class="blk {blkState(b.seq)}" class:sel={block?.seq === b.seq} onclick={() => (sel = b.seq)} title="blok #{b.seq}">
+        <button class="blk {blkState(b.seq)}" class:sel={block?.seq === b.seq} onclick={() => (sel = b.seq)} title="blok #{b.seq}">
           {#if blkState(b.seq) === 'untrusted'}
             <svg class="hatchsvg" width="40" height="32" aria-hidden="true">
               {#each [-24, -16, -8, 0, 8, 16, 24, 32, 40] as o (o)}<line x1={o} y1="32" x2={o + 32} y2="0" />{/each}
@@ -84,7 +84,7 @@
     </section>
     <section class="panel">
       <h3>Isi blok</h3>
-      {#if block}<pre>{JSON.stringify(block.payload, null, 2)}</pre>{/if}
+      {#if block}<pre tabindex="0">{JSON.stringify(block.payload, null, 2)}</pre>{/if}
     </section>
   </div>
 </div>

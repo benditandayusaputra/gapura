@@ -1,0 +1,41 @@
+ Container gapura-bench-run-78fd23a1238b Creating 
+ Container gapura-bench-run-78fd23a1238b Created 
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{phase:measure}
+    ✓ 'p(95)>=0' p(95)=8.74ms
+
+    http_req_failed{phase:measure}
+    ✓ 'rate>=0' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 75002   469.891983/s
+    checks_succeeded...: 100.00% 75002 out of 75002
+    checks_failed......: 0.00%   0 out of 75002
+
+    ✓ status 200
+
+    HTTP
+    http_req_duration..............: avg=5.5ms  min=2.37ms med=4.4ms  p(90)=6.8ms   p(95)=9.56ms p(99)=21.74ms max=1.12s   
+      { expected_response:true }...: avg=5.5ms  min=2.37ms med=4.4ms  p(90)=6.8ms   p(95)=9.56ms p(99)=21.74ms max=1.12s   
+      { phase:measure }............: avg=5.28ms min=2.37ms med=4.35ms p(90)=6.4ms   p(95)=8.74ms p(99)=19.66ms max=1.1s    
+    http_req_failed................: 0.00%  0 out of 75002
+      { phase:measure }............: 0.00%  0 out of 60001
+    http_reqs......................: 75002  469.891983/s
+
+    EXECUTION
+    iteration_duration.............: avg=8.13ms min=4.01ms med=6.82ms p(90)=10.85ms p(95)=15ms   p(99)=33.5ms  max=147.71ms
+    iterations.....................: 75002  469.891983/s
+    vus............................: 15     min=2          max=24 
+    vus_max........................: 400    min=400        max=400
+
+    NETWORK
+    data_received..................: 130 MB 811 kB/s
+    data_sent......................: 138 MB 864 kB/s
+
+
+

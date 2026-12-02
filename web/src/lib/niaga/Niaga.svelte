@@ -151,13 +151,15 @@
 </script>
 
 <div class="theme-niaga root">
+  <header>
   <div class="demo">Aplikasi demo fiktif untuk prototipe GAPURA</div>
-  <header class="top">
+  <div class="top">
     <a href="/" class="word">Nusa Niaga</a>
     {#if tokens}
       <nav>{#each nav as n (n.href)}<a href={n.href} class:active={path.startsWith(n.href)}>{n.label}</a>{/each}</nav>
       <div class="me">{name} <button class="ghost" onclick={() => logout('niaga')}>Keluar</button></div>
     {/if}
+  </div>
   </header>
 
   <main>

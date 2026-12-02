@@ -72,7 +72,7 @@
         </thead>
         <tbody>
           {#each rows as e (key(e))}
-            <tr class="row" class:open={open === key(e)} tabindex="0" aria-expanded={open === key(e)}
+            <tr class="row" class:open={open === key(e)} tabindex="0"
               onclick={() => (open = open === key(e) ? null : key(e))}
               onkeydown={(ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open = open === key(e) ? null : key(e); } }}>
               <td class="mono">{clockMs(e.time)}</td>
@@ -112,7 +112,7 @@
                         <p class="note mono">I {e.risk.identity} . P {e.risk.device} . B {e.risk.behavior} . A {e.risk.threat} (bobot 0,30 / 0,25 / 0,25 / 0,20)</p>
                       {/if}
                     </div>
-                    <pre>{JSON.stringify(e, null, 2)}</pre>
+                    <pre tabindex="0">{JSON.stringify(e, null, 2)}</pre>
                   </div>
                 </td>
               </tr>

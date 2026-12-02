@@ -1,0 +1,42 @@
+ Container gapura-bench-run-effa8077dd11 Creating 
+ Container gapura-bench-run-effa8077dd11 Created 
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{phase:measure}
+    ✓ 'p(95)>=0' p(95)=154.49ms
+
+    http_req_failed{phase:measure}
+    ✓ 'rate>=0' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 74057   466.047499/s
+    checks_succeeded...: 100.00% 74057 out of 74057
+    checks_failed......: 0.00%   0 out of 74057
+
+    ✓ status 200
+
+    HTTP
+    http_req_duration..............: avg=41.77ms min=3.62ms med=14.74ms p(90)=106.58ms p(95)=175.02ms p(99)=352.96ms max=1.28s
+      { expected_response:true }...: avg=41.77ms min=3.62ms med=14.74ms p(90)=106.58ms p(95)=175.02ms p(99)=352.96ms max=1.28s
+      { phase:measure }............: avg=40.15ms min=4.16ms med=16.49ms p(90)=99.74ms  p(95)=154.49ms p(99)=293.59ms max=1.28s
+    http_req_failed................: 0.00%  0 out of 74057
+      { phase:measure }............: 0.00%  0 out of 59401
+    http_reqs......................: 74057  466.047499/s
+
+    EXECUTION
+    dropped_iterations.............: 943    5.934386/s
+    iteration_duration.............: avg=65.75ms min=6.27ms med=24.75ms p(90)=168.3ms  p(95)=280.74ms p(99)=524.32ms max=1.38s
+    iterations.....................: 74057  466.047499/s
+    vus............................: 26     min=4          max=219
+    vus_max........................: 500    min=400        max=500
+
+    NETWORK
+    data_received..................: 216 MB 1.4 MB/s
+    data_sent......................: 246 MB 1.5 MB/s
+
+
+

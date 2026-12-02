@@ -30,7 +30,9 @@ powershell -NoProfile -Command "Get-NetTCPConnection -State Listen | Where-Objec
 docker compose ps --format '{{.Name}} {{.Publishers}}' | grep -v '\[\]' > $L/port_publish.txt
 sed -n '/^networks:/,/^volumes:/p' compose.yaml > $L/compose_networks.yaml
 
-log "2. reset bersih dan rekaman"
+log "2. commit di bilah status, reset bersih, rekaman"
+GIT_COMMIT=$(git rev-parse --short HEAD) docker compose up -d console-api >/dev/null 2>&1
+sleep 5
 ./scripts/reset.sh
 ./scripts/konsol.sh POST /api/recordings "{\"action\":\"start\",\"label\":\"bukti\"}" >/dev/null
 sleep 3

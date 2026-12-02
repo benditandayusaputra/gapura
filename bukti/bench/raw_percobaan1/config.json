@@ -1,0 +1,1 @@
+{"rate": 500, "warmup": "30s", "duration": "120s", "repeats": 3, "target": "GET https://api.gapura.localhost/orders/ORD-2026-00106"}
