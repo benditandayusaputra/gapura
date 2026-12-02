@@ -14,8 +14,13 @@ STAMP=$(date +%Y%m%d_%H%M%S)
 log() { echo "== $* ($(date '+%H:%M:%S') WIB)"; }
 
 log "1. lingkungan"
+# Status dicatat sebelum menulis apa pun; folder bukti/ sendiri adalah keluaran, jadi dikecualikan.
+GS=$(git status --porcelain -- . ':!bukti')
 git rev-parse HEAD > $L/git_commit.txt
-{ echo "commit: $(git rev-parse HEAD)"; echo "status working tree saat just bukti dimulai:"; git status --porcelain; echo "(kosong = bersih)"; } > $L/git_status.txt
+{ echo "commit: $(git rev-parse HEAD)"; echo "status working tree (di luar bukti/) saat just bukti dimulai:"; echo "$GS"; echo "(kosong = bersih)"; } > $L/git_status.txt
+# Semua container Rust dibuat ulang dari image hasil commit ini.
+GIT_COMMIT=$(git rev-parse --short HEAD) docker compose up -d --force-recreate gateway svc-order svc-customer svc-hr soar ledger console-api pki vector-relay >/dev/null 2>&1
+./scripts/wait-healthy.sh
 powershell -NoProfile -Command "Get-ComputerInfo -Property CsName,CsProcessors,CsNumberOfLogicalProcessors,CsTotalPhysicalMemory,OsName,OsVersion,OsBuildNumber,WindowsVersion | Format-List" > $L/perangkat.txt 2>&1
 wsl --version 2>/dev/null | tr -d '\000' > $L/wsl.txt
 docker version > $L/docker_version.txt 2>&1
@@ -48,8 +53,9 @@ log "5. tiga putaran semua tes dari reset"
 ./scripts/uji-ulang.sh 3 | tee bukti/tes/uji_ulang_$STAMP.log | grep -E "putaran|passed|failed"
 
 log "6. log event"
-# Event benchmark B1 (sekitar 450 ribu per run) disaring keluar; jumlahnya tercatat di bukti/bench.
-docker run --rm -v gapura_events:/events -v "$W/bukti/log":/out debian:trixie-slim sh -c 'for f in /events/*.ndjson; do grep -v "\"scenario\":\"B1\"" "$f" | grep -v "\"ip\":\"172.30.1.30\"" > /out/events_$(basename $f); done; ls -la /out/events_*.ndjson'
+# Event benchmark B1 (sekitar 450 ribu per run) dan baris pgAudit (didominasi SELECT dari benchmark)
+# tidak disalin; jumlah pgAudit per pengguna basis data dicatat di pgaudit_ringkasan.txt. Semua tetap di volume events.
+docker run --rm -v gapura_events:/events -v "$W/bukti/log":/out debian:trixie-slim sh -c 'for f in /events/*.ndjson; do grep -v "\"scenario\":\"B1\"" "$f" | grep -v "\"ip\":\"172.30.1.30\"" | grep -v "\"activity\":\"pgaudit\"" > /out/events_$(basename $f); grep "\"activity\":\"pgaudit\"" "$f" | grep -o "\"db_user\":\"[a-z_]*\"" | sort | uniq -c > /out/pgaudit_ringkasan_$(basename $f .ndjson).txt; done; ls -la /out/events_*.ndjson /out/pgaudit_*'
 cp bukti/tes/semua_*.xml bukti/tes/ 2>/dev/null || true
 
 log "7. render terminal"

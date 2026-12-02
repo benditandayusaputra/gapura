@@ -1,4 +1,5 @@
-commit: d31835483a23317baf07b4d24889b0bc791f8696
+commit: 2152fbd779ddd15cc8ae08436eb665981be94d85
 status working tree saat just bukti dimulai:
-?? bukti/lingkungan/
+ M bukti/lingkungan/git_commit.txt
+ M bukti/lingkungan/git_status.txt
 (kosong = bersih)
