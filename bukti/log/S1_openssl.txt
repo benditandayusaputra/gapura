@@ -1,0 +1,150 @@
+# 2026-12-02 18:12:05 WIB
+$ OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)
+$ openssl s_client -connect api.gapura.localhost:443 -groups X25519MLKEM768 -brief
+Connecting to 172.30.1.10
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: CN=gapura.localhost
+Hash used: SHA256
+Signature type: ecdsa_secp256r1_sha256
+Verification: OK
+Negotiated TLS1.3 group: X25519MLKEM768
+DONE
+
+$ openssl s_client -connect api.gapura.localhost:443 -groups X25519 -brief
+Connecting to 172.30.1.10
+40772402E07C0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40
+
+$ openssl s_client -connect niaga.gapura.localhost:443 -groups X25519 -brief
+Connecting to 172.30.1.10
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: CN=gapura.localhost
+Hash used: SHA256
+Signature type: ecdsa_secp256r1_sha256
+Verification: OK
+Peer Temp Key: X25519, 253 bits
+DONE
+
+# 2026-12-02 18:16:43 WIB
+$ OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)
+$ openssl s_client -connect api.gapura.localhost:443 -groups X25519MLKEM768 -brief
+Connecting to 172.30.1.10
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: CN=gapura.localhost
+Hash used: SHA256
+Signature type: ecdsa_secp256r1_sha256
+Verification: OK
+Negotiated TLS1.3 group: X25519MLKEM768
+DONE
+
+$ openssl s_client -connect api.gapura.localhost:443 -groups X25519 -brief
+Connecting to 172.30.1.10
+40E73EB456750000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40
+
+$ openssl s_client -connect niaga.gapura.localhost:443 -groups X25519 -brief
+Connecting to 172.30.1.10
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: CN=gapura.localhost
+Hash used: SHA256
+Signature type: ecdsa_secp256r1_sha256
+Verification: OK
+Peer Temp Key: X25519, 253 bits
+DONE
+
+# 2026-12-02 18:20:08 WIB
+$ OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)
+$ openssl s_client -connect api.gapura.localhost:443 -groups X25519MLKEM768 -brief
+Connecting to 172.30.1.10
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: CN=gapura.localhost
+Hash used: SHA256
+Signature type: ecdsa_secp256r1_sha256
+Verification: OK
+Negotiated TLS1.3 group: X25519MLKEM768
+DONE
+
+$ openssl s_client -connect api.gapura.localhost:443 -groups X25519 -brief
+Connecting to 172.30.1.10
+4047CCF83A700000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40
+
+$ openssl s_client -connect niaga.gapura.localhost:443 -groups X25519 -brief
+Connecting to 172.30.1.10
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: CN=gapura.localhost
+Hash used: SHA256
+Signature type: ecdsa_secp256r1_sha256
+Verification: OK
+Peer Temp Key: X25519, 253 bits
+DONE
+
+# 2026-12-02 18:20:42 WIB
+$ OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)
+$ openssl s_client -connect api.gapura.localhost:443 -groups X25519MLKEM768 -brief
+Connecting to 172.30.1.10
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: CN=gapura.localhost
+Hash used: SHA256
+Signature type: ecdsa_secp256r1_sha256
+Verification: OK
+Negotiated TLS1.3 group: X25519MLKEM768
+DONE
+
+$ openssl s_client -connect api.gapura.localhost:443 -groups X25519 -brief
+Connecting to 172.30.1.10
+401798DE60700000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40
+
+$ openssl s_client -connect niaga.gapura.localhost:443 -groups X25519 -brief
+Connecting to 172.30.1.10
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: CN=gapura.localhost
+Hash used: SHA256
+Signature type: ecdsa_secp256r1_sha256
+Verification: OK
+Peer Temp Key: X25519, 253 bits
+DONE
+
+# 2026-12-02 18:21:14 WIB
+$ OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)
+$ openssl s_client -connect api.gapura.localhost:443 -groups X25519MLKEM768 -brief
+Connecting to 172.30.1.10
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: CN=gapura.localhost
+Hash used: SHA256
+Signature type: ecdsa_secp256r1_sha256
+Verification: OK
+Negotiated TLS1.3 group: X25519MLKEM768
+DONE
+
+$ openssl s_client -connect api.gapura.localhost:443 -groups X25519 -brief
+Connecting to 172.30.1.10
+406724C6BC750000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40
+
+$ openssl s_client -connect niaga.gapura.localhost:443 -groups X25519 -brief
+Connecting to 172.30.1.10
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: CN=gapura.localhost
+Hash used: SHA256
+Signature type: ecdsa_secp256r1_sha256
+Verification: OK
+Peer Temp Key: X25519, 253 bits
+DONE
+

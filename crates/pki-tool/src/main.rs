@@ -85,6 +85,8 @@ fn leaf(dns: Vec<String>, uri: Option<String>, cn: &str, ttl: Duration) -> Resul
     }
     p.extended_key_usages = vec![ExtendedKeyUsagePurpose::ServerAuth, ExtendedKeyUsagePurpose::ClientAuth];
     p.key_usages = vec![KeyUsagePurpose::DigitalSignature];
+    // Python 3.13+ (VERIFY_X509_STRICT) requires AKI on leaves.
+    p.use_authority_key_identifier_extension = true;
     p.not_before = OffsetDateTime::now_utc() - Duration::minutes(5);
     p.not_after = OffsetDateTime::now_utc() + ttl;
     Ok(p)
@@ -122,11 +124,12 @@ fn init(out: &Path) -> Result<()> {
 
 fn issue_svids(out: &Path) -> Result<()> {
     let pki = out.join("pki");
-    let svid = out.join("svid");
     let issuer = load_issuer(&pki, "ca")?;
-    fs::create_dir_all(&svid)?;
-    fs::copy(pki.join("ca.crt"), svid.join("ca.crt"))?;
     for w in WORKLOADS {
+        // One directory per workload: a container only ever sees its own key.
+        let svid = out.join("svid").join(w);
+        fs::create_dir_all(&svid)?;
+        fs::copy(pki.join("ca.crt"), svid.join("ca.crt"))?;
         let key = KeyPair::generate_for(&PKCS_ECDSA_P256_SHA256)?;
         let uri = format!("spiffe://nusaniaga.local/{w}");
         // shortcut: Vector cannot hot-reload TLS files, so its SVID lives 24 h (spiffe-helper in production).

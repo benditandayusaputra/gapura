@@ -1,0 +1,335 @@
+# 2026-12-02 18:12:09 WIB
+{
+  "action": "order:read",
+  "activity": "decide",
+  "actor": {
+    "dpop_jkt": "jwy__K9R8t60N7Q_PoWuYzQUEu5IAg4eDbUyntaa1nA",
+    "ip": "172.30.1.66",
+    "principal": "Customer::\"sari\"",
+    "roles": [
+      "customer"
+    ],
+    "session": "-G74L8cdSXiuNkK8-MD-8bFs",
+    "user": "sari"
+  },
+  "class": "authorization",
+  "decision": "allow",
+  "http": {
+    "host": "api.gapura.localhost",
+    "method": "GET",
+    "path": "/orders"
+  },
+  "ingested_at": "2026-12-03T01:12:08.606+07:00",
+  "latency_us": {
+    "cedar": 315,
+    "dpop": 98,
+    "jwt": 121,
+    "pip": 7,
+    "risk": 4,
+    "tls": 0,
+    "total": 3355,
+    "upstream": 2771
+  },
+  "policy": [
+    "customer-own-orders"
+  ],
+  "resource": {
+    "id": "own:sari",
+    "owner": "Customer::\"sari\"",
+    "type": "Order"
+  },
+  "risk": {
+    "band": "allow",
+    "behavior": 0,
+    "device": 20,
+    "identity": 40,
+    "r": 17,
+    "threat": 0,
+    "weights": [
+      0.3,
+      0.25,
+      0.25,
+      0.2
+    ]
+  },
+  "scenario": "S2",
+  "severity": "info",
+  "simulated": false,
+  "source": "gateway",
+  "status": 200,
+  "time": "2026-12-03T01:12:08.577+07:00",
+  "tls": {
+    "group": "X25519MLKEM768",
+    "version": "TLSv1.3"
+  },
+  "trace_id": "e00882cdc748425981b13ae21455a6d2"
+}
+
+# 2026-12-02 18:16:46 WIB
+{
+  "action": "order:read",
+  "activity": "decide",
+  "actor": {
+    "dpop_jkt": "Aj6xGQ8rZzkQOuK0HoolNcZopFTOPEaGIuildZvtQzs",
+    "ip": "172.30.1.66",
+    "principal": "Customer::\"sari\"",
+    "roles": [
+      "customer"
+    ],
+    "session": "hdAphVnrKayrFkjxDTcf81dE",
+    "user": "sari"
+  },
+  "class": "authorization",
+  "decision": "allow",
+  "http": {
+    "host": "api.gapura.localhost",
+    "method": "GET",
+    "path": "/orders"
+  },
+  "ingested_at": "2026-12-03T01:16:46.231+07:00",
+  "latency_us": {
+    "cedar": 279,
+    "dpop": 115,
+    "jwt": 112,
+    "pip": 7,
+    "risk": 14,
+    "tls": 0,
+    "total": 2980,
+    "upstream": 2424
+  },
+  "policy": [
+    "customer-own-orders"
+  ],
+  "resource": {
+    "id": "own:sari",
+    "owner": "Customer::\"sari\"",
+    "type": "Order"
+  },
+  "risk": {
+    "band": "allow",
+    "behavior": 20,
+    "device": 20,
+    "identity": 40,
+    "r": 22,
+    "threat": 0,
+    "weights": [
+      0.3,
+      0.25,
+      0.25,
+      0.2
+    ]
+  },
+  "scenario": "S2",
+  "severity": "info",
+  "simulated": false,
+  "source": "gateway",
+  "status": 200,
+  "time": "2026-12-03T01:16:46.209+07:00",
+  "tls": {
+    "group": "X25519MLKEM768",
+    "version": "TLSv1.3"
+  },
+  "trace_id": "e558c454eeae47718dfd67c40e6c2c12"
+}
+
+# 2026-12-02 18:20:11 WIB
+{
+  "action": "order:read",
+  "activity": "decide",
+  "actor": {
+    "dpop_jkt": "3rDgp3JxMUVzi9oChwu01Nah2dHchQbNNIEAQh42US0",
+    "ip": "172.30.1.66",
+    "principal": "Customer::\"sari\"",
+    "roles": [
+      "customer"
+    ],
+    "session": "5cQWRmnac18niPFeeONuZVWK",
+    "user": "sari"
+  },
+  "class": "authorization",
+  "decision": "allow",
+  "http": {
+    "host": "api.gapura.localhost",
+    "method": "GET",
+    "path": "/orders"
+  },
+  "ingested_at": "2026-12-03T01:20:11.508+07:00",
+  "latency_us": {
+    "cedar": 273,
+    "dpop": 97,
+    "jwt": 101,
+    "pip": 6,
+    "risk": 4,
+    "tls": 0,
+    "total": 2371,
+    "upstream": 1868
+  },
+  "policy": [
+    "customer-own-orders"
+  ],
+  "resource": {
+    "id": "own:sari",
+    "owner": "Customer::\"sari\"",
+    "type": "Order"
+  },
+  "risk": {
+    "band": "allow",
+    "behavior": 20,
+    "device": 20,
+    "identity": 40,
+    "r": 22,
+    "threat": 0,
+    "weights": [
+      0.3,
+      0.25,
+      0.25,
+      0.2
+    ]
+  },
+  "scenario": "S2",
+  "severity": "info",
+  "simulated": false,
+  "source": "gateway",
+  "status": 200,
+  "time": "2026-12-03T01:20:11.481+07:00",
+  "tls": {
+    "group": "X25519MLKEM768",
+    "version": "TLSv1.3"
+  },
+  "trace_id": "1dd310e446a84ecf8647d8bf6833cb7d"
+}
+
+# 2026-12-02 18:20:46 WIB
+{
+  "action": "order:read",
+  "activity": "decide",
+  "actor": {
+    "dpop_jkt": "OkyNNX4d0YnYJrYjwlPpcs-m_ToH99ob24zK-XK6lPU",
+    "ip": "172.30.1.66",
+    "principal": "Customer::\"sari\"",
+    "roles": [
+      "customer"
+    ],
+    "session": "CYzaHIMODWr_4MFsOPXl9dRD",
+    "user": "sari"
+  },
+  "class": "authorization",
+  "decision": "allow",
+  "http": {
+    "host": "api.gapura.localhost",
+    "method": "GET",
+    "path": "/orders"
+  },
+  "ingested_at": "2026-12-03T01:20:45.587+07:00",
+  "latency_us": {
+    "cedar": 227,
+    "dpop": 83,
+    "jwt": 97,
+    "pip": 6,
+    "risk": 4,
+    "tls": 0,
+    "total": 2208,
+    "upstream": 1765
+  },
+  "policy": [
+    "customer-own-orders"
+  ],
+  "resource": {
+    "id": "own:sari",
+    "owner": "Customer::\"sari\"",
+    "type": "Order"
+  },
+  "risk": {
+    "band": "allow",
+    "behavior": 20,
+    "device": 20,
+    "identity": 40,
+    "r": 22,
+    "threat": 0,
+    "weights": [
+      0.3,
+      0.25,
+      0.25,
+      0.2
+    ]
+  },
+  "scenario": "S2",
+  "severity": "info",
+  "simulated": false,
+  "source": "gateway",
+  "status": 200,
+  "time": "2026-12-03T01:20:45.556+07:00",
+  "tls": {
+    "group": "X25519MLKEM768",
+    "version": "TLSv1.3"
+  },
+  "trace_id": "607d740df27f45169f303b77e995a995"
+}
+
+# 2026-12-02 18:21:17 WIB
+{
+  "action": "order:read",
+  "activity": "decide",
+  "actor": {
+    "dpop_jkt": "vvEhLhnXrmfWNhSL1NAElYpqFfoo9BwI41G01UGBfic",
+    "ip": "172.30.1.66",
+    "principal": "Customer::\"sari\"",
+    "roles": [
+      "customer"
+    ],
+    "session": "X65876A9_ylLq3txZiQHhO6l",
+    "user": "sari"
+  },
+  "class": "authorization",
+  "decision": "allow",
+  "http": {
+    "host": "api.gapura.localhost",
+    "method": "GET",
+    "path": "/orders"
+  },
+  "ingested_at": "2026-12-03T01:21:17.452+07:00",
+  "latency_us": {
+    "cedar": 292,
+    "dpop": 89,
+    "jwt": 142,
+    "pip": 6,
+    "risk": 4,
+    "tls": 0,
+    "total": 2481,
+    "upstream": 1922
+  },
+  "policy": [
+    "customer-own-orders"
+  ],
+  "resource": {
+    "id": "own:sari",
+    "owner": "Customer::\"sari\"",
+    "type": "Order"
+  },
+  "risk": {
+    "band": "allow",
+    "behavior": 20,
+    "device": 20,
+    "identity": 40,
+    "r": 22,
+    "threat": 0,
+    "weights": [
+      0.3,
+      0.25,
+      0.25,
+      0.2
+    ]
+  },
+  "scenario": "S2",
+  "severity": "info",
+  "simulated": false,
+  "source": "gateway",
+  "status": 200,
+  "time": "2026-12-03T01:21:17.419+07:00",
+  "tls": {
+    "group": "X25519MLKEM768",
+    "version": "TLSv1.3"
+  },
+  "trace_id": "84b8bc49e385453eb586affcd3ce2794"
+}
+

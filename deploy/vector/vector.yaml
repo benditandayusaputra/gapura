@@ -24,6 +24,10 @@ sources:
     type: file
     include: [/var/log/keycloak/keycloak.log]
     read_from: end
+  wazuh_alerts:
+    type: file
+    include: [/var/ossec/logs/alerts/alerts.json]
+    read_from: end
 
 transforms:
   pg_norm:
@@ -59,9 +63,32 @@ transforms:
         "error": kv.error,
         "detail": p.message
       }
+  wazuh_norm:
+    type: remap
+    inputs: [wazuh_alerts]
+    drop_on_abort: true
+    source: |
+      a = parse_json!(.message)
+      if !exists(a.rule.id) { abort }
+      ts = parse_timestamp(a.timestamp, "%Y-%m-%dT%H:%M:%S%.3f%z") ?? now()
+      lvl = to_int(a.rule.level) ?? 0
+      sev = "high"
+      if lvl >= 12 { sev = "critical" }
+      . = {
+        "time": format_timestamp!(ts, format: "%Y-%m-%dT%H:%M:%S%.3f%:z", timezone: "Asia/Jakarta"),
+        "class": "detection", "activity": "wazuh_alert", "source": "wazuh", "simulated": false,
+        "severity": sev,
+        "scenario": a.data.scenario, "trace_id": a.data.trace_id,
+        "rule": {"id": a.rule.id, "level": a.rule.level, "description": a.rule.description,
+                 "mitre": a.rule.mitre, "firedtimes": a.rule.firedtimes},
+        "alert_id": a.id,
+        "actor": a.data.actor, "resource": a.data.resource,
+        "ref": {"source": a.data.source, "activity": a.data.activity, "time": a.data.time},
+        "detail": a.rule.description
+      }
   all:
     type: remap
-    inputs: [gapura, pg_norm, kc_norm]
+    inputs: [gapura, pg_norm, kc_norm, wazuh_norm]
     source: |
       del(.path)
       del(.source_type)
@@ -77,7 +104,8 @@ transforms:
         || (.class == "heartbeat" && .activity == "heartbeat_missing")
       heartbeat: '.class == "heartbeat" && .activity == "beat"'
       wazuh: >-
-        !(.class == "heartbeat" && .activity == "beat")
+        .source != "wazuh"
+        && !(.class == "heartbeat" && .activity == "beat")
         && !(.class == "authorization" && .decision == "allow")
         && !(.class == "tls" && .severity == "info")
 

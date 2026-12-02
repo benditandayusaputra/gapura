@@ -11,9 +11,6 @@ x-rust: &rust
     GAPURA_SVID_DIR: /run/svid
     GAPURA_VECTOR_URL: https://vector:8687/events
     GAPURA_ASSERT_PUB: /run/keys/gateway-assert.pub
-  volumes: &rust-vol
-    - ./.secrets/svid:/run/svid:ro
-    - ./.secrets/keys/gateway-assert.pub:/run/keys/gateway-assert.pub:ro
 
 networks:
   z1-internet:
@@ -41,6 +38,7 @@ volumes:
   wazuh-manager-etc:
   wazuh-manager-logs:
   vector-data:
+  wazuh-alerts:
 
 services:
   # ------------------------------------------------------------------ PKI (rotasi SVID 1 jam)
@@ -69,10 +67,11 @@ services:
       WAZUH_CA: /run/wazuh/root-ca.pem
       UP_WAZUH: https://wazuh.dashboard:5601
     volumes:
-      - ./.secrets/svid:/run/svid:ro
+      - ./.secrets/svid/gateway:/run/svid:ro
       - ./.secrets/pki/web.crt:/run/pki/web.crt:ro
       - ./.secrets/pki/web.key:/run/pki/web.key:ro
-      - ./.secrets/keys:/run/keys:ro
+      - ./.secrets/keys/gateway-assert.key:/run/keys/gateway-assert.key:ro
+      - ./.secrets/keys/soar-caep.pub:/run/keys/soar-caep.pub:ro
       - ./.secrets/wazuh-certs:/run/wazuh:ro
     user: root   # bind port 443 inside the container
     ports:
@@ -91,6 +90,9 @@ services:
   svc-order:
     <<: *rust
     command: ["svc-order"]
+    volumes:
+      - ./.secrets/svid/svc-order:/run/svid:ro
+      - ./.secrets/keys/gateway-assert.pub:/run/keys/gateway-assert.pub:ro
     environment:
       <<: *rust-env
       PGPASSWORD: ${SVC_ORDER_DB_PASSWORD}
@@ -102,6 +104,9 @@ services:
   svc-customer:
     <<: *rust
     command: ["svc-customer"]
+    volumes:
+      - ./.secrets/svid/svc-customer:/run/svid:ro
+      - ./.secrets/keys/gateway-assert.pub:/run/keys/gateway-assert.pub:ro
     environment:
       <<: *rust-env
       PGPASSWORD: ${SVC_CUSTOMER_DB_PASSWORD}
@@ -114,6 +119,9 @@ services:
   svc-hr:
     <<: *rust
     command: ["svc-hr"]
+    volumes:
+      - ./.secrets/svid/svc-hr:/run/svid:ro
+      - ./.secrets/keys/gateway-assert.pub:/run/keys/gateway-assert.pub:ro
     environment:
       <<: *rust-env
       PGPASSWORD: ${SVC_HR_DB_PASSWORD}
@@ -136,7 +144,7 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql
       - pglog:/var/log/postgresql
-      - ./.secrets/svid:/run/svid:ro
+      - ./.secrets/svid/postgres:/run/svid:ro
     networks:
       z4-data: { ipv4_address: 172.30.4.10 }
     healthcheck:
@@ -172,11 +180,12 @@ services:
     command: ["--config", "/etc/vector/vector.yaml"]
     volumes:
       - ./deploy/vector/vector.yaml:/etc/vector/vector.yaml:ro
-      - ./.secrets/svid:/run/svid:ro
+      - ./.secrets/svid/vector:/run/svid:ro
       - pglog:/var/log/postgresql:ro
       - kclog:/var/log/keycloak:ro
       - events:/events
       - vector-data:/var/lib/vector
+      - wazuh-alerts:/var/ossec/logs/alerts:ro
     networks:
       z3-app: { ipv4_address: 172.30.3.60 }
       z5-sec: { ipv4_address: 172.30.5.60 }
@@ -189,7 +198,7 @@ services:
     environment:
       GAPURA_SVID_DIR: /run/svid
     volumes:
-      - ./.secrets/svid:/run/svid:ro
+      - ./.secrets/svid/vector:/run/svid:ro
 
   soar:
     <<: *rust
@@ -201,7 +210,7 @@ services:
       KC_INTERNAL: http://keycloak:8080
       SOAR_CLIENT_SECRET: ${SOAR_CLIENT_SECRET}
     volumes:
-      - ./.secrets/svid:/run/svid:ro
+      - ./.secrets/svid/soar:/run/svid:ro
       - ./.secrets/keys/soar-caep.key:/run/keys/soar-caep.key:ro
     networks:
       z2-ingress: { ipv4_address: 172.30.2.50 }
@@ -216,7 +225,7 @@ services:
       LEDGER_DIR: /data
       LEDGER_EXPORT_DIR: /export
     volumes:
-      - ./.secrets/svid:/run/svid:ro
+      - ./.secrets/svid/ledger:/run/svid:ro
       - ledger-data:/data
       - ./bukti/kunci:/export
     networks:
@@ -236,7 +245,7 @@ services:
       BENCH_DIR: /bench
     user: root
     volumes:
-      - ./.secrets/svid:/run/svid:ro
+      - ./.secrets/svid/console-api:/run/svid:ro
       - ./.secrets/keys/gateway-assert.pub:/run/keys/gateway-assert.pub:ro
       - ./web/build:/srv/web:ro
       - ./recordings:/recordings
@@ -266,6 +275,7 @@ services:
       - ./.secrets/wazuh-certs/root-ca-manager.pem:/etc/ssl/root-ca.pem:ro
       - ./.secrets/wazuh-certs/wazuh.manager.pem:/etc/ssl/filebeat.pem:ro
       - ./.secrets/wazuh-certs/wazuh.manager-key.pem:/etc/ssl/filebeat.key:ro
+      - wazuh-alerts:/var/ossec/logs/alerts
     networks:
       z5-sec:
         ipv4_address: 172.30.5.70
@@ -316,3 +326,44 @@ services:
       z5-sec:
         ipv4_address: 172.30.5.72
         aliases: [wazuh.dashboard]
+
+  # ------------------------------------------------------------------ Z1 Internet: penyerang, trafik, benchmark
+  redteam:
+    build: redteam
+    image: gapura/redteam:dev
+    restart: unless-stopped
+    command: ["sleep", "infinity"]
+    extra_hosts: &gwhosts
+      - "api.gapura.localhost:172.30.1.10"
+      - "auth.gapura.localhost:172.30.1.10"
+      - "konsol.gapura.localhost:172.30.1.10"
+      - "niaga.gapura.localhost:172.30.1.10"
+      - "wazuh.gapura.localhost:172.30.1.10"
+      - "phish.localhost:172.30.1.10"
+    environment:
+      GATEWAY_IP: 172.30.1.10
+      STATE_DIR: /state
+      BUKTI_DIR: /bukti
+    volumes:
+      - ./redteam:/redteam
+      - ./.secrets/pki/browser-ca.crt:/run/pki/browser-ca.crt:ro
+      - ./.secrets/pki/web.crt:/run/pki/web.crt:ro
+      - ./.secrets/redteam:/state
+      - ./bukti:/bukti
+    shm_size: 512m
+    networks:
+      z1-internet: { ipv4_address: 172.30.1.66 }
+
+  bench:
+    image: grafana/k6:1.8.3@sha256:2cd9cd09e4119340a122aaf06f30cf3009c19db23b87954909fba0d3eda58e08
+    profiles: [tools]
+    extra_hosts: *gwhosts
+    environment:
+      SSL_CERT_FILE: /run/pki/browser-ca.crt
+      GATEWAY_IP: 172.30.1.10
+    volumes:
+      - ./bench:/bench
+      - ./bukti/bench:/out
+      - ./.secrets/pki/browser-ca.crt:/run/pki/browser-ca.crt:ro
+    networks:
+      z1-internet: { ipv4_address: 172.30.1.30 }

@@ -104,7 +104,9 @@ for cid, host in (("niaga-web", "niaga"), ("konsol-web", "konsol")):
 
 call("POST", f"{A}/clients", {
     "clientId": "soar", "name": "SOAR mini (Admin API)", "publicClient": False, "secret": "${SOAR_CLIENT_SECRET}",
-    "serviceAccountsEnabled": True, "standardFlowEnabled": False, "directAccessGrantsEnabled": False})
+    "serviceAccountsEnabled": True, "standardFlowEnabled": False, "directAccessGrantsEnabled": False,
+    # Keycloak 26.8: Admin REST API requires the kc-admin-api audience.
+    "defaultClientScopes": ["basic", "service_account", "roles", "kc-admin-api"]})
 clients, _ = call("GET", f"{A}/clients?clientId=soar")
 sa, _ = call("GET", f"{A}/clients/{clients[0]['id']}/service-account-user")
 rm, _ = call("GET", f"{A}/clients?clientId=realm-management")
@@ -113,17 +115,26 @@ want = [r for r in rm_roles if r["name"] in ("manage-users", "view-users")]
 call("POST", f"{A}/users/{sa['id']}/role-mappings/clients/{rm[0]['id']}", want)
 
 # Browser flow: cookie OR (username form + passkey). No password authenticator anywhere.
+# A user who already enrolled a passkey must use it (conditional-user-configured); a user without
+# one finishes the username step and is sent straight to the passkey registration required action.
 call("POST", f"{A}/authentication/flows", {"alias": "gapura-passkey", "providerId": "basic-flow", "topLevel": True,
                                             "builtIn": False, "description": "Masuk hanya dengan passkey"})
 call("POST", f"{A}/authentication/flows/gapura-passkey/executions/execution", {"provider": "auth-cookie"})
 call("POST", f"{A}/authentication/flows/gapura-passkey/executions/flow",
      {"alias": "gapura-passkey-forms", "type": "basic-flow", "description": "username lalu passkey"})
 call("POST", f"{A}/authentication/flows/gapura-passkey-forms/executions/execution", {"provider": "auth-username-form"})
-call("POST", f"{A}/authentication/flows/gapura-passkey-forms/executions/execution", {"provider": "webauthn-authenticator-passwordless"})
+call("POST", f"{A}/authentication/flows/gapura-passkey-forms/executions/flow",
+     {"alias": "gapura-passkey-cond", "type": "basic-flow", "description": "passkey bila sudah terdaftar"})
+call("POST", f"{A}/authentication/flows/gapura-passkey-cond/executions/execution", {"provider": "conditional-user-configured"})
+call("POST", f"{A}/authentication/flows/gapura-passkey-cond/executions/execution", {"provider": "webauthn-authenticator-passwordless"})
 execs, _ = call("GET", f"{A}/authentication/flows/gapura-passkey/executions")
 for e in execs:
-    req = "ALTERNATIVE" if e["level"] == 0 else "REQUIRED"
-    e["requirement"] = req
+    if e["level"] == 0:
+        e["requirement"] = "ALTERNATIVE"
+    elif e.get("displayName", "").lower().startswith("gapura-passkey-cond") or e.get("authenticationFlow") and e["level"] == 1:
+        e["requirement"] = "CONDITIONAL"
+    else:
+        e["requirement"] = "REQUIRED"
     call("PUT", f"{A}/authentication/flows/gapura-passkey/executions", e)
 realm, _ = call("GET", A)
 realm["browserFlow"] = "gapura-passkey"
@@ -156,7 +167,8 @@ for c in export["clients"]:
         c["secret"] = "${SOAR_CLIENT_SECRET}"
 export["users"] = [
     {"username": u, "enabled": True, "firstName": f, "lastName": l, "email": f"{u}@nusaniaga.example",
-     "emailVerified": True, "attributes": {"region": [reg], "department": [dept]}, "realmRoles": [role, "default-roles-nusaniaga"]}
+     "emailVerified": True, "attributes": {"region": [reg], "department": [dept]}, "realmRoles": [role, "default-roles-nusaniaga"],
+     "requiredActions": ["webauthn-register-passwordless"]}
     for (u, f, l, role, reg, dept) in USERS
 ]
 export["users"].append({"username": "service-account-soar", "enabled": True, "serviceAccountClientId": "soar",
@@ -164,4 +176,6 @@ export["users"].append({"username": "service-account-soar", "enabled": True, "se
                         "clientRoles": {"realm-management": ["manage-users", "view-users"]}})
 with open(OUT, "w", encoding="utf-8") as f:
     json.dump(export, f, indent=2, ensure_ascii=False)
+for e in execs:
+    print("  flow:", "  " * e["level"], e.get("displayName"), e["requirement"])
 print(f"realm exported to {OUT}: {len(export['users'])} users, browserFlow={export.get('browserFlow')}")
