@@ -4,16 +4,29 @@ Catatan progres, keputusan, versi yang dipin, penyimpangan dari spesifikasi, dan
 Zona waktu WIB. Fase berjalan: **Fase 3 akhir / Fase 4** (benchmark, bukti, laporan).
 Nama tim di sampul laporan masih `[NAMA TIM]` (belum diisi pengguna).
 
-## Ringkasan posisi
+## Ringkasan posisi (2026-12-03 05:05 WIB)
 
 | Fase | Status | Gerbang |
 | --- | --- | --- |
-| 0 Fondasi dan spike | selesai: spike A sampai G punya hasil (semua lulus, tanpa cadangan) | G0 lulus |
-| 1 Jalur akses | selesai: gateway, layanan, PostgreSQL, realm, harness, tes S1 S2 S4 S5 | G1: tes 3x dari reset lulus (2026-12-03 01:19 sampai 01:21); login Windows Hello asli menunggu pengguna |
-| 2 Deteksi dan respons | selesai: Vector, Wazuh, SOAR, CAEP, ledger, risiko v2, tes S6 sampai S10 | G2 lulus: 13 tes 3x dari reset (01:26 sampai 01:31), S8 2,0 detik |
-| 3 Ruang Kendali | 7 layar + Nusa Niaga + phishing; lint-desain dan lint-teks lulus; benchmark berjalan | D1 (persetujuan desain) menunggu pengguna |
-| 4 Bukti dan laporan | skrip bukti, render terminal, manifest ML-DSA-65, pembangun laporan siap | belum |
-| 5 Gladi | naskah demo dan daftar periksa ditulis (`docs/NASKAH_DEMO.md`, `docs/CEKLIS_DEMO.md`); reset 9 sampai 12 detik | belum |
+| 0 Fondasi dan spike | selesai, spike A sampai G lulus tanpa cadangan | G0 lulus |
+| 1 Jalur akses | selesai | G1 lulus untuk tes (3x dari reset); login Windows Hello asli menunggu pengguna |
+| 2 Deteksi dan respons | selesai | G2 lulus (S8 1,00 detik) |
+| 3 Ruang Kendali | 7 layar + Nusa Niaga + phishing, lint-desain, lint-teks, axe-core (0 pelanggaran) lulus; benchmark B1 selesai | D1 (persetujuan desain oleh pengguna) belum diberikan; G3 lulus selain D1 |
+| 4 Bukti dan laporan | `just bukti` dari commit bccc356 (working tree bersih), 34 screenshot otomatis, manifest 199 berkas ditandatangani ML-DSA-65, laporan DOCX/PDF 42 halaman | G4 sebagian: screenshot manual SS-03, SS-04, SS-05, SS-07, SS-08 belum ada (dicatat jujur di BAB 9 laporan) |
+| 5 Gladi | naskah demo dan daftar periksa ada; reset 10 sampai 12 detik | G5 menunggu pengguna: dua kali gladi, video cadangan OBS. T5.4 (VPS) tidak dikerjakan, butuh izin |
+
+### Hasil utama
+- 15 tes skenario (S1 sampai S11) lulus tiga putaran berturut-turut dari `just reset` (04.47 sampai 04.53 WIB). Putaran sebelumnya (04.41) gagal satu tes S3 karena race di harness (pemeriksaan pita sebelum SPA dimuat); diperbaiki dengan penantian elemen tanpa mengubah kondisi tes (commit 98e8865). Log gagal disimpan.
+- S8: akses honeytoken sampai penolakan pertama 1,00 detik, Wazuh 0,048 detik.
+- B1 (commit ce5cd79, 02.58 sampai 03.35 WIB): tambahan p95 8,96 ms (koneksi dipakai ulang, target tercapai) dan 16,55 ms (koneksi baru per permintaan, tidak tercapai). Biaya kontrol di dalam gateway rata-rata 1,39 ms. Percobaan benchmark pertama (terganggu build image reporter) disimpan di `bukti/bench/raw_percobaan1` dan `summary_percobaan1.json`.
+- Handshake: +2.264 byte (proposal 2.272; selisih 8 byte = ekstensi ec_point_formats di ClientHello klasik, diverifikasi tshark -V).
+
+### Menunggu pengguna
+1. D1: tinjau screenshot `bukti/ss/` (Peta SS-01, Mode Juri SS-21) dan setujui atau minta perubahan desain.
+2. Izin memasang `.secrets/pki/browser-ca.crt` ke store sertifikat CurrentUser (pengganti `mkcert -install`) agar Chrome biasa bisa membuka `*.gapura.localhost` untuk demo dan Windows Hello.
+3. Screenshot manual: SS-03 (Docker Desktop/Task Manager), SS-04 (Wi-Fi mati + `just uji-semua` lulus), SS-05 (Chrome DevTools Security, X25519MLKEM768), SS-07 (Wireshark key_share), SS-08 (dialog Windows Hello). Setelah ada, BAB 9 butir 11 diperbarui dan laporan dibangun ulang.
+4. Nama tim untuk sampul (`[NAMA TIM]`).
+5. Gladi dua kali dan video cadangan OBS (Fase 5).
 
 ## T0.1 Prasyarat (2026-12-03)
 
@@ -158,9 +171,12 @@ Pemetaan ATT&CK diverifikasi terhadap basis data MITRE Wazuh 4.14.11 (`/var/osse
 | K16 | S11: registry lokal 127.0.0.1:5000, kunci cosign lokal, tanda tangan tanpa unggahan Rekor (`--tlog-upload=false`, verifikasi `--insecure-ignore-tlog`) | Demo harus jalan luring. Tes S11 memeriksa event yang dicatat `just pasang` |
 | K17 | Pemeriksaan aksesibilitas: axe-core 4.14.1 disuntikkan ke setiap layar lewat Playwright | Pustaka disimpan lokal di `evidence/axe.min.js` |
 
-## Pekerjaan berikutnya
+## Keputusan Fase 3 sampai 5
 
-1. Benchmark B1 penuh (`just bench`), lalu layar Kinerja.
-2. S11 (`scripts/tandatangani.sh`, `scripts/s11.sh`).
-3. `just bukti` dari kondisi bersih, axe-core, laporan.
-4. Butir yang butuh pengguna: persetujuan desain D1, Windows Hello (SS-08), screenshot manual SS-03, SS-04, SS-05, SS-07, izin memasang CA demo di store CurrentUser.
+| ID | Keputusan | Alasan |
+| --- | --- | --- |
+| K18 | Benchmark diulang di kondisi tenang; hasil percobaan pertama disimpan, tidak dibuang | percobaan pertama bersamaan dengan build image reporter |
+| K19 | Log event bukti tidak memuat event B1 dan baris pgAudit (1,8 juta baris SELECT dari benchmark); jumlah pgAudit per pengguna di `bukti/log/pgaudit_ringkasan_*.txt` | ukuran berkas; data lengkap tetap di volume `events` |
+| K20 | Manifest tidak memuat berkasnya sendiri dan hasil verifikasinya (SS-31) | SS-31 dibuat setelah manifest ditandatangani |
+| K21 | `just bukti` membuat ulang semua container Rust dari image commit yang diuji dan mencatat status Git di luar `bukti/` | pemeriksaan menemukan container berjalan dari image build sebelumnya |
+| K22 | Screenshot manual tidak dipalsukan: laporan menyebut belum ada dan menunjuk bukti otomatis untuk klaim yang sama | CLAUDE.md, kejujuran bukti |
