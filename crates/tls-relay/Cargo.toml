@@ -1,0 +1,13 @@
+[package]
+name = "tls-relay"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+common.workspace = true
+anyhow.workspace = true
+axum.workspace = true
+reqwest.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

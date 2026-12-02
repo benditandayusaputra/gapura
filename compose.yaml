@@ -1,0 +1,318 @@
+# GAPURA prototipe: seluruh stack di satu laptop.
+# Semua port host hanya di 127.0.0.1. Z2 sampai Z5 internal (tanpa jalan keluar ke internet).
+# Rahasia dibuat `just bootstrap` ke .secrets/ dan .env (keduanya di .gitignore).
+name: gapura
+
+x-rust: &rust
+  image: gapura/rust:dev
+  restart: unless-stopped
+  environment: &rust-env
+    RUST_LOG: info
+    GAPURA_SVID_DIR: /run/svid
+    GAPURA_VECTOR_URL: https://vector:8687/events
+    GAPURA_ASSERT_PUB: /run/keys/gateway-assert.pub
+  volumes: &rust-vol
+    - ./.secrets/svid:/run/svid:ro
+    - ./.secrets/keys/gateway-assert.pub:/run/keys/gateway-assert.pub:ro
+
+networks:
+  z1-internet:
+    ipam: { config: [{ subnet: 172.30.1.0/24 }] }
+  z2-ingress:
+    internal: true
+    ipam: { config: [{ subnet: 172.30.2.0/24 }] }
+  z3-app:
+    internal: true
+    ipam: { config: [{ subnet: 172.30.3.0/24 }] }
+  z4-data:
+    internal: true
+    ipam: { config: [{ subnet: 172.30.4.0/24 }] }
+  z5-sec:
+    internal: true
+    ipam: { config: [{ subnet: 172.30.5.0/24 }] }
+
+volumes:
+  pgdata:
+  pglog:
+  kclog:
+  events:
+  ledger-data:
+  wazuh-indexer-data:
+  wazuh-manager-etc:
+  wazuh-manager-logs:
+  vector-data:
+
+services:
+  # ------------------------------------------------------------------ PKI (rotasi SVID 1 jam)
+  pki:
+    image: gapura/rust:dev
+    restart: unless-stopped
+    user: root
+    network_mode: none
+    command: ["pki-tool", "rotate", "/secrets", "1200"]
+    volumes:
+      - ./.secrets:/secrets
+
+  # ------------------------------------------------------------------ Z2 Ingress: GAPURA Gateway (PEP)
+  gateway:
+    <<: *rust
+    command: ["gateway"]
+    environment:
+      <<: *rust-env
+      GATEWAY_WEB_CERT: /run/pki/web.crt
+      GATEWAY_WEB_KEY: /run/pki/web.key
+      GAPURA_ASSERT_KEY: /run/keys/gateway-assert.key
+      CAEP_PUB: /run/keys/soar-caep.pub
+      KC_INTERNAL: http://keycloak:8080
+      INTERNAL_ADDR: 172.30.5.10:8081
+      GAPURA_BENCH: "1"
+      WAZUH_CA: /run/wazuh/root-ca.pem
+      UP_WAZUH: https://wazuh.dashboard:5601
+    volumes:
+      - ./.secrets/svid:/run/svid:ro
+      - ./.secrets/pki/web.crt:/run/pki/web.crt:ro
+      - ./.secrets/pki/web.key:/run/pki/web.key:ro
+      - ./.secrets/keys:/run/keys:ro
+      - ./.secrets/wazuh-certs:/run/wazuh:ro
+    user: root   # bind port 443 inside the container
+    ports:
+      - "127.0.0.1:443:443"
+    networks:
+      z1-internet: { ipv4_address: 172.30.1.10, gw_priority: 10 }
+      z2-ingress: { ipv4_address: 172.30.2.10 }
+      z3-app: { ipv4_address: 172.30.3.10 }
+      z5-sec: { ipv4_address: 172.30.5.10 }
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://172.30.5.10:8081/healthz"]
+      interval: 5s
+      retries: 30
+
+  # ------------------------------------------------------------------ Z3 Aplikasi
+  svc-order:
+    <<: *rust
+    command: ["svc-order"]
+    environment:
+      <<: *rust-env
+      PGPASSWORD: ${SVC_ORDER_DB_PASSWORD}
+    networks:
+      z3-app: { ipv4_address: 172.30.3.11 }
+      z4-data: { ipv4_address: 172.30.4.11 }
+    depends_on: { postgres: { condition: service_healthy } }
+
+  svc-customer:
+    <<: *rust
+    command: ["svc-customer"]
+    environment:
+      <<: *rust-env
+      PGPASSWORD: ${SVC_CUSTOMER_DB_PASSWORD}
+      COL_KEY: ${COL_KEY}
+    networks:
+      z3-app: { ipv4_address: 172.30.3.12 }
+      z4-data: { ipv4_address: 172.30.4.12 }
+    depends_on: { postgres: { condition: service_healthy } }
+
+  svc-hr:
+    <<: *rust
+    command: ["svc-hr"]
+    environment:
+      <<: *rust-env
+      PGPASSWORD: ${SVC_HR_DB_PASSWORD}
+    networks:
+      z3-app: { ipv4_address: 172.30.3.13 }
+      z4-data: { ipv4_address: 172.30.4.13 }
+    depends_on: { postgres: { condition: service_healthy } }
+
+  # ------------------------------------------------------------------ Z4 Data
+  postgres:
+    build: deploy/postgres
+    image: gapura/postgres:18.7
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      SVC_ORDER_DB_PASSWORD: ${SVC_ORDER_DB_PASSWORD}
+      SVC_CUSTOMER_DB_PASSWORD: ${SVC_CUSTOMER_DB_PASSWORD}
+      SVC_HR_DB_PASSWORD: ${SVC_HR_DB_PASSWORD}
+      COL_KEY: ${COL_KEY}
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - pglog:/var/log/postgresql
+      - ./.secrets/svid:/run/svid:ro
+    networks:
+      z4-data: { ipv4_address: 172.30.4.10 }
+    healthcheck:
+      test: ["CMD-SHELL", "gosu postgres psql -d nusaniaga -tAc 'select 1' >/dev/null"]
+      interval: 5s
+      retries: 60
+
+  # ------------------------------------------------------------------ Z5 Keamanan
+  keycloak:
+    build: deploy/keycloak
+    image: gapura/keycloak:26.8.2
+    restart: unless-stopped
+    command: ["start", "--optimized", "--import-realm", "--http-enabled=true", "--hostname=https://auth.gapura.localhost",
+              "--proxy-headers=xforwarded", "--log=console,file", "--log-file=/var/log/keycloak/keycloak.log",
+              "--log-file-output=json", "--log-level=INFO,org.keycloak.events:DEBUG"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD}
+      SOAR_CLIENT_SECRET: ${SOAR_CLIENT_SECRET}
+      JAVA_OPTS_KC_HEAP: "-Xms256m -Xmx768m"
+    volumes:
+      - kclog:/var/log/keycloak
+    networks:
+      z5-sec: { ipv4_address: 172.30.5.20 }
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q UP <&3"]
+      interval: 5s
+      retries: 60
+
+  vector:
+    image: timberio/vector:0.63.0-debian@sha256:66a72f7c2ba5e0a8a188cf8d5ea50eb7f9802b24150190fed33e577eb60bba54
+    restart: unless-stopped
+    command: ["--config", "/etc/vector/vector.yaml"]
+    volumes:
+      - ./deploy/vector/vector.yaml:/etc/vector/vector.yaml:ro
+      - ./.secrets/svid:/run/svid:ro
+      - pglog:/var/log/postgresql:ro
+      - kclog:/var/log/keycloak:ro
+      - events:/events
+      - vector-data:/var/lib/vector
+    networks:
+      z3-app: { ipv4_address: 172.30.3.60 }
+      z5-sec: { ipv4_address: 172.30.5.60 }
+
+  vector-relay:
+    image: gapura/rust:dev
+    restart: unless-stopped
+    command: ["tls-relay"]
+    network_mode: service:vector
+    environment:
+      GAPURA_SVID_DIR: /run/svid
+    volumes:
+      - ./.secrets/svid:/run/svid:ro
+
+  soar:
+    <<: *rust
+    command: ["soar"]
+    environment:
+      <<: *rust-env
+      CAEP_KEY: /run/keys/soar-caep.key
+      GATEWAY_INTERNAL: http://172.30.5.10:8081
+      KC_INTERNAL: http://keycloak:8080
+      SOAR_CLIENT_SECRET: ${SOAR_CLIENT_SECRET}
+    volumes:
+      - ./.secrets/svid:/run/svid:ro
+      - ./.secrets/keys/soar-caep.key:/run/keys/soar-caep.key:ro
+    networks:
+      z2-ingress: { ipv4_address: 172.30.2.50 }
+      z5-sec: { ipv4_address: 172.30.5.50 }
+
+  ledger:
+    <<: *rust
+    command: ["ledger"]
+    user: root
+    environment:
+      <<: *rust-env
+      LEDGER_DIR: /data
+      LEDGER_EXPORT_DIR: /export
+    volumes:
+      - ./.secrets/svid:/run/svid:ro
+      - ledger-data:/data
+      - ./bukti/kunci:/export
+    networks:
+      z5-sec: { ipv4_address: 172.30.5.55 }
+
+  console-api:
+    <<: *rust
+    command: ["console-api"]
+    environment:
+      <<: *rust-env
+      GATEWAY_INTERNAL: http://172.30.5.10:8081
+      REDTEAM_AGENT: http://redteam:8099
+      TRAFFICGEN: http://trafficgen:8098
+      GIT_COMMIT: ${GIT_COMMIT:-dev}
+      WEB_DIR: /srv/web
+      RECORDINGS_DIR: /recordings
+      BENCH_DIR: /bench
+    user: root
+    volumes:
+      - ./.secrets/svid:/run/svid:ro
+      - ./.secrets/keys/gateway-assert.pub:/run/keys/gateway-assert.pub:ro
+      - ./web/build:/srv/web:ro
+      - ./recordings:/recordings
+      - ./bukti/bench:/bench:ro
+    networks:
+      z1-internet: { ipv4_address: 172.30.1.40 }
+      z3-app: { ipv4_address: 172.30.3.40 }
+      z5-sec: { ipv4_address: 172.30.5.40 }
+
+  # ------------------------------------------------------------------ Wazuh single-node (SIEM)
+  wazuh-manager:
+    build: deploy/wazuh
+    image: gapura/wazuh-manager:4.14.11
+    restart: unless-stopped
+    hostname: wazuh.manager
+    environment:
+      INDEXER_URL: https://wazuh.indexer:9200
+      INDEXER_USERNAME: admin
+      INDEXER_PASSWORD: ${WAZUH_INDEXER_PASSWORD}
+      FILEBEAT_SSL_VERIFICATION_MODE: full
+      SSL_CERTIFICATE_AUTHORITIES: /etc/ssl/root-ca.pem
+      SSL_CERTIFICATE: /etc/ssl/filebeat.pem
+      SSL_KEY: /etc/ssl/filebeat.key
+      API_USERNAME: wazuh-wui
+      API_PASSWORD: ${WAZUH_API_PASSWORD}
+    volumes:
+      - ./.secrets/wazuh-certs/root-ca-manager.pem:/etc/ssl/root-ca.pem:ro
+      - ./.secrets/wazuh-certs/wazuh.manager.pem:/etc/ssl/filebeat.pem:ro
+      - ./.secrets/wazuh-certs/wazuh.manager-key.pem:/etc/ssl/filebeat.key:ro
+    networks:
+      z5-sec:
+        ipv4_address: 172.30.5.70
+        aliases: [wazuh.manager]
+
+  wazuh-indexer:
+    image: wazuh/wazuh-indexer:4.14.11@sha256:d7ebaad728e966403060912bc015a2618e152ac0459b66e8cc91db9ef06eeaea
+    restart: unless-stopped
+    hostname: wazuh.indexer
+    environment:
+      OPENSEARCH_JAVA_OPTS: "-Xms1g -Xmx1g"
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+      nofile: { soft: 65536, hard: 65536 }
+    volumes:
+      - wazuh-indexer-data:/var/lib/wazuh-indexer
+      - ./.secrets/wazuh-certs/root-ca.pem:/usr/share/wazuh-indexer/config/certs/root-ca.pem:ro
+      - ./.secrets/wazuh-certs/wazuh.indexer-key.pem:/usr/share/wazuh-indexer/config/certs/wazuh.indexer.key:ro
+      - ./.secrets/wazuh-certs/wazuh.indexer.pem:/usr/share/wazuh-indexer/config/certs/wazuh.indexer.pem:ro
+      - ./.secrets/wazuh-certs/admin.pem:/usr/share/wazuh-indexer/config/certs/admin.pem:ro
+      - ./.secrets/wazuh-certs/admin-key.pem:/usr/share/wazuh-indexer/config/certs/admin-key.pem:ro
+      - ./deploy/wazuh/wazuh.indexer.yml:/usr/share/wazuh-indexer/config/opensearch.yml:ro
+      - ./.secrets/wazuh/internal_users.yml:/usr/share/wazuh-indexer/config/opensearch-security/internal_users.yml:ro
+    networks:
+      z5-sec:
+        ipv4_address: 172.30.5.71
+        aliases: [wazuh.indexer]
+
+  wazuh-dashboard:
+    image: wazuh/wazuh-dashboard:4.14.11@sha256:af5d20412a212fe26cabce3e25325ed374d878c5a394524870709697d437d3b4
+    restart: unless-stopped
+    hostname: wazuh.dashboard
+    environment:
+      INDEXER_USERNAME: admin
+      INDEXER_PASSWORD: ${WAZUH_INDEXER_PASSWORD}
+      WAZUH_API_URL: https://wazuh.manager
+      DASHBOARD_USERNAME: kibanaserver
+      DASHBOARD_PASSWORD: ${WAZUH_DASHBOARD_PASSWORD}
+      API_USERNAME: wazuh-wui
+      API_PASSWORD: ${WAZUH_API_PASSWORD}
+    volumes:
+      - ./.secrets/wazuh-certs/wazuh.dashboard.pem:/usr/share/wazuh-dashboard/certs/wazuh-dashboard.pem:ro
+      - ./.secrets/wazuh-certs/wazuh.dashboard-key.pem:/usr/share/wazuh-dashboard/certs/wazuh-dashboard-key.pem:ro
+      - ./.secrets/wazuh-certs/root-ca.pem:/usr/share/wazuh-dashboard/certs/root-ca.pem:ro
+      - ./deploy/wazuh/opensearch_dashboards.yml:/usr/share/wazuh-dashboard/config/opensearch_dashboards.yml:ro
+    depends_on: [wazuh-indexer]
+    networks:
+      z5-sec:
+        ipv4_address: 172.30.5.72
+        aliases: [wazuh.dashboard]

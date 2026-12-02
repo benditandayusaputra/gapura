@@ -1,0 +1,13 @@
+.secrets/
+dist/
+target/
+node_modules/
+web/build/
+web/.svelte-kit/
+evidence/node_modules/
+__pycache__/
+.pytest_cache/
+*.pyc
+bukti/tmp/
+laporan/build/
+.env

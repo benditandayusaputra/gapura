@@ -1,0 +1,76 @@
+<!-- Aturan kustom GAPURA (SPEC_TEKNIS.md bagian 10). Event berasal dari Vector (NDJSON bergaya OCSF).
+     Pemetaan ATT&CK diverifikasi terhadap basis data MITRE bawaan Wazuh 4.14.11 (lihat STATUS.md). -->
+<group name="gapura,">
+
+  <rule id="100000" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="source">^gateway$|^svc-order$|^svc-customer$|^svc-hr$|^soar$|^ledger$|^console-api$|^postgres$|^keycloak$</field>
+    <description>GAPURA: event telemetri</description>
+  </rule>
+
+  <rule id="100100" level="15">
+    <if_sid>100000</if_sid>
+    <field name="activity">^honeytoken_access$</field>
+    <description>GAPURA: honeytoken "$(resource.title)" dibuka oleh $(actor.principal)</description>
+    <mitre>
+      <id>T1005</id>
+    </mitre>
+    <group>honeytoken,collection,</group>
+  </rule>
+
+  <rule id="100110" level="10">
+    <if_sid>100000</if_sid>
+    <field name="activity">^dpop_reject$</field>
+    <description>GAPURA: bukti DPoP gagal ($(reason)) untuk token $(actor.principal)</description>
+    <mitre>
+      <id>T1550.001</id>
+    </mitre>
+    <group>dpop,token_theft,</group>
+  </rule>
+
+  <rule id="100121" level="3">
+    <if_sid>100000</if_sid>
+    <field name="activity">^bola_deny$</field>
+    <description>GAPURA: penolakan BOLA ($(resource.id)) untuk $(actor.principal)</description>
+    <group>bola,</group>
+  </rule>
+
+  <rule id="100120" level="8" frequency="3" timeframe="300">
+    <if_matched_sid>100121</if_matched_sid>
+    <same_field>actor.session</same_field>
+    <description>GAPURA: 3 penolakan BOLA dari sesi yang sama dalam 5 menit (OWASP API1:2023)</description>
+    <group>bola,enumeration,</group>
+  </rule>
+
+  <rule id="100130" level="12">
+    <if_sid>100000</if_sid>
+    <field name="decision">^deny$</field>
+    <field name="risk.band">^deny$</field>
+    <description>GAPURA: akses $(actor.principal) ditolak karena skor risiko $(risk.r) (pita >= 80)</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>high_risk,</group>
+  </rule>
+
+  <rule id="100140" level="15">
+    <if_sid>100000</if_sid>
+    <field name="activity">^heartbeat_missing$</field>
+    <description>GAPURA: heartbeat telemetri $(resource.id) hilang lebih dari 15 detik (Defense Impairment)</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <group>defense_impairment,</group>
+  </rule>
+
+  <rule id="100150" level="15">
+    <if_sid>100000</if_sid>
+    <field name="activity">^verify_failed$</field>
+    <description>GAPURA: verifikasi audit ledger gagal ($(detail))</description>
+    <mitre>
+      <id>T1070</id>
+    </mitre>
+    <group>ledger,integrity,</group>
+  </rule>
+
+</group>

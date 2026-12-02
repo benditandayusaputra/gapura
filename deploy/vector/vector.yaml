@@ -1,0 +1,133 @@
+# Vector: pengumpul dan normalisasi telemetri GAPURA (Z3 + Z5).
+# Buffer disk Vector menggantikan Kafka 72 jam pada rancangan produksi.
+data_dir: /var/lib/vector
+timezone: Asia/Jakarta
+
+api:
+  enabled: true
+  address: 0.0.0.0:8686
+
+sources:
+  gapura:
+    type: http_server
+    # Loopback only: tls-relay (same network namespace) terminates mTLS TLS 1.3 X25519MLKEM768
+    # on :8687, because Vector's own TLS server stops at TLS 1.2.
+    address: 127.0.0.1:8688
+    path: /events
+    decoding: { codec: json }
+    framing: { method: newline_delimited }
+  pg:
+    type: file
+    include: [/var/log/postgresql/postgresql.json]
+    read_from: end
+  kc:
+    type: file
+    include: [/var/log/keycloak/keycloak.log]
+    read_from: end
+
+transforms:
+  pg_norm:
+    type: remap
+    inputs: [pg]
+    drop_on_abort: true
+    source: |
+      p = parse_json!(.message)
+      msg = to_string(p.message) ?? ""
+      if !starts_with(msg, "AUDIT:") { abort }
+      . = {
+        "time": format_timestamp!(now(), format: "%Y-%m-%dT%H:%M:%S%.3f%:z", timezone: "Asia/Jakarta"),
+        "class": "data", "activity": "pgaudit", "source": "postgres", "severity": "info", "simulated": false,
+        "actor": {"db_user": p.user, "application": p.application_name},
+        "detail": msg
+      }
+  kc_norm:
+    type: remap
+    inputs: [kc]
+    drop_on_abort: true
+    source: |
+      p = parse_json!(.message)
+      if p.loggerName != "org.keycloak.events" { abort }
+      kv = parse_key_value(to_string(p.message) ?? "", key_value_delimiter: "=", field_delimiter: ",") ?? {}
+      sev = "info"
+      if exists(kv.error) { sev = "medium" }
+      act = downcase(to_string(kv.type) ?? "event")
+      . = {
+        "time": format_timestamp!(now(), format: "%Y-%m-%dT%H:%M:%S%.3f%:z", timezone: "Asia/Jakarta"),
+        "class": "authentication", "activity": act, "source": "keycloak",
+        "severity": sev, "simulated": false,
+        "actor": {"user": kv.username, "ip": kv.ipAddress, "client": kv.clientId},
+        "error": kv.error,
+        "detail": p.message
+      }
+  all:
+    type: remap
+    inputs: [gapura, pg_norm, kc_norm]
+    source: |
+      del(.path)
+      del(.source_type)
+      del(.timestamp)
+      .ingested_at = format_timestamp!(now(), format: "%Y-%m-%dT%H:%M:%S%.3f%:z", timezone: "Asia/Jakarta")
+  route:
+    type: route
+    inputs: [all]
+    route:
+      ledger: >-
+        (.class == "authorization" && is_string(.decision) && .decision != "allow")
+        || .class == "detection" || .class == "response"
+        || (.class == "heartbeat" && .activity == "heartbeat_missing")
+      heartbeat: '.class == "heartbeat" && .activity == "beat"'
+      wazuh: >-
+        !(.class == "heartbeat" && .activity == "beat")
+        && !(.class == "authorization" && .decision == "allow")
+        && !(.class == "tls" && .severity == "info")
+
+sinks:
+  to_console:
+    type: http
+    inputs: [all]
+    uri: https://console-api:8443/ingest
+    method: post
+    encoding: { codec: json }
+    framing: { method: newline_delimited }
+    batch: { max_events: 500, timeout_secs: 0.1 }
+    request: { headers: { content-type: application/x-ndjson }, retry_attempts: 5 }
+    tls: &mtls
+      crt_file: /run/svid/vector.crt
+      key_file: /run/svid/vector.key
+      ca_file: /run/svid/ca.crt
+      verify_certificate: true
+      verify_hostname: true
+  to_ledger:
+    type: http
+    inputs: [route.ledger]
+    uri: https://ledger:8443/append
+    method: post
+    encoding: { codec: json }
+    framing: { method: newline_delimited }
+    batch: { max_events: 100, timeout_secs: 0.1 }
+    request: { headers: { content-type: application/x-ndjson } }
+    tls: *mtls
+    buffer: { type: disk, max_size: 268435488, when_full: block }
+  to_soar:
+    type: http
+    inputs: [route.heartbeat]
+    uri: https://soar:8443/events
+    method: post
+    encoding: { codec: json }
+    framing: { method: newline_delimited }
+    batch: { max_events: 100, timeout_secs: 0.2 }
+    request: { headers: { content-type: application/x-ndjson } }
+    tls: *mtls
+  to_wazuh:
+    type: socket
+    mode: tcp
+    address: wazuh-manager:514
+    inputs: [route.wazuh]
+    encoding: { codec: json }
+    framing: { method: newline_delimited }
+    buffer: { type: disk, max_size: 268435488, when_full: block }
+  to_file:
+    type: file
+    inputs: [all]
+    path: /events/%Y-%m-%d.ndjson
+    encoding: { codec: json }

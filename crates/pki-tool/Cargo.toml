@@ -1,0 +1,9 @@
+[package]
+name = "pki-tool"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+rcgen = { workspace = true, features = ["x509-parser"] }
+time = "0.3"

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Launcher integratord -> custom-gapura.py (Python bawaan Wazuh)
+exec /var/ossec/framework/python/bin/python3 /var/ossec/integrations/custom-gapura.py "$@"

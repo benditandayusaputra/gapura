@@ -1,0 +1,7 @@
+{
+  "feed": "simulasi umpan MISP lokal (bukan data intelijen nyata)",
+  "indicators": [
+    {"ip": "203.0.113.45", "type": "ip-src", "comment": "contoh TEST-NET-3, server C2 fiktif"},
+    {"ip": "198.51.100.23", "type": "ip-src", "comment": "contoh TEST-NET-2, pemindai fiktif"}
+  ]
+}

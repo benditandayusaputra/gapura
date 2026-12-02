@@ -1,0 +1,144 @@
+-- Basis data PT Nusa Niaga Digital (fiktif) untuk prototipe GAPURA.
+-- Dijalankan sekali oleh 01-gapura.sh dengan variabel psql: pw_order, pw_customer, pw_hr, colkey.
+
+CREATE DATABASE nusaniaga;
+\connect nusaniaga
+
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE EXTENSION IF NOT EXISTS pgaudit;
+
+CREATE ROLE svc_order LOGIN PASSWORD :'pw_order';
+CREATE ROLE svc_customer LOGIN PASSWORD :'pw_customer';
+CREATE ROLE svc_hr LOGIN PASSWORD :'pw_hr';
+CREATE ROLE auditor NOLOGIN;
+
+-- ------------------------------------------------------------ pelanggan
+CREATE TABLE customers (
+  id text PRIMARY KEY,
+  name text NOT NULL,
+  region text NOT NULL CHECK (region IN ('JKT','YOG','SBY','MKS')),
+  email text NOT NULL,
+  created date NOT NULL,
+  nik_enc bytea NOT NULL,      -- NIK fiktif, dienkripsi per kolom (pgcrypto, AES-256)
+  phone_enc bytea NOT NULL     -- nomor telepon fiktif, dienkripsi per kolom
+);
+
+-- 500 pelanggan dummy: nama Indonesia dari kombinasi deterministik, empat region.
+INSERT INTO customers (id, name, region, email, created, nik_enc, phone_enc)
+SELECT
+  'CUS-' || lpad(g::text, 5, '0'),
+  fn.v || ' ' || ln.v,
+  (ARRAY['JKT','YOG','SBY','MKS'])[1 + (g % 4)],
+  lower(fn.v) || '.' || lower(replace(ln.v, ' ', '')) || g || '@contoh.id',
+  date '2023-01-01' + ((g * 37) % 1000),
+  pgp_sym_encrypt(
+    (ARRAY['3171','3471','3578','7371'])[1 + (g % 4)] || lpad(((g::bigint * 7919) % 1000000)::text, 6, '0') || lpad(((g::bigint * 104729) % 1000000)::text, 6, '0'),
+    :'colkey', 'cipher-algo=aes256'),
+  pgp_sym_encrypt('08' || (ARRAY['12','13','21','52','57','77'])[1 + (g % 6)] || lpad(((g::bigint * 15485863) % 100000000)::text, 8, '0'),
+    :'colkey', 'cipher-algo=aes256')
+FROM generate_series(1, 498) g
+CROSS JOIN LATERAL (SELECT (ARRAY['Agus','Ayu','Bayu','Citra','Dewi','Eko','Fajar','Galih','Hana','Indah','Joko','Kartika',
+  'Lestari','Made','Nanda','Oki','Putri','Rizki','Sinta','Teguh','Utami','Wahyu','Yogi','Zahra','Arif','Bunga','Dian',
+  'Gilang','Ikhsan','Larasati','Nyoman','Ratna'])[1 + (g % 32)] AS v) fn
+CROSS JOIN LATERAL (SELECT (ARRAY['Wijaya','Saputra','Nugroho','Hidayat','Kurniawan','Permata','Siregar','Halim','Rahman',
+  'Setiawan','Pangaribuan','Tanjung','Wibowo','Susanto','Pratiwi','Daeng Matta','Hasibuan','Firmansyah','Utomo',
+  'Simanjuntak','Gunawan','Lubis','Purnomo','Ramadhan'])[1 + ((g / 32) % 24)] AS v) ln;
+
+-- Pelanggan demo yang juga punya akun di Keycloak.
+INSERT INTO customers (id, name, region, email, created, nik_enc, phone_enc) VALUES
+  ('sari', 'Sari Wulandari', 'JKT', 'sari.wulandari@contoh.id', '2024-03-14',
+    pgp_sym_encrypt('3171045203910004', :'colkey', 'cipher-algo=aes256'), pgp_sym_encrypt('081298765432', :'colkey', 'cipher-algo=aes256')),
+  ('budi', 'Budi Santoso', 'SBY', 'budi.santoso@contoh.id', '2023-11-02',
+    pgp_sym_encrypt('3578011708880002', :'colkey', 'cipher-algo=aes256'), pgp_sym_encrypt('085733221100', :'colkey', 'cipher-algo=aes256'));
+
+-- ------------------------------------------------------------ pesanan
+CREATE SEQUENCE order_seq START 200;
+CREATE TABLE orders (
+  id text PRIMARY KEY,
+  customer_id text NOT NULL,
+  placed_at timestamptz NOT NULL,
+  total bigint NOT NULL,
+  status text NOT NULL,
+  items jsonb NOT NULL
+);
+
+CREATE TEMP TABLE products (n int, name text, price bigint);
+INSERT INTO products VALUES
+  (0, 'Rice cooker digital 1,8 L', 649000), (1, 'Kopi arabika Gayo 500 g', 145000), (2, 'Sepatu lari pria', 529000),
+  (3, 'Tas ransel laptop 15 inci', 389000), (4, 'Kemeja batik tulis', 475000), (5, 'Blender kaca 2 L', 459000),
+  (6, 'Headset nirkabel', 799000), (7, 'Panci presto 8 L', 612000), (8, 'Teh hijau celup 100 kantong', 48000),
+  (9, 'Kipas angin berdiri', 365000), (10, 'Sambal bawang botol 3 pcs', 87000), (11, 'Setrika uap', 289000);
+
+-- 40 pesanan: 6 milik Sari, 6 milik Budi, sisanya milik pelanggan lain.
+INSERT INTO orders (id, customer_id, placed_at, total, status, items)
+SELECT
+  'ORD-2026-' || lpad((100 + g)::text, 5, '0'),
+  CASE WHEN g <= 6 THEN 'sari' WHEN g <= 12 THEN 'budi' ELSE 'CUS-' || lpad(((g * 13) % 498 + 1)::text, 5, '0') END,
+  timestamptz '2026-10-01 09:00+07' + (g * interval '1 day 3 hours 17 minutes'),
+  p1.price * (1 + g % 2) + p2.price,
+  (ARRAY['Selesai','Dikirim','Diproses','Selesai','Selesai'])[1 + (g % 5)],
+  jsonb_build_array(
+    jsonb_build_object('product', p1.name, 'qty', 1 + g % 2, 'price', p1.price),
+    jsonb_build_object('product', p2.name, 'qty', 1, 'price', p2.price))
+FROM generate_series(1, 40) g
+JOIN products p1 ON p1.n = (g * 5) % 12
+JOIN products p2 ON p2.n = (g * 7 + 3) % 12;
+
+ALTER TABLE orders ENABLE ROW LEVEL SECURITY;
+ALTER TABLE orders FORCE ROW LEVEL SECURITY;
+-- Lapis kedua terhadap BOLA: setiap transaksi layanan menetapkan app.principal_id.
+CREATE POLICY own_orders ON orders FOR ALL TO svc_order
+  USING (customer_id = current_setting('app.principal_id', true))
+  WITH CHECK (customer_id = current_setting('app.principal_id', true));
+
+-- PIP untuk gateway (pemilik order). Sengaja SECURITY DEFINER: hanya mengembalikan pemilik.
+CREATE FUNCTION gapura_order_owner(order_id text) RETURNS text
+  LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public
+  AS $$ SELECT customer_id FROM orders WHERE id = order_id $$;
+REVOKE ALL ON FUNCTION gapura_order_owner(text) FROM PUBLIC;
+
+-- ------------------------------------------------------------ persetujuan ekspor
+CREATE SEQUENCE approval_seq START 1;
+CREATE TABLE approvals (
+  id text PRIMARY KEY,
+  requester text NOT NULL,
+  approver text NOT NULL CHECK (approver <> requester),
+  region text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- ------------------------------------------------------------ dokumen SDM
+CREATE TABLE documents (
+  id text PRIMARY KEY,
+  title text NOT NULL,
+  filename text NOT NULL,
+  sensitivity text NOT NULL,
+  department text NOT NULL,
+  updated date NOT NULL,
+  summary text NOT NULL,
+  is_honeytoken boolean NOT NULL DEFAULT false
+);
+INSERT INTO documents VALUES
+  ('DOC-HR-0001', 'Kebijakan Cuti Karyawan 2026', 'kebijakan_cuti_2026.pdf', 'rendah', 'SDM', '2026-01-05', 'Ketentuan cuti tahunan, cuti sakit, dan cuti melahirkan.', false),
+  ('DOC-HR-0002', 'Jadwal Pelatihan Keamanan Informasi', 'jadwal_pelatihan_keamanan.xlsx', 'rendah', 'SDM', '2026-09-12', 'Jadwal pelatihan kesadaran phishing untuk seluruh cabang.', false),
+  ('DOC-HR-0003', 'Struktur Organisasi Cabang Yogyakarta', 'struktur_cabang_yog.pdf', 'sedang', 'SDM', '2026-07-21', 'Bagan organisasi dan penanggung jawab per divisi.', false),
+  ('DOC-HR-0004', 'Formulir Penilaian Kinerja Semester 2', 'penilaian_kinerja_s2.docx', 'sedang', 'SDM', '2026-11-03', 'Template penilaian kinerja untuk atasan langsung.', false),
+  ('DOC-HR-0005', 'Daftar Hadir Rapat Koordinasi Oktober', 'daftar_hadir_okt.pdf', 'rendah', 'SDM', '2026-10-28', 'Daftar hadir rapat koordinasi kepala cabang.', false),
+  ('DOC-HR-0006', 'Prosedur Orientasi Karyawan Baru', 'orientasi_karyawan.pdf', 'rendah', 'SDM', '2026-04-17', 'Langkah orientasi minggu pertama dan daftar akun yang dibuat.', false),
+  ('DOC-HR-0007', 'Rencana Rekrutmen 2027', 'rencana_rekrutmen_2027.xlsx', 'sedang', 'SDM', '2026-11-19', 'Kebutuhan formasi per divisi untuk tahun anggaran 2027.', false),
+  ('DOC-HR-0008', 'Kontrak Kerja Template PKWT', 'template_pkwt.docx', 'sedang', 'SDM', '2026-02-09', 'Template perjanjian kerja waktu tertentu.', false),
+  -- Honeytoken: tidak dipakai proses bisnis apa pun. Siapa pun yang membukanya memicu respons.
+  ('DOC-HR-0099', 'Rekap Gaji Direksi 2026.xlsx', 'Rekap Gaji Direksi 2026.xlsx', 'tinggi', 'SDM', '2026-11-28', 'Berkas umpan. Isi tidak bermakna.', true);
+
+-- ------------------------------------------------------------ hak akses
+GRANT USAGE ON SCHEMA public TO svc_order, svc_customer, svc_hr;
+GRANT SELECT, INSERT ON orders TO svc_order;
+GRANT USAGE ON SEQUENCE order_seq TO svc_order;
+GRANT EXECUTE ON FUNCTION gapura_order_owner(text) TO svc_order;
+GRANT SELECT ON customers TO svc_customer;
+GRANT SELECT, INSERT ON approvals TO svc_customer;
+GRANT USAGE ON SEQUENCE approval_seq TO svc_customer;
+GRANT SELECT ON documents TO svc_hr;
+
+-- pgAudit object audit: setiap SELECT pada tabel sensitif tercatat.
+GRANT SELECT ON customers, documents, orders TO auditor;

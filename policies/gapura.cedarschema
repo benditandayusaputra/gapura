@@ -1,0 +1,43 @@
+// Skema Cedar prototipe GAPURA: perluasan dari Lampiran B proposal
+// (03_Dokumentasi_Teknis/konfigurasi/kebijakan/gapura.cedarschema). Divalidasi mode strict.
+namespace Gapura {
+  entity Role;
+  entity Customer in [Role] = { region: String };
+  entity Employee in [Role] = { region: String, department: String };
+  entity Order = { owner: Customer };
+  entity Document = { sensitivity: String, is_honeytoken: Bool };
+  entity Console;
+
+  type RequestContext = {
+    risk_score: Long,
+    dpop_bound: Bool,
+    step_up_fresh: Bool,
+    device: { managed: Bool },
+    authn: { aal: Long },
+    approval?: { approver: Employee },
+  };
+
+  action "order:read", "order:create" appliesTo {
+    principal: [Customer],
+    resource: [Order],
+    context: RequestContext,
+  };
+
+  action "customer:read", "customer:export", "customer:approve-export" appliesTo {
+    principal: [Employee],
+    resource: [Customer],
+    context: RequestContext,
+  };
+
+  action "document:read", "document:list" appliesTo {
+    principal: [Employee],
+    resource: [Document],
+    context: RequestContext,
+  };
+
+  action "console:read", "console:operate" appliesTo {
+    principal: [Employee],
+    resource: [Console],
+    context: RequestContext,
+  };
+}
