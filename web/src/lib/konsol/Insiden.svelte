@@ -132,7 +132,7 @@
   ul { list-style: none; margin: 0; padding: 0; }
   li button { width: 100%; display: grid; grid-template-columns: 64px 1fr; gap: 2px var(--sp-2); text-align: left; background: none; border: 0; border-bottom: var(--line) solid var(--k-line); padding: var(--sp-2) var(--sp-4); cursor: pointer; font-size: var(--t-dense); }
   li button:hover, li button.sel { background: var(--k-surface-2); }
-  li button.sel { box-shadow: inset 2px 0 0 var(--k-accent); }
+  li button.sel { border-left: 2px solid var(--k-accent); padding-left: calc(var(--sp-4) - 2px); }
   .pb { grid-column: 2; }
   .muted { color: var(--k-text-2); font-size: var(--t-dense); }
   li .muted { grid-column: 2; }

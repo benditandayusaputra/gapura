@@ -13,6 +13,7 @@ x-rust: &rust
     GAPURA_ASSERT_PUB: /run/keys/gateway-assert.pub
 
 networks:
+  supply: {}
   z1-internet:
     ipam: { config: [{ subnet: 172.30.1.0/24 }] }
   z2-ingress:
@@ -89,6 +90,7 @@ services:
   # ------------------------------------------------------------------ Z3 Aplikasi
   svc-order:
     <<: *rust
+    image: ${SVC_ORDER_IMAGE:-gapura/rust:dev}
     command: ["svc-order"]
     volumes:
       - ./.secrets/svid/svc-order:/run/svid:ro
@@ -371,6 +373,23 @@ services:
     shm_size: 512m
     networks:
       z1-internet: { ipv4_address: 172.30.1.20 }
+
+  # Rantai pasok (S11): registry lokal untuk image bertanda tangan cosign (tanpa transparency log).
+  registry:
+    image: registry:3.1.2
+    profiles: [tools]
+    ports:
+      - "127.0.0.1:5000:5000"
+    networks: [supply]
+
+  pcap:
+    build: deploy/pcap
+    image: gapura/pcap:trixie
+    profiles: [tools]
+    network_mode: service:gateway
+    cap_add: [NET_ADMIN, NET_RAW]
+    volumes:
+      - ./bukti/pcap:/pcap
 
   bench:
     image: grafana/k6:1.8.3@sha256:2cd9cd09e4119340a122aaf06f30cf3009c19db23b87954909fba0d3eda58e08

@@ -9,6 +9,7 @@
   let fDecision = $state('');
   let fScenario = $state('');
   let fPrincipal = $state('');
+  let hideConsole = $state(true);
   let open = $state<string | null>(null);
   let frozen = $state<any[] | null>(null);
   let scroller: HTMLElement;
@@ -16,7 +17,7 @@
   const all = $derived(K.events.filter((e) => e.class === 'authorization' && e.source === 'gateway' && asDecision(e.decision)));
   const filtered = $derived(
     all
-      .filter((e) => (!fDecision || e.decision === fDecision) && (!fScenario || e.scenario === fScenario))
+      .filter((e) => (!hideConsole || e.resource?.type !== 'Console') && (!fDecision || e.decision === fDecision) && (!fScenario || e.scenario === fScenario))
       .filter((e) => !fPrincipal || String(e.actor?.principal ?? '').toLowerCase().includes(fPrincipal.toLowerCase()))
       .slice(-400)
       .reverse()
@@ -52,6 +53,7 @@
         </select>
       </label>
       <label>Principal <input bind:value={fPrincipal} placeholder="mis. sari" /></label>
+      <label><input type="checkbox" bind:checked={hideConsole} /> sembunyikan trafik Ruang Kendali</label>
     </div>
   </header>
   {#if fresh > 0}
@@ -70,7 +72,9 @@
         </thead>
         <tbody>
           {#each rows as e (key(e))}
-            <tr class="row" class:open={open === key(e)} onclick={() => (open = open === key(e) ? null : key(e))}>
+            <tr class="row" class:open={open === key(e)} tabindex="0" aria-expanded={open === key(e)}
+              onclick={() => (open = open === key(e) ? null : key(e))}
+              onkeydown={(ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open = open === key(e) ? null : key(e); } }}>
               <td class="mono">{clockMs(e.time)}</td>
               <td>{who(e.actor?.principal)}{#if e.scenario}<span class="sc mono"> {e.scenario}</span>{/if}</td>
               <td class="mono">{e.action ?? '-'}</td>

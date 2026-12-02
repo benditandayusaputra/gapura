@@ -13,7 +13,7 @@
   import Kinerja from './Kinerja.svelte';
   import Ledger from './Ledger.svelte';
   import Sinyal from './Sinyal.svelte';
-  import { start } from './store.svelte';
+  import { api, start } from './store.svelte';
 
   let phase = $state<'loading' | 'login' | 'ready' | 'error'>('loading');
   let err = $state('');
@@ -39,6 +39,8 @@
         return;
       }
       start();
+      // Evidence automation calls the API with this page's own session (same token and DPoP key).
+      (window as any).gapuraApi = (m: string, p: string, b?: unknown) => api(m, p, b).then((r) => r.data);
       phase = 'ready';
     })();
     return () => window.removeEventListener('resize', check);

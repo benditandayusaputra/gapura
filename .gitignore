@@ -11,3 +11,4 @@ __pycache__/
 bukti/tmp/
 laporan/build/
 .env
+evidence/.venv/

@@ -222,7 +222,7 @@
     text-align: left; cursor: pointer; font-size: var(--t-dense); line-height: var(--lh-dense);
   }
   li button:hover { background: var(--k-surface-2); }
-  li button.sel { background: var(--k-surface-2); box-shadow: inset 2px 0 0 var(--k-accent); }
+  li button.sel { background: var(--k-surface-2); border-left: 2px solid var(--k-accent); padding-left: calc(var(--sp-4) - 2px); }
   .id { color: var(--k-text-2); }
   .du { color: var(--k-text-2); text-align: right; }
   .st { font-size: var(--t-meta); color: var(--k-text-2); white-space: nowrap; }

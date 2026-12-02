@@ -21,6 +21,7 @@ SOAR_CLIENT_SECRET=$(rnd 40)
 WAZUH_INDEXER_PASSWORD=$(rnd 20)A1.
 WAZUH_DASHBOARD_PASSWORD=$(rnd 20)B2.
 WAZUH_API_PASSWORD=$(rnd 20)C3.
+COSIGN_PASSWORD=$(rnd)
 GIT_COMMIT=dev
 EOT
   echo "created .env with demo secrets"

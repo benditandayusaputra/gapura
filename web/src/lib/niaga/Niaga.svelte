@@ -53,6 +53,7 @@
       return r.data;
     } catch (e) {
       if (e instanceof ApiError) {
+        if (e.tlsGroup) tls = e.tlsGroup;
         if (e.kind === 'revoked') {
           clearTokens('niaga');
           tokens = null;

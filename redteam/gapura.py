@@ -164,6 +164,19 @@ def virtual_authenticator(ctx, page, user: str | None):
     return cdp, aid
 
 
+def save_credentials(user: str, creds: list) -> None:
+    """Merge by credential id keeping the highest signCount (Keycloak rejects counter regressions)."""
+    if not creds:
+        return
+    path = _vauth_path(user)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    old = {c["credentialId"]: c for c in (json.load(open(path)) if os.path.exists(path) else [])}
+    for c in creds:
+        if c["credentialId"] not in old or c["signCount"] >= old[c["credentialId"]]["signCount"]:
+            old[c["credentialId"]] = c
+    json.dump(list(old.values()), open(path, "w"))
+
+
 def login(user: str, client_id: str = "niaga-web", key: DpopKey | None = None, prompt_login: bool = False,
           scenario: str | None = None) -> Session:
     """Passkey login (virtual authenticator) + authorization code with PKCE + DPoP-bound token."""
@@ -211,10 +224,7 @@ def login(user: str, client_id: str = "niaga-web", key: DpopKey | None = None, p
             page.wait_for_timeout(400)
     finally:
         # Keep the passkey even if the flow failed after registration.
-        creds = cdp.send("WebAuthn.getCredentials", {"authenticatorId": aid})["credentials"]
-        if creds:
-            os.makedirs(os.path.dirname(_vauth_path(user)), exist_ok=True)
-            json.dump(creds, open(_vauth_path(user), "w"))
+        save_credentials(user, cdp.send("WebAuthn.getCredentials", {"authenticatorId": aid})["credentials"])
         ctx.close()
     code = urllib.parse.parse_qs(urllib.parse.urlsplit(captured["url"]).query)["code"][0]
     c = http()

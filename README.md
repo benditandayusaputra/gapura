@@ -49,3 +49,35 @@ Kalau sesi Claude Code terputus atau konteksnya penuh, pakai prompt "Melanjutkan
 | 7 Desember | Final daring |
 
 Proposal tetap prioritas pertama. Prototipe tidak boleh mengganggu pengiriman proposal tanggal 4 Desember.
+
+## Menjalankan prototipe
+
+Prasyarat tambahan yang dipakai saat pembangunan: Docker Desktop (WSL2), `just`, dan Python 3.10+ di Windows hanya untuk pengambilan screenshot (`evidence/.venv`, dibuat otomatis oleh langkah di bawah). Toolchain Rust dan Node tidak perlu dipasang: build berjalan di container Debian trixie.
+
+```
+just bootstrap      # sekali: image Rust, CA internal, SVID, kunci, rahasia demo, sertifikat Wazuh
+just up             # nyalakan 17 container, tunggu sehat
+just reset          # kembali ke kondisi awal demo (sekitar 10 detik)
+just uji-semua      # semua tes skenario (JUnit ke bukti/tes)
+just uji-ulang 3    # tiga putaran, masing-masing dari reset
+```
+
+Ruang Kendali: `https://konsol.gapura.localhost` (peran soc-analyst, pengguna `anggit`). Aplikasi demo: `https://niaga.gapura.localhost`. Wazuh: `https://wazuh.gapura.localhost`. Semua lewat GAPURA Gateway di `127.0.0.1:443`. Browser perlu mempercayai `.secrets/pki/browser-ca.crt` (lihat STATUS.md keputusan K1).
+
+### Padanan docker compose
+
+| Perintah just | Padanan |
+| --- | --- |
+| `just bootstrap` | `sh scripts/bootstrap.sh` (build image Rust di container, `pki-tool init`, buat `.env`, `scripts/bootstrap-wazuh.sh`) |
+| `just up` / `just down` | `docker compose up -d` / `docker compose down` |
+| `just reset` | `sh scripts/reset.sh` (endpoint reset gateway, SOAR, ledger; `deploy/postgres/reset.sql`; `deploy/keycloak/reset.py`; restart console-api) |
+| `just uji S4` | `docker compose exec redteam python -m pytest tests/test_s4.py` |
+| `just uji-semua` | `sh scripts/uji-semua.sh` |
+| `just bench` | `sh scripts/bench.sh` (k6 di `docker compose --profile tools run bench`) |
+| `just rekam <label>` / `just putar <berkas>` | `POST /api/recordings`, `POST /api/replay` lewat `scripts/konsol.sh` |
+| `just rusak-ledger` | `docker compose exec ledger gapura-ledger tamper /data/ledger.db` |
+| `just bukti` | `sh scripts/bukti.sh` |
+| `just laporan` | `sh scripts/laporan.sh` (container `gapura/reporter:trixie`) |
+| `just verifikasi-bukti` | `sh scripts/verifikasi-bukti.sh` |
+| `just pasang <image>` | `sh scripts/pasang.sh <image>` (cosign verify, lalu `SVC_ORDER_IMAGE=... docker compose up -d svc-order`) |
+| `just lint-desain` / `just lint-teks` | `sh scripts/lint-desain.sh` / `sh scripts/lint-teks.sh` |

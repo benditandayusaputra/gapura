@@ -52,10 +52,7 @@ def main():
 
 
 def save(cdp, aid, user):
-    import json
-    creds = cdp.send("WebAuthn.getCredentials", {"authenticatorId": aid})["credentials"]
-    if creds:
-        json.dump(creds, open(gapura._vauth_path(user), "w"))
+    gapura.save_credentials(user, cdp.send("WebAuthn.getCredentials", {"authenticatorId": aid})["credentials"])
 
 
 if __name__ == "__main__":

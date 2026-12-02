@@ -1,7 +1,12 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { fmtInt } from '$lib/format';
-  import { api, clearLocal } from './store.svelte';
+  import { api, clearLocal, K } from './store.svelte';
+  import RiskBar from '$lib/components/RiskBar.svelte';
+  import StatusBadge from '$lib/components/StatusBadge.svelte';
+  import { asDecision } from '$lib/status';
+  import { clockMs } from '$lib/format';
+  import { who } from './describe';
 
   let st = $state<any>(null);
   let recs = $state<any>(null);
@@ -43,6 +48,15 @@
   }
   const ioc = $derived<string[]>(st?.gateway?.ioc ?? []);
   const posture = (u: string) => st?.gateway?.posture?.[u] ?? 'managed_compliant';
+
+  // Latest risk score per user, from the gateway's own decision events.
+  const latest = $derived.by(() => {
+    const m = new Map<string, any>();
+    for (const e of K.events) {
+      if (e.class === 'authorization' && e.source === 'gateway' && e.risk && e.resource?.type !== 'Console') m.set(who(e.actor?.principal), e);
+    }
+    return [...m.entries()].sort((a, b) => b[1].risk.r - a[1].risk.r);
+  });
 
   async function rec(action: string) {
     await api('POST', '/api/recordings', action === 'start' ? { action, label } : { action });
@@ -100,6 +114,28 @@
       <p class="muted">IP di daftar IOC memberi S_ancaman = 90. Container penyerang memakai 172.30.1.66.</p>
     </section>
 
+    <section class="panel wide">
+      <h3>Skor risiko terakhir per pengguna</h3>
+      {#if latest.length === 0}
+        <p class="muted">Belum ada keputusan. Skor muncul setelah pengguna membuat permintaan.</p>
+      {:else}
+        <table>
+          <thead><tr><th>Pengguna</th><th>Waktu</th><th>Aksi</th><th>Keputusan</th><th>R</th><th>Komponen (I, P, B, A)</th></tr></thead>
+          <tbody>
+            {#each latest as [u, e] (u)}
+              <tr>
+                <td>{u}</td><td class="mono">{clockMs(e.time)}</td><td class="mono">{e.action}</td>
+                <td>{#if asDecision(e.decision)}<StatusBadge decision={asDecision(e.decision)!} compact />{/if}</td>
+                <td class="mono">{e.risk.r}</td>
+                <td class="riskcell"><RiskBar risk={e.risk} width={240} tall /><span class="mono muted">I {e.risk.identity} . P {e.risk.device} . B {e.risk.behavior} . A {e.risk.threat}</span></td>
+              </tr>
+            {/each}
+          </tbody>
+        </table>
+        <p class="muted">Garis kuning, jingga, dan merah pada batang menandai ambang 40, 60, dan 80.</p>
+      {/if}
+    </section>
+
     <section class="panel">
       <h3>Generator trafik persona</h3>
       {#if st?.trafficgen?.error}
@@ -147,6 +183,8 @@
   .muted { color: var(--k-text-2); font-size: var(--t-dense); }
   .msg { color: var(--k-accent); }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+  .wide { grid-column: 1 / -1; }
+  .riskcell { display: flex; align-items: center; gap: var(--sp-3); }
   .panel { background: var(--k-surface); border: var(--line) solid var(--k-line); border-radius: var(--radius-panel); padding: var(--sp-4); }
   h3 { margin: 0 0 var(--sp-3); font-size: var(--t-panel); font-weight: var(--w-strong); }
   table { width: 100%; border-collapse: collapse; font-size: var(--t-dense); }
