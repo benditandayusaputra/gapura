@@ -7,6 +7,7 @@ version.workspace = true
 common.workspace = true
 anyhow.workspace = true
 axum.workspace = true
+chrono.workspace = true
 dashmap.workspace = true
 jsonwebtoken.workspace = true
 reqwest.workspace = true

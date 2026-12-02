@@ -158,7 +158,7 @@ services:
     image: gapura/keycloak:26.8.2
     restart: unless-stopped
     command: ["start", "--optimized", "--import-realm", "--http-enabled=true", "--hostname=https://auth.gapura.localhost",
-              "--proxy-headers=xforwarded", "--log=console,file", "--log-file=/var/log/keycloak/keycloak.log",
+              "--proxy-headers=xforwarded", "--log=console,file", "--log-file=/opt/keycloak/data/log/keycloak.log",
               "--log-file-output=json", "--log-level=INFO,org.keycloak.events:DEBUG"]
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
@@ -166,7 +166,7 @@ services:
       SOAR_CLIENT_SECRET: ${SOAR_CLIENT_SECRET}
       JAVA_OPTS_KC_HEAP: "-Xms256m -Xmx768m"
     volumes:
-      - kclog:/var/log/keycloak
+      - kclog:/opt/keycloak/data/log
     networks:
       z5-sec: { ipv4_address: 172.30.5.20 }
     healthcheck:

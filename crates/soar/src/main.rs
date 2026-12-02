@@ -160,8 +160,12 @@ async fn wazuh(State(s): State<S>, Json(alert): Json<Value>) -> Json<Value> {
 
     let incident = format!("INC-{}", &uuid::Uuid::new_v4().simple().to_string()[..8]);
     let mut run = Run { s: &s, incident: incident.clone(), playbook, scenario: data["scenario"].clone(), t0: now_ms(), steps: vec![] };
-    run.step("alert_received", true, format!("alert Wazuh aturan {rule} level {} diterima (waktu alert {})",
-        alert["rule"]["level"], alert["timestamp"].as_str().unwrap_or("-")));
+    let alert_wib = alert["timestamp"].as_str()
+        .and_then(|t| chrono::DateTime::parse_from_str(t, "%Y-%m-%dT%H:%M:%S%.3f%z").ok())
+        .map(|t| t.with_timezone(&common::event::wib()).format("%H:%M:%S%.3f WIB").to_string())
+        .unwrap_or_else(|| "-".into());
+    run.step("alert_received", true, format!("alert Wazuh aturan {rule} level {} diterima (alert dibuat {alert_wib})",
+        alert["rule"]["level"]));
     let severity = match playbook { "honeytoken" | "defense-impairment" | "ledger-tamper" => "critical", _ => "high" };
 
     match playbook {

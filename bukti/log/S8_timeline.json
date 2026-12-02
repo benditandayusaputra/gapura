@@ -1,59 +1,59 @@
 {
   "scenario": "S8",
   "honeytoken": "DOC-HR-0099",
-  "total_s": 1.002,
+  "total_s": 2.006,
   "target_s": 60,
-  "mttd_s": 0.049,
+  "mttd_s": 0.056,
   "steps": [
     {
       "langkah": "Penyerang membuka honeytoken (gateway mengizinkan)",
-      "waktu": "2026-12-03T01:31:06.470+07:00",
+      "waktu": "2026-12-03T01:52:07.490+07:00",
       "offset_s": 0.0
     },
     {
       "langkah": "svc-hr mencatat akses honeytoken",
-      "waktu": "2026-12-03T01:31:06.470+07:00",
+      "waktu": "2026-12-03T01:52:07.490+07:00",
       "offset_s": 0.0
     },
     {
       "langkah": "Wazuh menyalakan aturan 100100 (level 15)",
-      "waktu": "2026-12-03T01:31:06.519+07:00",
-      "offset_s": 0.049
+      "waktu": "2026-12-03T01:52:07.546+07:00",
+      "offset_s": 0.056
     },
     {
       "langkah": "SOAR menerima alert",
-      "waktu": "2026-12-03T01:31:07.437+07:00",
-      "offset_s": 0.967
+      "waktu": "2026-12-03T01:52:08.852+07:00",
+      "offset_s": 1.362
     },
     {
       "langkah": "SOAR mengirim CAEP session-revoked",
-      "waktu": "2026-12-03T01:31:07.453+07:00",
-      "offset_s": 0.983
+      "waktu": "2026-12-03T01:52:08.874+07:00",
+      "offset_s": 1.384
     },
     {
       "langkah": "Gateway mencabut sesi (CAEP diterima)",
-      "waktu": "2026-12-03T01:31:07.453+07:00",
-      "offset_s": 0.983
+      "waktu": "2026-12-03T01:52:08.874+07:00",
+      "offset_s": 1.384
     },
     {
       "langkah": "Keycloak me-logout semua sesi Dimas",
-      "waktu": "2026-12-03T01:31:07.470+07:00",
-      "offset_s": 1.0
-    },
-    {
-      "langkah": "Permintaan penyerang berikutnya DITOLAK 401",
-      "waktu": "2026-12-03T01:31:07.472+07:00",
-      "offset_s": 1.002
+      "waktu": "2026-12-03T01:52:08.890+07:00",
+      "offset_s": 1.4
     },
     {
       "langkah": "Akun Dimas dikarantina",
-      "waktu": "2026-12-03T01:31:07.497+07:00",
-      "offset_s": 1.027
+      "waktu": "2026-12-03T01:52:08.910+07:00",
+      "offset_s": 1.42
     },
     {
-      "langkah": "Langkah respons dicatat ke ledger (blok #49, ML-DSA-65)",
-      "waktu": "2026-12-03T01:31:07.614+07:00",
-      "offset_s": 1.144
+      "langkah": "Langkah respons dicatat ke ledger (blok #5, ML-DSA-65)",
+      "waktu": "2026-12-03T01:52:09.043+07:00",
+      "offset_s": 1.553
+    },
+    {
+      "langkah": "Permintaan penyerang berikutnya DITOLAK 401",
+      "waktu": "2026-12-03T01:52:09.496+07:00",
+      "offset_s": 2.006
     }
   ]
 }

@@ -1,6 +1,7 @@
 #!/bin/sh
 # Panggil API Ruang Kendali sebagai Anggit (soc-analyst) lewat gateway: konsol.sh METHOD PATH [JSON]
 cd "$(dirname "$0")/.."
+export MSYS_NO_PATHCONV=1
 docker compose exec -T redteam python -c "
 import gapura, json, sys
 s = gapura.konsol('anggit')
