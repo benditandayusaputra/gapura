@@ -6,7 +6,7 @@ export MSYS_NO_PATHCONV=1
 NAME=$1; GROUP=$2
 mkdir -p bukti/pcap
 docker compose --profile tools run -d --rm --name gapura-pcap-$NAME --entrypoint tshark pcap \
-  -i eth2 -f "tcp port 443 and host 172.30.1.66" -a duration:12 -w /pcap/$NAME.pcapng >/dev/null 2>&1
+  -i any -f "tcp port 443 and host 172.30.1.66" -a duration:12 -w /pcap/$NAME.pcapng >/dev/null 2>&1
 sleep 4
 docker compose exec -T redteam sh -c "echo Q | openssl s_client -connect api.gapura.localhost:443 -servername api.gapura.localhost -groups $GROUP -CAfile /run/pki/browser-ca.crt -brief" >/dev/null 2>&1
 sleep 10

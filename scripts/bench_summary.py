@@ -117,6 +117,18 @@ if os.path.exists(hb) and os.path.exists(hg):
                  "delta_bytes": g["client_hello"] + g["server_hello"] - b["client_hello"] - b["server_hello"],
                  "proposal_bytes": 2272, "unit": "panjang pesan handshake TLS (byte), tshark"}
 
+stages = None
+gm = os.path.join(OUT, "gateway_metrics.txt")
+if os.path.exists(gm):
+    acc = {}
+    for line in open(gm):
+        m = re.match(r'gapura_stage_(us_sum|count)\{stage="(\w+)"\} (\d+)', line)
+        if m:
+            acc.setdefault(m.group(2), {})[m.group(1)] = int(m.group(3))
+    stages = {k: round(v["us_sum"] / v["count"] / 1000, 3) for k, v in acc.items() if v.get("count")}
+    stages["controls"] = round(sum(stages.get(k, 0) for k in ("jwt", "dpop", "pip", "risk", "cedar")), 3)
+    stages["requests"] = acc.get("total", {}).get("count")
+
 try:
     cpu = subprocess.run(["powershell", "-NoProfile", "-Command", "(Get-CimInstance Win32_Processor).Name"], capture_output=True, text=True).stdout.strip()
     ram = subprocess.run(["powershell", "-NoProfile", "-Command", "[math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1GB,1)"], capture_output=True, text=True).stdout.strip()
@@ -128,6 +140,6 @@ out = {"generated_at": datetime.now(WIB).isoformat(timespec="seconds"), "tool": 
        "config": {"rate": cfg["rate"], "warmup_s": secs(cfg["warmup"]), "duration_s": secs(cfg["duration"]), "repeats": cfg["repeats"],
                   "target": cfg["target"]},
        "env": {"cpu": cpu, "ram": f"{ram} GB".replace(".", ","), "containers": containers},
-       "runs": runs, "agg": agg, "delta": delta, "series": series, "handshake": handshake}
+       "runs": runs, "agg": agg, "delta": delta, "series": series, "handshake": handshake, "gateway_stages_ms": stages}
 json.dump(out, open(os.path.join(OUT, "summary.json"), "w"), indent=2, ensure_ascii=False)
 print(json.dumps({"agg": agg, "delta": delta, "handshake": handshake}, indent=1, ensure_ascii=False))

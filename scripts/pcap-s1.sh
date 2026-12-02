@@ -6,9 +6,9 @@ OUT=bukti/log/S1_tshark.txt
 F="-T fields -E separator=, -e frame.time -e ip.src -e ip.dst -e tls.handshake.type -e tls.handshake.length -e tls.handshake.extensions_key_share_group -e tls.handshake.extensions_key_share_key_exchange_length"
 ./scripts/handshake.sh S1_publik_hibrida X25519MLKEM768 >/dev/null
 ./scripts/handshake.sh S1_klien_klasik_ditolak X25519 >/dev/null
-# hop internal: tangkap di eth0 (z3) port 8443 sambil Sari membuka Pesanan saya
+# hop internal: tangkap di z3 port 8443 sambil Sari membuka Pesanan saya
 docker compose --profile tools run -d --rm --name gapura-pcap-internal --entrypoint tshark pcap \
-  -i eth0 -f "tcp port 8443" -a duration:15 -w /pcap/S1_hop_internal.pcapng >/dev/null 2>&1
+  -i any -f "tcp port 8443 and net 172.30.3.0/24" -a duration:15 -w /pcap/S1_hop_internal.pcapng >/dev/null 2>&1
 sleep 4
 docker compose exec -T redteam python -c "
 import gapura; s = gapura.login('sari'); print(s.call('GET', gapura.API + '/orders', 'S1').status_code)" >/dev/null

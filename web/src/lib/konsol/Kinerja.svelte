@@ -115,6 +115,13 @@
             <div class="muted">target proposal &lt;= {d.target_ms} ms: {d.met ? 'tercapai' : 'tidak tercapai'}</div>
           </div>
         {/each}
+        {#if s.gateway_stages_ms}
+          <div>
+            <div class="muted">Biaya kontrol di dalam gateway (rata-rata, {fmtInt(s.gateway_stages_ms.requests)} permintaan GAPURA)</div>
+            <div class="fig mono">{fmt2(s.gateway_stages_ms.controls)} ms</div>
+            <div class="muted mono">JWT {fmt2(s.gateway_stages_ms.jwt)} . DPoP {fmt2(s.gateway_stages_ms.dpop)} . PIP {fmt2(s.gateway_stages_ms.pip)} . risiko {fmt2(s.gateway_stages_ms.risk)} . Cedar {fmt2(s.gateway_stages_ms.cedar)}</div>
+          </div>
+        {/if}
         {#if s.handshake}
           <div>
             <div class="muted">Selisih ukuran handshake (ClientHello + ServerHello)</div>
@@ -151,7 +158,7 @@
   th { text-align: left; color: var(--k-text-2); font-weight: var(--w-regular); border-bottom: var(--line) solid var(--k-line-strong); padding: var(--sp-2); }
   td { border-bottom: var(--line) solid var(--k-line); padding: var(--sp-2); }
   .n { text-align: right; }
-  .delta { display: flex; gap: var(--sp-12); margin-top: var(--sp-4); }
+  .delta { display: flex; gap: var(--sp-12); margin-top: var(--sp-4); flex-wrap: wrap; }
   .fig { font-size: var(--t-figure); line-height: var(--lh-figure); font-weight: var(--w-strong); }
   .env { margin-top: var(--sp-4); }
   .empty { color: var(--k-text-2); padding: var(--sp-4); }

@@ -39,4 +39,5 @@ print('TOKEN=' + shlex.quote(s.token)); print('DPOP_JWK=' + shlex.quote(json.dum
   done
 done
 gw '{"profile":"gapura"}'
+docker compose exec -T gateway curl -s http://172.30.5.10:8081/internal/metrics > $OUT/gateway_metrics.txt
 python scripts/bench_summary.py $OUT
