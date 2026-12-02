@@ -57,6 +57,19 @@ permit (
 )
 when { context.authn.aal >= 2 && context.dpop_bound };
 
+// Pemohon (analis data) dan penyetuju melihat daftar persetujuan ekspor yang melibatkan mereka
+// (svc-customer hanya mengembalikan persetujuan dengan pengguna itu sebagai pemohon atau penyetuju).
+@id("export-participants-read-approvals")
+permit (
+  principal,
+  action == Gapura::Action::"approval:read",
+  resource is Gapura::Customer
+)
+when {
+  (principal in Gapura::Role::"data-analyst" || principal in Gapura::Role::"approver") &&
+  context.dpop_bound
+};
+
 // Staf SDM membaca dokumen SDM. Honeytoken sengaja tidak diblokir: akses diizinkan lalu dideteksi.
 @id("hr-read-documents")
 permit (

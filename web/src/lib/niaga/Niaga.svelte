@@ -54,6 +54,7 @@
     } catch (e) {
       if (e instanceof ApiError) {
         if (e.tlsGroup) tls = e.tlsGroup;
+        if (e.risk !== null) risk = e.risk;
         if (e.kind === 'revoked') {
           clearTokens('niaga');
           tokens = null;
@@ -97,11 +98,18 @@
   let approvals = $state<any[] | null>(null);
   let region = $state('ALL');
   let viewErr = $state('');
+  let viewKind = $state('');
+  function showErr(e: any) {
+    if (e?.kind === 'step_up') return;
+    viewErr = e.message;
+    viewKind = e?.kind ?? '';
+  }
   let exportResult = $state<any>(null);
   let requester = $state('tono');
 
   async function load() {
     viewErr = '';
+    viewKind = '';
     exportResult = null;
     try {
       if (path === '/pesanan') orders = (await req('GET', `${API}/orders`)).orders;
@@ -113,7 +121,7 @@
         customers = (await req('GET', `${API}/customers?region=${region}&limit=25`)).customers;
       } else if (path === '/karyawan/ekspor') approvals = (await req('GET', `${API}/approvals`)).approvals;
     } catch (e: any) {
-      viewErr = e.message;
+      showErr(e);
     }
   }
   $effect(() => {
@@ -126,7 +134,7 @@
     if (runPending && ready) {
       const p = runPending;
       runPending = null;
-      req(p.method, p.url, p.body).then((d) => (exportResult = d)).catch((e) => (viewErr = e.message));
+      req(p.method, p.url, p.body).then((d) => (exportResult = d)).catch((e) => showErr(e));
     }
   });
 
@@ -136,7 +144,7 @@
     try {
       exportResult = await req('POST', `${API}/customers/export`, { approval_id: id, region: 'ALL' });
     } catch (e: any) {
-      viewErr = e.message;
+      showErr(e);
     }
   }
   async function approve() {
@@ -145,7 +153,7 @@
       await req('POST', `${API}/approvals`, { requester, region: 'ALL' });
       approvals = (await req('GET', `${API}/approvals`)).approvals;
     } catch (e: any) {
-      viewErr = e.message;
+      showErr(e);
     }
   }
 </script>
@@ -174,7 +182,7 @@
       </section>
     {:else if path === '/pesanan'}
       <h1>Pesanan saya</h1>
-      {#if viewErr}<p class="err">{viewErr}</p>{/if}
+      {#if viewErr}<p class="err {viewKind}">{viewErr}</p>{/if}
       {#if orders}
         <table>
           <thead><tr><th>Nomor pesanan</th><th>Tanggal</th><th class="n">Total</th><th>Status</th></tr></thead>
@@ -202,7 +210,7 @@
       {/if}
     {:else if path === '/karyawan/dokumen'}
       <h1>Dokumen SDM</h1>
-      {#if viewErr}<p class="err">{viewErr}</p>{/if}
+      {#if viewErr}<p class="err {viewKind}">{viewErr}</p>{/if}
       {#if docs}
         <table>
           <thead><tr><th>Dokumen</th><th>Sensitivitas</th><th>Diperbarui</th></tr></thead>
@@ -221,7 +229,7 @@
           </select>
         </label>
       {:else}<p class="muted">Region Anda: {claims.region}</p>{/if}
-      {#if viewErr}<p class="err">{viewErr}</p>{/if}
+      {#if viewErr}<p class="err {viewKind}">{viewErr}</p>{/if}
       {#if customers}
         <table>
           <thead><tr><th>ID</th><th>Nama</th><th>Region</th><th>Email</th><th>NIK</th><th>Telepon</th></tr></thead>
@@ -231,7 +239,7 @@
       {/if}
     {:else if path === '/karyawan/ekspor'}
       <h1>Ekspor dan persetujuan</h1>
-      {#if viewErr}<p class="err">{viewErr}</p>{/if}
+      {#if viewErr}<p class="err {viewKind}">{viewErr}</p>{/if}
       {#if exportResult}<p class="ok">{fmtInt(exportResult.exported)} data pelanggan diekspor ({exportResult.format}), persetujuan {exportResult.approval_id}.</p>{/if}
       {#if roles.includes('approver')}
         <section class="card">
@@ -301,6 +309,7 @@
   .tot td { font-weight: var(--w-strong); }
   .muted { color: var(--n-text-2); }
   .err { color: var(--s-tolak); font-weight: var(--w-strong); }
+  .err.read_only { color: var(--s-baca); }
   .ok { color: var(--s-izin); font-weight: var(--w-strong); }
   .notice { padding: var(--sp-3) var(--sp-4); border: var(--line) solid var(--n-line); border-radius: var(--radius-panel); background: var(--n-surface); }
   .notice.err { border-color: var(--s-tolak); }

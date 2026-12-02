@@ -9,7 +9,8 @@ export class ApiError extends Error {
     public status: number,
     public body: any,
     public kind: 'step_up' | 'revoked' | 'read_only' | 'forbidden' | 'login' | 'quarantined' | 'other',
-    public tlsGroup: string | null = null
+    public tlsGroup: string | null = null,
+    public risk: number | null = null
   ) {
     super(body?.message ?? `HTTP ${status}`);
   }
@@ -39,7 +40,8 @@ export async function call<T = any>(app: App, method: string, url: string, body?
     else if (r.status === 403 && data?.error === 'read_only') kind = 'read_only';
     else if (r.status === 403) kind = 'forbidden';
     else if (r.status === 503 && data?.error === 'quarantined') kind = 'quarantined';
-    throw new ApiError(r.status, data, kind, r.headers.get('x-gapura-tls-group'));
+    throw new ApiError(r.status, data, kind, r.headers.get('x-gapura-tls-group'),
+      r.headers.has('x-gapura-risk') ? Number(r.headers.get('x-gapura-risk')) : null);
   }
   return {
     status: r.status,

@@ -33,7 +33,7 @@
     const end = run.finished_at ? toMs(run.finished_at) + 20000 : Infinity;
     events = r.events
       .filter((e: any) => toMs(e.time) <= end && belongs(e) && isStep(e))
-      .reverse();
+      .sort((a: any, b: any) => toMs(a.time) - toMs(b.time));
   }
 
   // An event belongs to the run if it carries the scenario tag, or if it is one of the
@@ -96,9 +96,20 @@
   }
 
   type Row = { text: string; decision: Decision | null; sim: boolean; t: string; n: number };
+  // Ledger appends are summarised in one row at the time of the first block.
+  const ledgerRows = $derived(events.filter((e) => e.class === 'ledger' && e.activity === 'append'));
   const rows = $derived.by(() => {
     const out: Row[] = [];
+    let ledgerShown = false;
     for (const e of events) {
+      if (e.class === 'ledger' && e.activity === 'append') {
+        if (!ledgerShown && ledgerRows.length) {
+          const seqs = ledgerRows.map((l) => l.ledger?.seq).filter((x) => x != null);
+          out.push({ text: `Dicatat ke audit ledger: ${seqs.length} blok (#${Math.min(...seqs)} sampai #${Math.max(...seqs)}), ditandatangani ML-DSA-65`, decision: null, sim: false, t: e.time, n: 1 });
+          ledgerShown = true;
+        }
+        continue;
+      }
       const d = describe(e);
       const last = out[out.length - 1];
       if (last && last.text === d.text && last.decision === d.decision) last.n++;
@@ -124,8 +135,9 @@
       if (e.tls?.group) groups.add(e.tls.group);
       if (e.activity === 'session_revoked' && !caep) caep = e;
     }
-    const last = events.length ? toMs(events[events.length - 1].time) : 0;
-    return { dec, pol: [...pol].slice(0, 8), rules: [...rules], groups: [...groups], caep, total: events.length ? (last - t0) / 1000 : null };
+    const core = events.filter((e) => !(e.class === 'ledger' && e.activity === 'append'));
+    const last = core.length ? toMs(core[core.length - 1].time) : 0;
+    return { dec, pol: [...pol].slice(0, 8), rules: [...rules], groups: [...groups], caep, total: core.length ? (last - t0) / 1000 : null };
   });
 
   const statusWord = (s?: string) =>
@@ -170,9 +182,9 @@
         {#each rows as r, i (i)}
           <li>
             <span class="n mono">{i + 1}</span>
-            <span class="txt">{r.text}{#if r.n > 1}<span class="mul mono"> x{fmtInt(r.n)}</span>{/if}{#if r.sim}<span class="simtag">SIMULASI</span>{/if}</span>
+            <span class="txt">{r.text}{#if r.n > 1}<span class="mul mono"> (x{fmtInt(r.n)})</span>{/if}{#if r.sim}<span class="simtag">SIMULASI</span>{/if}</span>
             <span class="b">{#if r.decision}<StatusBadge decision={r.decision} compact />{/if}</span>
-            <span class="off mono">+{fmt2((toMs(r.t) - t0) / 1000)} dtk</span>
+            <span class="off mono">+{fmt2(Math.max(0, toMs(r.t) - t0) / 1000)} dtk</span>
           </li>
         {/each}
       </ol>
@@ -200,7 +212,7 @@
       <dd>{facts.caep ? `session-revoked pada +${fmt2((toMs(facts.caep.time) - t0) / 1000)} dtk` : '-'}</dd>
       <dt>Grup TLS</dt>
       <dd class="mono">{facts.groups.join(', ') || '-'}</dd>
-      <dt>Total</dt>
+      <dt>Total (tanpa blok ledger)</dt>
       <dd class="big mono">{facts.total === null ? '-' : `${fmt2(facts.total)} dtk`}</dd>
       <dt>Pemetaan</dt>
       <dd>{sc.mapping}</dd>

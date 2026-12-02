@@ -48,7 +48,8 @@ log "5. tiga putaran semua tes dari reset"
 ./scripts/uji-ulang.sh 3 | tee bukti/tes/uji_ulang_$STAMP.log | grep -E "putaran|passed|failed"
 
 log "6. log event"
-docker run --rm -v gapura_events:/events -v "$W/bukti/log":/out debian:trixie-slim sh -c 'cp /events/*.ndjson /out/ && ls -la /out/*.ndjson | tail -3'
+# Event benchmark B1 (sekitar 450 ribu per run) disaring keluar; jumlahnya tercatat di bukti/bench.
+docker run --rm -v gapura_events:/events -v "$W/bukti/log":/out debian:trixie-slim sh -c 'for f in /events/*.ndjson; do grep -v "\"scenario\":\"B1\"" "$f" | grep -v "\"ip\":\"172.30.1.30\"" > /out/events_$(basename $f); done; ls -la /out/events_*.ndjson'
 cp bukti/tes/semua_*.xml bukti/tes/ 2>/dev/null || true
 
 log "7. render terminal"

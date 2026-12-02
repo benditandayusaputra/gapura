@@ -4,7 +4,7 @@
 cd "$(dirname "$0")/.."
 export MSYS_NO_PATHCONV=1
 W="$(pwd -W 2>/dev/null || pwd)"
-docker run --rm -v "$W/bukti":/bukti:ro gapura/rust:dev sh -c '
+docker run --rm -u root -v "$W/bukti":/bukti:ro gapura/rust:dev sh -c '
   echo "$ gapura-ledger verify-manifest kunci/ledger_mldsa65.pub MANIFEST.sha256 MANIFEST.sig"
   cd /bukti && gapura-ledger verify-manifest kunci/ledger_mldsa65.pub MANIFEST.sha256 MANIFEST.sig . ; r1=$?
   echo

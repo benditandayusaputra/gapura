@@ -806,7 +806,7 @@ async fn resolve(gw: &Gw, m: &Method, path: &str, query: Option<&str>, body: &By
             tg
         }
         ("POST", ["approvals"]) => t("svc-customer", "customer:approve-export", "Customer", "ekspor".into(), json!({"region":"ALL"})),
-        ("GET", ["approvals"]) => t("svc-customer", "customer:read", "Customer", "persetujuan".into(), json!({"region":"ALL"})),
+        ("GET", ["approvals"]) => t("svc-customer", "approval:read", "Customer", "persetujuan".into(), json!({"region":"ALL"})),
         ("GET", ["documents"]) => t("svc-hr", "document:list", "Document", "daftar".into(), json!({"sensitivity":"rendah","is_honeytoken": false})),
         ("GET", ["documents", id]) => {
             let Some(meta) = gw.pip("svc-hr", &format!("/internal/documents/{id}/meta"), true).await else { return not_found() };

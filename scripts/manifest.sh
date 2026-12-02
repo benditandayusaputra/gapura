@@ -4,7 +4,7 @@
 cd "$(dirname "$0")/.."
 export MSYS_NO_PATHCONV=1
 W="$(pwd -W 2>/dev/null || pwd)"
-docker run --rm -v "$W/bukti":/bukti -v gapura_ledger-data:/data:ro gapura/rust:dev sh -c '
+docker run --rm -u root -v "$W/bukti":/bukti -v gapura_ledger-data:/data:ro gapura/rust:dev sh -c '
   cd /bukti && find . -type f ! -path "./tmp/*" ! -name "MANIFEST.*" ! -name "SS-31_*" ! -name "SS31_*" | sed "s|^\./||" | sort \
     | while read f; do sha256sum "$f"; done > MANIFEST.sha256
   echo "manifest: $(wc -l < MANIFEST.sha256) berkas"

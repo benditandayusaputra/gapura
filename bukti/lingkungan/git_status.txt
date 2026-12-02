@@ -1,0 +1,4 @@
+commit: d31835483a23317baf07b4d24889b0bc791f8696
+status working tree saat just bukti dimulai:
+?? bukti/lingkungan/
+(kosong = bersih)

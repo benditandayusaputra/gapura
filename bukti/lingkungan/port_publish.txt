@@ -1,0 +1,7 @@
+gapura-gateway-1 [443/tcp -> 127.0.0.1:443]
+gapura-keycloak-1 [8080/tcp -> :0 8443/tcp -> :0 9000/tcp -> :0]
+gapura-postgres-1 [5432/tcp -> :0]
+gapura-registry-1 [5000/tcp -> 127.0.0.1:5000]
+gapura-wazuh-dashboard-1 [443/tcp -> :0]
+gapura-wazuh-indexer-1 [9200/tcp -> :0]
+gapura-wazuh-manager-1 [514/udp -> :0 1514/tcp -> :0 1515/tcp -> :0 1516/tcp -> :0 55000/tcp -> :0]

@@ -1,0 +1,5 @@
+z1-internet internal=false subnet=172.30.1.0/24
+z2-ingress internal=true subnet=172.30.2.0/24
+z3-app internal=true subnet=172.30.3.0/24
+z4-data internal=true subnet=172.30.4.0/24
+z5-sec internal=true subnet=172.30.5.0/24

@@ -141,7 +141,7 @@
   .row:hover, .row.open { background: var(--k-surface-2); }
   .num { text-align: right; }
   .ell { max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
-  .sc { color: var(--k-text-3); }
+  .sc { color: var(--k-text-3); margin-left: var(--sp-2); }
   .risk { display: flex; align-items: center; gap: var(--sp-2); }
   .r { width: 22px; text-align: right; }
   .detail td { background: var(--k-surface-2); white-space: normal; }

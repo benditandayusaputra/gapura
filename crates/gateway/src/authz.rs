@@ -250,6 +250,16 @@ mod tests {
     }
 
     #[test]
+    fn approvals_list_for_participants_only() {
+        let p = pdp();
+        let r = json!({"region":"ALL"});
+        let read = |u: &str, role: &str| employee(&p, u, role, "JKT", "approval:read", "Customer", r.clone(), ctx(5, false, true, None)).outcome;
+        assert_eq!(read("maya", "approver"), Outcome::Allow);
+        assert_eq!(read("tono", "data-analyst"), Outcome::Allow);
+        assert_eq!(read("dimas", "hr-staff"), Outcome::Deny);
+    }
+
+    #[test]
     fn hr_reads_honeytoken() {
         let p = pdp();
         let ht = json!({"sensitivity":"tinggi","is_honeytoken": true});

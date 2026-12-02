@@ -13,9 +13,13 @@ echo "$ cosign verify --key cosign.pub --insecure-ignore-tlog=true $VREF"
 if docker run --rm --network container:gapura-registry-1 -v "$W/bukti/kunci":/k:ro gcr.io/projectsigstore/cosign:v3.1.6 \
      verify --key /k/cosign.pub --insecure-ignore-tlog=true "$VREF" > /tmp/cosign.$$ 2>&1; then
   cat /tmp/cosign.$$ | head -5
-  echo "VERIFIKASI BERHASIL: svc-order diganti dengan $REF"
-  SVC_ORDER_IMAGE=$REF docker compose up -d svc-order
-  ./scripts/konsol.sh POST /api/observe "{\"class\":\"system\",\"activity\":\"image_accepted\",\"scenario\":\"S11\",\"decision\":\"allow\",\"detail\":\"cosign verify berhasil untuk $VREF, container svc-order diganti\"}" >/dev/null
+  if [ "${PASANG_DRY:-0}" = 1 ]; then
+    echo "VERIFIKASI BERHASIL: $REF boleh dipasang (mode uji: container tidak diganti)"; ACT="boleh dipasang (mode uji)"
+  else
+    echo "VERIFIKASI BERHASIL: svc-order diganti dengan $REF"
+    SVC_ORDER_IMAGE=$REF docker compose up -d svc-order; ACT="container svc-order diganti"
+  fi
+  ./scripts/konsol.sh POST /api/observe "{\"class\":\"system\",\"activity\":\"image_accepted\",\"scenario\":\"S11\",\"decision\":\"allow\",\"detail\":\"cosign verify berhasil untuk $VREF, $ACT\"}" >/dev/null
 else
   cat /tmp/cosign.$$ | tail -4
   echo "PEMASANGAN DITOLAK: $REF tidak bertanda tangan pipeline GAPURA. Container svc-order tidak diubah."

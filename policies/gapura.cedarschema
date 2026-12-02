@@ -29,6 +29,12 @@ namespace Gapura {
     context: RequestContext,
   };
 
+  action "approval:read" appliesTo {
+    principal: [Employee],
+    resource: [Customer],
+    context: RequestContext,
+  };
+
   action "document:read", "document:list" appliesTo {
     principal: [Employee],
     resource: [Document],
