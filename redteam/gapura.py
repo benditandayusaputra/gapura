@@ -102,10 +102,19 @@ class Session:
     refresh: str | None = None
     client: httpx.Client = field(default_factory=http)
     last_proof: str | None = None
+    client_id: str = "niaga-web"
 
     @property
     def claims(self) -> dict:
         return jwt_claims(self.token)
+
+    def refresh_token(self) -> None:
+        """Refresh grant with a DPoP proof (the refreshed token stays bound to the same key)."""
+        r = self.client.post(TOKEN_URL, headers={"dpop": self.key.proof("POST", TOKEN_URL)}, data={
+            "grant_type": "refresh_token", "refresh_token": self.refresh, "client_id": self.client_id})
+        r.raise_for_status()
+        t = r.json()
+        self.token, self.refresh = t["access_token"], t.get("refresh_token", self.refresh)
 
     def call(self, method: str, url: str, scenario: str | None = None, *, json_body=None, key: DpopKey | None = None,
              token: str | None = None, proof: str | None = None, with_proof: bool = True, scheme: str = "DPoP") -> httpx.Response:
@@ -214,7 +223,7 @@ def login(user: str, client_id: str = "niaga-web", key: DpopKey | None = None, p
         "code_verifier": verifier})
     r.raise_for_status()
     t = r.json()
-    return Session(user=user, key=key, token=t["access_token"], refresh=t.get("refresh_token"), client=c)
+    return Session(user=user, key=key, token=t["access_token"], refresh=t.get("refresh_token"), client=c, client_id=client_id)
 
 
 def konsol(user: str = "anggit") -> Session:
