@@ -10,7 +10,7 @@ docker run --rm -v "$W":/work -w /work gapura/reporter:trixie sh -c '
   [ -f laporan/reference.docx ] || python3 laporan/make_reference.py
   rsvg-convert -h 300 laporan/glyph.svg > laporan/build/glyph.png
   pandoc laporan/sumber/*.md --from markdown+pipe_tables+implicit_figures+link_attributes --resource-path=.:laporan:bukti \
-    --reference-doc=laporan/reference.docx --toc --toc-depth=2 -M toc-title="Daftar Isi" -M lang=id-ID \
+    --reference-doc=laporan/reference.docx -M lang=id-ID \
     -o laporan/build/pandoc.docx
   soffice --headless --norestore --accept="socket,host=localhost,port=2002;urp;" >/dev/null 2>&1 &
   python3 laporan/convert.py /work/laporan/build/pandoc.docx /work/laporan/Laporan_Uji_Prototipe_GAPURA.docx /work/laporan/Laporan_Uji_Prototipe_GAPURA.pdf

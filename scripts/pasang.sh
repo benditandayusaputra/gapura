@@ -8,10 +8,10 @@ REF=localhost:5000/gapura/$IMG
 docker pull -q $REF >/dev/null 2>&1 || true
 DIGEST=$(docker inspect --format '{{index .RepoDigests 0}}' $REF 2>/dev/null | sed 's/.*@//')
 [ -n "$DIGEST" ] || { echo "image $REF tidak ditemukan di registry lokal"; exit 2; }
-VREF=registry:5000/gapura/${IMG%%:*}@$DIGEST
+VREF=localhost:5000/gapura/${IMG%%:*}@$DIGEST
 echo "$ cosign verify --key cosign.pub --insecure-ignore-tlog=true $VREF"
-if docker run --rm --network gapura_supply -v "$W/bukti/kunci":/k:ro gcr.io/projectsigstore/cosign:v3.1.6 \
-     verify --key /k/cosign.pub --insecure-ignore-tlog=true --allow-insecure-registry "$VREF" > /tmp/cosign.$$ 2>&1; then
+if docker run --rm --network container:gapura-registry-1 -v "$W/bukti/kunci":/k:ro gcr.io/projectsigstore/cosign:v3.1.6 \
+     verify --key /k/cosign.pub --insecure-ignore-tlog=true "$VREF" > /tmp/cosign.$$ 2>&1; then
   cat /tmp/cosign.$$ | head -5
   echo "VERIFIKASI BERHASIL: svc-order diganti dengan $REF"
   SVC_ORDER_IMAGE=$REF docker compose up -d svc-order

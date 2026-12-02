@@ -1,18 +1,19 @@
 # STATUS Prototipe GAPURA
 
 Catatan progres, keputusan, versi yang dipin, penyimpangan dari spesifikasi, dan hasil spike.
-Zona waktu WIB. Fase berjalan: **Fase 0** (fondasi dan uji risiko).
+Zona waktu WIB. Fase berjalan: **Fase 3 akhir / Fase 4** (benchmark, bukti, laporan).
+Nama tim di sampul laporan masih `[NAMA TIM]` (belum diisi pengguna).
 
 ## Ringkasan posisi
 
-| Fase | Status |
-| --- | --- |
-| 0 Fondasi dan spike | berjalan: A, C, D, E, G lulus; B dan F berikutnya |
-| 1 Jalur akses | gateway, layanan, PostgreSQL, realm sudah dibangun bersamaan dengan spike |
-| 2 Deteksi dan respons | Vector, Wazuh, SOAR, ledger sudah dibangun (diuji di spike E) |
-| 3 Ruang Kendali | belum |
-| 4 Bukti dan laporan | belum |
-| 5 Gladi | belum |
+| Fase | Status | Gerbang |
+| --- | --- | --- |
+| 0 Fondasi dan spike | selesai: spike A sampai G punya hasil (semua lulus, tanpa cadangan) | G0 lulus |
+| 1 Jalur akses | selesai: gateway, layanan, PostgreSQL, realm, harness, tes S1 S2 S4 S5 | G1: tes 3x dari reset lulus (2026-12-03 01:19 sampai 01:21); login Windows Hello asli menunggu pengguna |
+| 2 Deteksi dan respons | selesai: Vector, Wazuh, SOAR, CAEP, ledger, risiko v2, tes S6 sampai S10 | G2 lulus: 13 tes 3x dari reset (01:26 sampai 01:31), S8 2,0 detik |
+| 3 Ruang Kendali | 7 layar + Nusa Niaga + phishing; lint-desain dan lint-teks lulus; benchmark berjalan | D1 (persetujuan desain) menunggu pengguna |
+| 4 Bukti dan laporan | skrip bukti, render terminal, manifest ML-DSA-65, pembangun laporan siap | belum |
+| 5 Gladi | naskah demo dan daftar periksa ditulis (`docs/NASKAH_DEMO.md`, `docs/CEKLIS_DEMO.md`); reset 9 sampai 12 detik | belum |
 
 ## T0.1 Prasyarat (2026-12-03)
 
@@ -114,8 +115,52 @@ Bobot dan aturan awal sesuai SPEC_TEKNIS.md bagian 7. Penafsiran yang dipakai:
 - "+40 bila token yang sama dicoba dengan kunci lain" dihitung per percobaan dalam 10 menit, maksimum S_identitas 100.
 - Status perilaku disimpan per pengguna (bukan per sesi) agar eskalasi tetap berlanjut ketika pengguna masuk ulang dengan kunci DPoP baru.
 
+### Spike B: Keycloak passkey dan token terikat DPoP (LULUS)
+
+Keycloak 26.8.2 (fitur `dpop`, `passkeys`), alur masuk `gapura-passkey`: cookie ATAU (Username Form, lalu WebAuthn Passwordless bila pengguna sudah punya passkey). Pengguna tanpa passkey mendaftar di login pertama (required action `webauthn-register-passwordless`). Login lewat gateway dengan *virtual authenticator* Chromium 1,9 detik. Token akses:
+```
+{"iss": "https://auth.gapura.localhost/realms/nusaniaga", "aud": ["gapura-api","account"], "sid": "2Kank7as...",
+ "auth_time": 1796234890, "region": "JKT", "cnf": {"jkt": "CnalflJGQ3X_...", "kc-jkt-type": "DPoP"}, "azp": "niaga-web"}
+```
+`cnf.jkt` sama dengan thumbprint kunci DPoP pemohon. `GET /orders` diizinkan (R = 13, kebijakan customer-own-orders, grup X25519MLKEM768), RLS mengembalikan 6 pesanan milik Sari saja. Cadangan BFF tidak diperlukan.
+
+Temuan saat spike: (1) Keycloak 26.8 mewajibkan audiens `kc-admin-api` untuk Admin REST API, sehingga klien `soar` diberi default client scope `kc-admin-api`; (2) Python 3.13 memakai `VERIFY_X509_STRICT`, sehingga `pki-tool` menambahkan Authority Key Identifier pada sertifikat daun; (3) Keycloak mendeteksi *cloned authenticator* bila counter passkey mundur, sehingga penyimpanan kredensial *virtual authenticator* digabung dengan mengambil signCount tertinggi.
+
+### Spike F: k6 dengan X25519MLKEM768 dan DPoP ES256 per permintaan (LULUS)
+
+k6 1.8.3 (Go crypto/tls) menegosiasikan X25519MLKEM768 tanpa konfigurasi (300 event handshake hibrida dari IP bench 172.30.1.30). Bukti DPoP ES256 baru per permintaan dibuat lewat WebCrypto k6 (`crypto.subtle.sign`, kunci JWK privat diimpor dari harness). Uji 50 rps 5 detik: 351/351 HTTP 200, p95 3,49 ms. `bench-client` cadangan tidak diperlukan (crate tetap ada sebagai stub).
+
+## Hasil Fase 1 dan 2
+
+| Tes | Hasil |
+| --- | --- |
+| S1 kanal hibrida | `api` hanya X25519MLKEM768, klien X25519 ditolak alert 40, `niaga` cadangan klasik dengan event peringatan, hop internal svc-order X25519MLKEM768 |
+| S2 passkey dan akses sah | allow oleh customer-own-orders, R < 40, rincian latensi per tahap tercatat |
+| S3 phishing AiTM | Chrome menolak dengan SecurityError (RP ID bukan sufiks domain `phish.localhost`); signCount passkey tidak berubah |
+| S4 BOLA | 4 permintaan 403 "customer-own-orders (tidak cocok)", RLS 0 baris, Wazuh 100120 menyala |
+| S5 token dicuri | 401 dpop_key_mismatch, dpop_missing, dpop_replay; Wazuh 100110, SOAR dpop-replay, CAEP mencabut sesi Sari |
+| S6 risiko adaptif | allow, step-up (R 40-59), allow setelah step-up, baca-saja (R 60-79, ekspor 403, baca 200), deny R >= 80 lalu CAEP |
+| S7 segmentasi | Z1 tidak bisa menjangkau postgres, svc-hr, keycloak (nama tidak terselesaikan, IP tanpa rute); svc-hr menolak SVID svc-order |
+| S8 honeytoken | dari akses sampai penolakan pertama 2,0 detik (Wazuh 0,05 detik, CAEP 1,64 detik) |
+| S9 Defense Impairment | heartbeat hilang lebih dari 15 detik, Wazuh 100140, svc-hr dikarantina, GET /documents 503 |
+| S10 ledger dirusak | verifikasi gagal tepat di blok yang diubah, Wazuh 100150 |
+
+Pemetaan ATT&CK diverifikasi terhadap basis data MITRE Wazuh 4.14.11 (`/var/ossec/var/db/mitre.db`, modifikasi terakhir 2023-05-04, setara ATT&CK v13): T1005, T1550.001, T1078, T1562.001, T1070, T1021, T1528, T1040, T1557, T1566, T1195.002, T1083 semuanya ada. Taktik *Defense Impairment* (TA0112) mengikuti proposal; di basis data Wazuh T1562.001 tercatat di Defense Evasion.
+
+## Keputusan tambahan
+
+| ID | Keputusan | Alasan |
+| --- | --- | --- |
+| K12 | SVID per workload di folder sendiri (`.secrets/svid/<nama>/`), tiap container hanya memasang miliknya; kunci tanda tangan dipasang per berkas | Versi awal memasang seluruh folder SVID ke setiap container: identitas SPIFFE tidak terpisah. Diperbaiki sebelum tes Fase 1 |
+| K13 | Penyerang dan harness tes berbagi container 172.30.1.66; node Peta diberi label "Klien uji dan penyerang" | IP yang sama juga dipakai sebagai IP sumber Tono di S6 (IOC) |
+| K14 | Alert Wazuh (`alerts.json`) dibaca Vector dan diteruskan ke Ruang Kendali sebagai event `wazuh_alert` | Tes dan Mode Juri dapat menunjukkan ID aturan yang menyala, termasuk 100120 (level 8, tidak dikirim ke SOAR) |
+| K15 | `window.gapuraApi` di Ruang Kendali memakai sesi halaman sendiri | Otomasi bukti memanggil API dengan token dan kunci DPoP yang sama dengan UI |
+| K16 | S11: registry lokal 127.0.0.1:5000, kunci cosign lokal, tanda tangan tanpa unggahan Rekor (`--tlog-upload=false`, verifikasi `--insecure-ignore-tlog`) | Demo harus jalan luring. Tes S11 memeriksa event yang dicatat `just pasang` |
+| K17 | Pemeriksaan aksesibilitas: axe-core 4.14.1 disuntikkan ke setiap layar lewat Playwright | Pustaka disimpan lokal di `evidence/axe.min.js` |
+
 ## Pekerjaan berikutnya
 
-1. Spike B: login passkey (virtual authenticator) dan token terikat DPoP (`cnf.jkt`).
-2. Spike F: k6 dengan X25519MLKEM768 dan bukti DPoP ES256 per permintaan.
-3. Harness redteam + tes skenario S1, S2, S4, S5.
+1. Benchmark B1 penuh (`just bench`), lalu layar Kinerja.
+2. S11 (`scripts/tandatangani.sh`, `scripts/s11.sh`).
+3. `just bukti` dari kondisi bersih, axe-core, laporan.
+4. Butir yang butuh pengguna: persetujuan desain D1, Windows Hello (SS-08), screenshot manual SS-03, SS-04, SS-05, SS-07, izin memasang CA demo di store CurrentUser.

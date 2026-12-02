@@ -27,11 +27,19 @@ for s in d.sections:
         run._r.append(el)
 
 
+NAMES = {st.name.lower(): st for st in d.styles}
+
+
 def font(style, size=11, bold=None, italic=None, color=None, before=None, after=None, align=None):
-    st = d.styles[style]
+    if style.lower() not in NAMES:
+        print("skip style", style)
+        return
+    st = NAMES[style.lower()]
     st.font.name = "Times New Roman"
     rpr = st.element.get_or_add_rPr()
-    rf = rpr.find(qn("w:rFonts")) or OxmlElement("w:rFonts")
+    rf = rpr.find(qn("w:rFonts"))
+    if rf is None:
+        rf = OxmlElement("w:rFonts")
     for a in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
         rf.set(qn(a), "Times New Roman")
     for a in ("w:asciiTheme", "w:hAnsiTheme", "w:cstheme", "w:eastAsiaTheme"):
@@ -55,8 +63,7 @@ def font(style, size=11, bold=None, italic=None, color=None, before=None, after=
 
 
 for name in ("Normal", "Body Text", "First Paragraph", "Compact", "Block Text"):
-    if name in [s.name for s in d.styles]:
-        font(name, 11, after=6)
+    font(name, 11, after=6)
 font("Body Text", 11, after=6, align=WD_ALIGN_PARAGRAPH.JUSTIFY)
 font("First Paragraph", 11, after=6, align=WD_ALIGN_PARAGRAPH.JUSTIFY)
 font("Title", 16, bold=True, after=12, align=WD_ALIGN_PARAGRAPH.CENTER)
@@ -65,13 +72,12 @@ font("Heading 1", 14, bold=True, before=18, after=10, align=WD_ALIGN_PARAGRAPH.L
 font("Heading 2", 12, bold=True, before=12, after=6)
 font("Heading 3", 11, bold=True, italic=False, before=10, after=4)
 for cap in ("Caption", "Image Caption", "Table Caption"):
-    if cap in [s.name for s in d.styles]:
-        font(cap, 10, italic=False, after=10, align=WD_ALIGN_PARAGRAPH.CENTER)
+    font(cap, 10, italic=False, after=10, align=WD_ALIGN_PARAGRAPH.CENTER)
 for code in ("Source Code", "Verbatim Char"):
-    if code in [s.name for s in d.styles]:
-        st = d.styles[code]
+    if code.lower() in NAMES:
+        st = NAMES[code.lower()]
         st.font.name = "Courier New"
         st.font.size = Pt(8.5)
-d.styles["Heading 1"].paragraph_format.page_break_before = True
+NAMES["heading 1"].paragraph_format.page_break_before = True
 d.save("/work/laporan/reference.docx")
 print("reference.docx ok")

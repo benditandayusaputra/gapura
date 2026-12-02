@@ -41,7 +41,7 @@ def points(path):
             if tags.get("phase") != "measure":
                 continue
             if p["metric"] == "http_req_duration":
-                ts = re.sub(r"(\.\d{6})\d+", r"", p["data"]["time"]).replace("Z", "+00:00")
+                ts = re.sub(r"\.(\d+)", lambda m: "." + (m.group(1) + "000000")[:6], p["data"]["time"]).replace("Z", "+00:00")
                 t = datetime.fromisoformat(ts).timestamp()
                 t0 = t if t0 is None else min(t0, t)
                 durs.append((t, p["data"]["value"]))

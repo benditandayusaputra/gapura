@@ -65,6 +65,7 @@ services:
       KC_INTERNAL: http://keycloak:8080
       INTERNAL_ADDR: 172.30.5.10:8081
       GAPURA_BENCH: "1"
+      GAPURA_EVENT_ECHO: "0"   # events go to Vector; no second copy on stdout
       WAZUH_CA: /run/wazuh/root-ca.pem
       UP_WAZUH: https://wazuh.dashboard:5601
     volumes:
