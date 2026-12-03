@@ -1,9 +1,9 @@
 #!/bin/sh
-# Ulangi semua tes skenario N kali, masing-masing dari just reset. Ringkasan ke bukti/tes/.
+# Ulangi semua tes skenario N kali, masing-masing dari just reset. Ringkasan ke ${UJI_OUT:-bukti}/tes/.
 cd "$(dirname "$0")/.."
 export MSYS_NO_PATHCONV=1
-N=${1:-3}; STAMP=$(date +%Y%m%d_%H%M%S); OUT=bukti/tes/ulang_$STAMP.txt
-mkdir -p bukti/tes; : > "$OUT"; fail=0
+N=${1:-3}; STAMP=$(date +%Y%m%d_%H%M%S); OUT=${UJI_OUT:-bukti}/tes/ulang_$STAMP.txt
+mkdir -p "$(dirname "$OUT")"; : > "$OUT"; fail=0
 for i in $(seq 1 "$N"); do
   echo "== putaran $i/$N ($(date '+%Y-%m-%d %H:%M:%S') WIB)" | tee -a "$OUT"
   ./scripts/reset.sh | tail -1 | tee -a "$OUT"

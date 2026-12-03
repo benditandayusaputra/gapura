@@ -36,7 +36,9 @@ def test_s8_honeytoken_to_revocation_under_60s(soc, evidence):
     alert = gapura.wait_events(soc, lambda e: e["rule"]["id"] == "100100", timeout=30, scenario=S, activity="wazuh_alert")[0]
     steps = sorted(ev(activity="playbook_step"), key=lambda e: e["time"])
     revoked = [e for e in ev(activity="session_revoked")][0]
-    first_deny = [e for e in ev(trace=denied.headers["x-gapura-trace"]) if e.get("class") == "authorization"][0]
+    # the deny event may still be in the telemetry pipeline when the 401 arrives: wait for it
+    first_deny = gapura.wait_events(soc, lambda e: e.get("class") == "authorization", timeout=20,
+                                    scenario=S, trace=denied.headers["x-gapura-trace"])[0]
     ledger = gapura.wait_events(soc, lambda e: e.get("ledger", {}).get("ref", {}).get("activity") in ("session_revoked", "playbook_completed"),
                                 timeout=20, scenario=S, activity="append")
     t0 = ts(access["time"])
