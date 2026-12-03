@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 export MSYS_NO_PATHCONV=1
 W="$(pwd -W 2>/dev/null || pwd)"
 . ./.env
-cosign() { docker run --rm --network container:gapura-registry-1 -e COSIGN_PASSWORD -v "$W/.secrets/cosign":/k -w /k gcr.io/projectsigstore/cosign:v3.1.6 "$@"; }
+cosign() { docker run --rm -u 0 --network container:gapura-registry-1 -e COSIGN_PASSWORD -v "$W/.secrets/cosign":/k -w /k gcr.io/projectsigstore/cosign:v3.1.6 "$@"; }
 export COSIGN_PASSWORD
 docker compose --profile tools up -d registry >/dev/null 2>&1
 mkdir -p .secrets/cosign bukti/kunci
