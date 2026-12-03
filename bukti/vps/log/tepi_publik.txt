@@ -1,0 +1,45 @@
+# 2026-12-03 20:45:48 WIB, OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)
+
+$ openssl s_client -connect api.gapura.benditandayusaputra.io:443 -servername api.gapura.benditandayusaputra.io -groups X25519MLKEM768 -brief
+Protocol version: TLSv1.3
+Peer certificate: CN=api.gapura.benditandayusaputra.io
+Verification: OK
+Negotiated TLS1.3 group: X25519MLKEM768
+
+$ openssl s_client -connect api.gapura.benditandayusaputra.io:443 -servername api.gapura.benditandayusaputra.io -groups X25519 -brief
+40A740FA707B0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40
+
+$ openssl s_client -connect konsol.gapura.benditandayusaputra.io:443 -servername konsol.gapura.benditandayusaputra.io -groups X25519MLKEM768 -brief
+Protocol version: TLSv1.3
+Peer certificate: CN=konsol.gapura.benditandayusaputra.io
+Verification: OK
+Negotiated TLS1.3 group: X25519MLKEM768
+
+$ openssl s_client -connect konsol.gapura.benditandayusaputra.io:443 -servername konsol.gapura.benditandayusaputra.io -groups X25519 -brief
+Protocol version: TLSv1.3
+Peer certificate: CN=konsol.gapura.benditandayusaputra.io
+Verification: OK
+
+$ curl https://konsol.gapura.benditandayusaputra.io/
+HTTP 200
+
+$ curl https://niaga.gapura.benditandayusaputra.io/
+HTTP 200
+
+$ curl https://api.gapura.benditandayusaputra.io/orders
+HTTP 401
+
+$ curl https://auth.gapura.benditandayusaputra.io/admin/
+HTTP 403
+
+$ curl https://auth.gapura.benditandayusaputra.io/realms/master/protocol/openid-connect/token
+HTTP 403
+
+$ curl -s https://auth.gapura.benditandayusaputra.io/realms/nusaniaga/.well-known/openid-configuration (issuer)
+{"issuer":"https://auth.gapura.benditandayusaputra.io/realms/nusaniaga"
+
+$ curl -sI https://api.gapura.benditandayusaputra.io/orders (header gateway)
+HTTP/2 401 
+www-authenticate: DPoP algs="ES256"
+x-gapura-tls-group: X25519MLKEM768
+x-gapura-trace: 572c2cda3bf9442687070e106c2bc8db

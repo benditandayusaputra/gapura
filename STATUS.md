@@ -23,7 +23,7 @@ Nama tim di sampul laporan masih `[NAMA TIM]` (belum diisi pengguna).
 
 ### Menunggu pengguna
 1. D1: tinjau screenshot `bukti/ss/` (Peta SS-01, Mode Juri SS-21) dan setujui atau minta perubahan desain.
-2. CA demo: izin diberikan 2026-12-03. `certutil -user -addstore Root` memunculkan dialog konfirmasi Windows yang harus diklik Yes oleh pengguna.
+2. CA demo: terpasang 2026-12-03 di store Root pengguna (thumbprint 3DF40CEB...B806, berlaku sampai 2028-12-02).
 3. Screenshot manual: SS-03 (Docker Desktop/Task Manager), SS-04 (Wi-Fi mati + `just uji-semua` lulus), SS-05 (Chrome DevTools Security, X25519MLKEM768), SS-07 (Wireshark key_share), SS-08 (dialog Windows Hello). Setelah ada, BAB 9 butir 11 diperbarui dan laporan dibangun ulang.
 4. Nama tim: "Saya" (diberikan 2026-12-03, sudah di sampul).
 5. Gladi dua kali dan video cadangan OBS (Fase 5).
@@ -197,6 +197,8 @@ Atas permintaan pengguna: repo di-push ke `github.com/benditandayusaputra/gapura
 | K30 | Tes S8 menunggu event penolakan (maks 20 detik) | race di VPS: 401 tiba sebelum event lewat Vector |
 | K31 | Judul blok `bukti/log/*` ditulis UTC berlabel WIB (bug lama). Berkas bertanda tangan tidak diubah; diungkap di BAB 4.2 dan BAB 9; kode diperbaiki | kejujuran bukti |
 | K32 | `bukti/** -text` di `.gitattributes` dan data mentah benchmark (`*.json.gz`, 258 MB) ikut di-commit | clone baru di Windows gagal verifikasi: autocrlf sistem mengubah byte bukti, dan 24 berkas mentah yang tercantum di manifest di-ignore. Setelah perbaikan, clone Windows dan Linux lolos (231 berkas, ML-DSA-65 valid) |
+| K33 | `header_up Host {http.request.host}` di `deploy/vps/gapura.caddy` | pemeriksaan tepi publik pertama: semua host 421, karena Caddy tidak meneruskan Host asli ke upstream HTTPS dan gateway memilih layanan dari Host |
 
 Hasil VPS (commit `6ce5c78`, biner dari `dccdad4`): 10 putaran tersimpan di `bukti/vps/tes/`; 1 gagal S8 (race), 6 gagal S11 (kunci), lalu 3 putaran 18.03 sampai 18.09 WIB lulus 45/45. S8 sembilan putaran: 1,00 sampai 2,01 detik, Wazuh 0,045 sampai 0,053 detik.
 
+Tepi publik (2026-12-03 20.45 WIB, setelah DNS `*.gapura` aktif dan sertifikat Let's Encrypt terbit): `scripts/cek-publik.sh` dari laptop, `api` hanya X25519MLKEM768 (X25519 ditolak alert 40), konsol hibrida + klasik, konsol/niaga 200, api 401 DPoP, admin dan realm master 403, issuer publik benar (`bukti/vps/log/tepi_publik.txt`). Screenshot daring SS-32 dan SS-33 di `bukti/vps/ss/`. Manifest ditandatangani ulang: 234 berkas, 199 baris pertama tetap identik. Laporan 48 halaman, BAB 2.5 Tabel 2.7 dan Gambar 2.3-2.4.

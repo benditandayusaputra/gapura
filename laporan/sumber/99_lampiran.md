@@ -21,7 +21,7 @@ Kode sumber ada di repositori publik [2]. Setiap perintah `just` punya padanan `
 
 ## Lampiran B Daftar berkas bukti
 
-Daftar lengkap beserta *hash* SHA-256 setiap berkas ada di `bukti/MANIFEST.sha256` (231 berkas, ditandatangani ML-DSA-65 di `bukti/MANIFEST.sig`). Ringkasan isinya:
+Daftar lengkap beserta *hash* SHA-256 setiap berkas ada di `bukti/MANIFEST.sha256` (234 berkas, ditandatangani ML-DSA-65 di `bukti/MANIFEST.sig`). Ringkasan isinya:
 
 | Folder | Isi |
 | --- | --- |
@@ -32,7 +32,7 @@ Daftar lengkap beserta *hash* SHA-256 setiap berkas ada di `bukti/MANIFEST.sha25
 | `bukti/tes/` | JUnit XML setiap run skenario, ringkasan tiga putaran, hasil axe-core |
 | `bukti/lingkungan/` | info perangkat, versi Docker dan WSL, daftar container, digest image, jaringan, port, commit Git |
 | `bukti/kunci/` | kunci publik ML-DSA-65 ledger dan kunci publik cosign |
-| `bukti/vps/` | deploy daring: JUnit semua putaran di VPS, ringkasan tiga putaran, log skenario, lingkungan server, konfigurasi Caddy |
+| `bukti/vps/` | deploy daring: JUnit semua putaran di VPS, ringkasan tiga putaran, log skenario, pemeriksaan tepi publik (`log/tepi_publik.txt`), screenshot daring SS-32 dan SS-33 (`ss/`), lingkungan server, konfigurasi Caddy |
 
 Table: Tabel B.1 Isi folder bukti
 

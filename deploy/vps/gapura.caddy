@@ -4,6 +4,8 @@
 (gapura_upstream) {
 	header Strict-Transport-Security "max-age=31536000"
 	reverse_proxy https://gapura-gateway:443 {
+		# Upstream HTTPS: Caddy tidak meneruskan Host asli, padahal gateway memilih layanan dari Host (tanpa ini 421).
+		header_up Host {http.request.host}
 		transport http {
 			tls_server_name {http.request.host}
 			tls_trust_pool file /etc/caddy/sites/gapura-browser-ca.pem

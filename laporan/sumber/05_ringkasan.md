@@ -1,6 +1,6 @@
 # Ringkasan Eksekutif
 
-Prototipe menjalankan potongan nyata arsitektur GAPURA di satu laptop (18 container), menyerangnya dengan 11 skenario dari proposal, dan merekam hasilnya. Semua tes lulus tiga putaran berturut-turut dari kondisi bersih (45 dari 45). Seluruh bukti ditandatangani ML-DSA-65 dan dapat diverifikasi ulang dengan OpenSSL 3.5. Kode yang sama juga berjalan daring di VPS dan lulus tiga putaran yang sama di server (45 dari 45). Alamat repositori dan demo daring ada di BAB 1.4.
+Prototipe menjalankan potongan nyata arsitektur GAPURA di satu laptop (18 container), menyerangnya dengan 11 skenario dari proposal, dan merekam hasilnya. Semua tes lulus tiga putaran berturut-turut dari kondisi bersih (45 dari 45). Seluruh bukti ditandatangani ML-DSA-65 dan dapat diverifikasi ulang dengan OpenSSL 3.5. Kode yang sama juga berjalan daring di VPS dan lulus tiga putaran yang sama di server (45 dari 45). Dari internet, `api` publik hanya menerima X25519MLKEM768 dan konsol admin tertutup. Alamat repositori dan demo daring ada di BAB 1.4.
 
 | Klaim proposal | ID | Hasil uji | Status | Bukti |
 | --- | --- | --- | --- | --- |

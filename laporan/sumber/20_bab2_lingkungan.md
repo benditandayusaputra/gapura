@@ -111,4 +111,22 @@ Angka utama di VPS konsisten dengan lokal:
 - **S9:** svc-hr dikarantina 1,46 detik setelah heartbeat dinyatakan hilang. Sumber: `bukti/vps/log/S9_quarantine.txt`.
 - **S1:** `api` di dalam stack VPS menegosiasikan X25519MLKEM768 dan menolak klien X25519 dengan *alert* 40. Sumber: `bukti/vps/log/S1_openssl.txt`.
 
-Tepi publik dapat diperiksa dari luar server dengan `scripts/cek-publik.sh`, yang mencetak grup TLS yang dinegosiasikan untuk setiap host dan status jalur yang ditutup.
+Tepi publik diperiksa dari luar server (laptop, lewat internet) dengan `scripts/cek-publik.sh` pada 3 Desember 2026 pukul 20.45 WIB, setelah DNS aktif dan Caddy memperoleh sertifikat Let's Encrypt untuk keempat host:
+
+| Pemeriksaan | Hasil |
+| --- | --- |
+| `api`, klien X25519MLKEM768 | TLS 1.3, grup X25519MLKEM768, sertifikat publik terverifikasi |
+| `api`, klien X25519 saja | ditolak dengan *alert* 40 (*handshake failure*) |
+| `konsol`, klien X25519MLKEM768 / X25519 | keduanya diterima (hibrida dengan cadangan klasik) |
+| `konsol`, `niaga` | HTTP 200 |
+| `api/orders` tanpa token | HTTP 401 `WWW-Authenticate: DPoP`, header gateway `x-gapura-tls-group: X25519MLKEM768` |
+| `auth/admin/`, token realm `master` | HTTP 403 |
+| *issuer* realm `nusaniaga` | `https://auth.gapura.benditandayusaputra.io/realms/nusaniaga` |
+
+Table: Tabel 2.7 Pemeriksaan tepi publik (`bukti/vps/log/tepi_publik.txt`)
+
+Pemeriksaan pertama menemukan satu kesalahan konfigurasi: semua host yang diteruskan ke gateway menjawab HTTP 421. Untuk upstream HTTPS, Caddy tidak meneruskan header `Host` asli, padahal gateway memilih layanan dari `Host`. Konfigurasi Caddy ditambah `header_up Host {http.request.host}` (`deploy/vps/gapura.caddy`), lalu pemeriksaan diulang dengan hasil Tabel 2.7. Tombol masuk di kedua aplikasi membuka halaman login Keycloak publik; login penuh tidak dicoba agar akun juri tetap belum terdaftar.
+
+![Gambar 2.3 Ruang Kendali daring di https://konsol.gapura.benditandayusaputra.io dengan sertifikat publik Let's Encrypt](bukti/vps/ss/SS-32_konsol_daring.png){width=15.5cm}
+
+![Gambar 2.4 Nusa Niaga daring di https://niaga.gapura.benditandayusaputra.io](bukti/vps/ss/SS-33_niaga_daring.png){width=15.5cm}
