@@ -2,7 +2,7 @@ $ gapura-ledger verify-manifest kunci/ledger_mldsa65.pub MANIFEST.sha256 MANIFES
 algoritma        : ML-DSA-65
 sidik jari kunci : sha256:5f436ad198d0a79b50d476fad90c7c2989a65822255a3acc19be33a7332b3cd0
 tanda tangan     : VALID
-berkas cocok     : 199
+berkas cocok     : 231
 berkas berbeda   : 0
 
 $ openssl version

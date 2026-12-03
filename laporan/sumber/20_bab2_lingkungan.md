@@ -105,5 +105,10 @@ Semua tes skenario dijalankan di server dengan `just uji-ulang 3` yang sama, dar
 
 Table: Tabel 2.6 Putaran tes di VPS
 
-Angka utama di VPS konsisten dengan lokal. Pada sembilan putaran S8, penolakan pertama penyerang terjadi 1,00 sampai 2,01 detik setelah akses *honeytoken* (tes memeriksa sekali per detik, sehingga resolusinya 1 detik) dan Wazuh menyala 0,045 sampai 0,053 detik setelah akses (`bukti/vps/log/S8_timeline_runs.json`). Pada S9, svc-hr dikarantina 1,46 detik setelah heartbeat dinyatakan hilang. Pada S1, `api` di dalam stack VPS menegosiasikan X25519MLKEM768 dan menolak klien X25519 dengan *alert* 40 (`bukti/vps/log/S1_openssl.txt`).
+Angka utama di VPS konsisten dengan lokal:
 
+- **S8:** pada sembilan putaran, penolakan pertama penyerang terjadi 1,00 sampai 2,01 detik setelah akses *honeytoken* (tes memeriksa sekali per detik, sehingga resolusinya 1 detik), dan Wazuh menyala 0,045 sampai 0,053 detik setelah akses. Sumber: `bukti/vps/log/S8_timeline_runs.json`.
+- **S9:** svc-hr dikarantina 1,46 detik setelah heartbeat dinyatakan hilang. Sumber: `bukti/vps/log/S9_quarantine.txt`.
+- **S1:** `api` di dalam stack VPS menegosiasikan X25519MLKEM768 dan menolak klien X25519 dengan *alert* 40. Sumber: `bukti/vps/log/S1_openssl.txt`.
+
+Tepi publik dapat diperiksa dari luar server dengan `scripts/cek-publik.sh`, yang mencetak grup TLS yang dinegosiasikan untuk setiap host dan status jalur yang ditutup.

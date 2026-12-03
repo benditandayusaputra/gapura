@@ -30,13 +30,11 @@ Table: Tabel 1.1 Rujukan proposal yang divalidasi
 
 ## 1.4 Repositori, demo daring, dan rujukan
 
-| Artefak | Alamat | Isi |
-| --- | --- | --- |
-| Repositori publik [2] | <https://github.com/benditandayusaputra/gapura> | kode sumber, kebijakan Cedar, aturan Wazuh, skrip uji, folder `bukti/` bertanda tangan, dan laporan ini |
-| Ruang Kendali daring [3] | <https://konsol.gapura.benditandayusaputra.io> | konsol SOC; akun `juri1` sampai `juri3`, *passkey* didaftarkan di perangkat juri saat masuk pertama |
-| Nusa Niaga daring [3] | <https://niaga.gapura.benditandayusaputra.io> | aplikasi demo pelanggan; akun `tamu1` sampai `tamu3` |
-| Cara deploy | `deploy/vps/README.md` di repositori | langkah memasang stack yang sama di server dengan domain publik (BAB 2.5) |
+Artefak yang dapat diperiksa juri:
 
-Table: Tabel 1.2 Artefak yang dapat diperiksa juri
+- **Repositori publik [2]:** <https://github.com/benditandayusaputra/gapura>. Berisi kode sumber, kebijakan Cedar, aturan Wazuh, skrip uji, folder `bukti/` bertanda tangan, dan laporan ini.
+- **Ruang Kendali daring [3]:** <https://konsol.gapura.benditandayusaputra.io>. Konsol SOC; masuk dengan akun `juri1`, `juri2`, atau `juri3`, lalu daftarkan *passkey* di perangkat juri saat masuk pertama.
+- **Nusa Niaga daring [3]:** <https://niaga.gapura.benditandayusaputra.io>. Aplikasi demo pelanggan; akun `tamu1` sampai `tamu3`.
+- **Cara deploy:** `deploy/vps/README.md` di repositori, langkah memasang stack yang sama di server dengan domain publik (BAB 2.5).
 
 Bukti di BAB 5 sampai BAB 8 diambil di laptop (lingkungan lokal, BAB 2.1 sampai 2.4). Deploy daring memakai kode yang sama dan diuji ulang di server (BAB 2.5). Angka dalam kurung siku, misalnya [12], adalah nomor rujukan di Daftar Pustaka.

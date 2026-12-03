@@ -21,7 +21,7 @@ Kode sumber ada di repositori publik [2]. Setiap perintah `just` punya padanan `
 
 ## Lampiran B Daftar berkas bukti
 
-Daftar lengkap beserta *hash* SHA-256 setiap berkas ada di `bukti/MANIFEST.sha256` (199 berkas, ditandatangani ML-DSA-65 di `bukti/MANIFEST.sig`). Ringkasan isinya:
+Daftar lengkap beserta *hash* SHA-256 setiap berkas ada di `bukti/MANIFEST.sha256` (231 berkas, ditandatangani ML-DSA-65 di `bukti/MANIFEST.sig`). Ringkasan isinya:
 
 | Folder | Isi |
 | --- | --- |
