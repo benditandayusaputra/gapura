@@ -12,6 +12,8 @@ Login di tes memakai *virtual authenticator* WebAuthn di Chromium (Chrome DevToo
 
 Semua komponen memakai jam laptop yang sama (satu host Docker), sehingga stempel waktu antarkomponen dapat dibandingkan langsung. Setiap event memuat waktu WIB dengan milidetik. Waktu alert Wazuh dicatat Wazuh dalam UTC lalu dinormalisasi Vector ke WIB.
 
+Satu kesalahan label ditemukan setelah bukti ditandatangani: baris judul blok di berkas `bukti/log/*` (contoh `# 2026-12-02 21:39:13 WIB`) ditulis dengan jam container penyerang yang berjalan dalam UTC, tetapi diberi label WIB. Waktu WIB sebenarnya adalah tujuh jam lebih lambat (contoh tersebut berarti 3 Desember 04.39 WIB). Stempel waktu event di dalam berkas tidak terdampak. Berkas bertanda tangan tidak diubah; penulisan judul sudah diperbaiki untuk pengambilan berikutnya.
+
 ## 4.3 Cara bukti dikumpulkan
 
 | Jenis bukti | Cara | Lokasi |

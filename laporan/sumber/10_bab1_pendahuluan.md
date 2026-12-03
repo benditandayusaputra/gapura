@@ -2,7 +2,7 @@
 
 ## 1.1 Tujuan pengujian
 
-Proposal GAPURA menjanjikan arsitektur Zero Trust dengan kriptografi hibrida pascakuantum di seluruh kanal, jalur data kritis *memory-safe* dengan Rust, dan siklus deteksi serta respons tertutup lewat CAEP. Banyak angka di proposal masih berupa estimasi rancangan yang "akan divalidasi dengan uji beban k6". Pengujian ini membangun potongan nyata dari arsitektur tersebut, menjalankannya di satu laptop, menyerangnya dengan skenario dari proposal, lalu merekam hasilnya sebagai bukti yang bisa diperiksa ulang.
+Proposal GAPURA [1] menjanjikan arsitektur Zero Trust [4], [5] dengan kriptografi hibrida pascakuantum [6], [9] di seluruh kanal, jalur data kritis *memory-safe* dengan Rust, dan siklus deteksi serta respons tertutup lewat CAEP. Banyak angka di proposal masih berupa estimasi rancangan yang "akan divalidasi dengan uji beban k6". Pengujian ini membangun potongan nyata dari arsitektur tersebut, menjalankannya di satu laptop, menyerangnya dengan skenario dari proposal, lalu merekam hasilnya sebagai bukti yang bisa diperiksa ulang.
 
 Laporan ini menjawab tiga pertanyaan:
 
@@ -12,7 +12,7 @@ Laporan ini menjawab tiga pertanyaan:
 
 ## 1.2 Cakupan
 
-Prototipe mencakup GAPURA Gateway (Policy Enforcement Point) dengan TLS 1.3 hibrida X25519MLKEM768, DPoP, Cedar, dan mesin skor risiko; Keycloak dengan *passkey*; tiga layanan bisnis Rust (Order, Customer, HR) dengan mTLS hibrida antarlayanan; PostgreSQL 18 dengan TLS hibrida dan Row-Level Security; telemetri Vector, SIEM Wazuh *single-node*, SOAR mini, dan *audit ledger* bertanda tangan ML-DSA-65; Ruang Kendali GAPURA; aplikasi demo Nusa Niaga; skrip penyerang, generator trafik, dan benchmark.
+Prototipe mencakup GAPURA Gateway (Policy Enforcement Point) dengan TLS 1.3 [8] hibrida X25519MLKEM768 [9], DPoP [12], Cedar [17], dan mesin skor risiko; Keycloak dengan *passkey* [11]; tiga layanan bisnis Rust (Order, Customer, HR) dengan mTLS hibrida antarlayanan; PostgreSQL 18 dengan TLS hibrida dan Row-Level Security; telemetri Vector, SIEM Wazuh *single-node*, SOAR mini, dan *audit ledger* bertanda tangan ML-DSA-65 [7]; Ruang Kendali GAPURA; aplikasi demo Nusa Niaga; skrip penyerang, generator trafik, dan benchmark.
 
 Organisasi yang dipakai adalah organisasi fiktif studi kasus proposal, PT Nusa Niaga Digital. Semua nama, data pelanggan, pesanan, dan dokumen SDM adalah data dummy.
 
@@ -27,3 +27,16 @@ Organisasi yang dipakai adalah organisasi fiktif studi kasus proposal, PT Nusa N
 | Lampiran D Rencana prototipe | seluruh prototipe ini memenuhi lalu memperluas rencana tersebut |
 
 Table: Tabel 1.1 Rujukan proposal yang divalidasi
+
+## 1.4 Repositori, demo daring, dan rujukan
+
+| Artefak | Alamat | Isi |
+| --- | --- | --- |
+| Repositori publik [2] | <https://github.com/benditandayusaputra/gapura> | kode sumber, kebijakan Cedar, aturan Wazuh, skrip uji, folder `bukti/` bertanda tangan, dan laporan ini |
+| Ruang Kendali daring [3] | <https://konsol.gapura.benditandayusaputra.io> | konsol SOC; akun `juri1` sampai `juri3`, *passkey* didaftarkan di perangkat juri saat masuk pertama |
+| Nusa Niaga daring [3] | <https://niaga.gapura.benditandayusaputra.io> | aplikasi demo pelanggan; akun `tamu1` sampai `tamu3` |
+| Cara deploy | `deploy/vps/README.md` di repositori | langkah memasang stack yang sama di server dengan domain publik (BAB 2.5) |
+
+Table: Tabel 1.2 Artefak yang dapat diperiksa juri
+
+Bukti di BAB 5 sampai BAB 8 diambil di laptop (lingkungan lokal, BAB 2.1 sampai 2.4). Deploy daring memakai kode yang sama dan diuji ulang di server (BAB 2.5). Angka dalam kurung siku, misalnya [12], adalah nomor rujukan di Daftar Pustaka.

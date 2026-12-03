@@ -23,9 +23,9 @@ Nama tim di sampul laporan masih `[NAMA TIM]` (belum diisi pengguna).
 
 ### Menunggu pengguna
 1. D1: tinjau screenshot `bukti/ss/` (Peta SS-01, Mode Juri SS-21) dan setujui atau minta perubahan desain.
-2. Izin memasang `.secrets/pki/browser-ca.crt` ke store sertifikat CurrentUser (pengganti `mkcert -install`) agar Chrome biasa bisa membuka `*.gapura.localhost` untuk demo dan Windows Hello.
+2. CA demo: izin diberikan 2026-12-03. `certutil -user -addstore Root` memunculkan dialog konfirmasi Windows yang harus diklik Yes oleh pengguna.
 3. Screenshot manual: SS-03 (Docker Desktop/Task Manager), SS-04 (Wi-Fi mati + `just uji-semua` lulus), SS-05 (Chrome DevTools Security, X25519MLKEM768), SS-07 (Wireshark key_share), SS-08 (dialog Windows Hello). Setelah ada, BAB 9 butir 11 diperbarui dan laporan dibangun ulang.
-4. Nama tim untuk sampul (`[NAMA TIM]`).
+4. Nama tim: "Saya" (diberikan 2026-12-03, sudah di sampul).
 5. Gladi dua kali dan video cadangan OBS (Fase 5).
 
 ## T0.1 Prasyarat (2026-12-03)
@@ -180,3 +180,22 @@ Pemetaan ATT&CK diverifikasi terhadap basis data MITRE Wazuh 4.14.11 (`/var/osse
 | K20 | Manifest tidak memuat berkasnya sendiri dan hasil verifikasinya (SS-31) | SS-31 dibuat setelah manifest ditandatangani |
 | K21 | `just bukti` membuat ulang semua container Rust dari image commit yang diuji dan mencatat status Git di luar `bukti/` | pemeriksaan menemukan container berjalan dari image build sebelumnya |
 | K22 | Screenshot manual tidak dipalsukan: laporan menyebut belum ada dan menunjuk bukti otomatis untuk klaim yang sama | CLAUDE.md, kejujuran bukti |
+
+## Deploy daring dan publikasi (2026-12-03 sore)
+
+Atas permintaan pengguna: repo di-push ke `github.com/benditandayusaputra/gapura` (publik) dan stack dideploy di VPS `gapura.benditandayusaputra.io`.
+
+| ID | Keputusan | Alasan |
+| --- | --- | --- |
+| K23 | Domain lewat `GAPURA_DOMAIN` (default `gapura.localhost`); aplikasi web menurunkan domain dari nama host browser; realm Keycloak memakai placeholder `${GAPURA_DOMAIN:gapura.localhost}` | satu kode untuk lokal dan daring; regresi lokal 15/15 setelah perubahan |
+| K24 | Di VPS, TLS publik diterminasi Caddy (Let's Encrypt), `api` hanya `x25519mlkem768`, hop kedua ke gateway dengan SNI sama dan CA demo | pola server (satu Caddy untuk semua app); browser juri tidak perlu memasang CA |
+| K25 | Tidak dibuka ke publik: admin Keycloak dan realm master (403), dashboard Wazuh, halaman phishing S3 | halaman phishing di domain asli berisiko ditandai Safe Browsing untuk seluruh domain pengguna |
+| K26 | Akun publik `juri1..3` (soc-analyst) dan `tamu1..3` (customer) lewat `deploy/keycloak/akun_juri.py`, passkey didaftarkan saat login pertama | juri mencoba dengan perangkat sendiri |
+| K27 | `UJI_OUT` mengarahkan hasil uji ulang ke `bukti/tmp/...` | uji regresi tidak boleh menimpa bukti yang sudah ditandatangani |
+| K28 | Semua berkas sumber dinormalkan ke LF, `.gitattributes` mengunci `*.sh` LF; skrip ditandai executable | skrip gagal di Linux (CRLF, mode 644) |
+| K29 | `pasang.sh` memverifikasi dengan `.secrets/cosign/cosign.pub` milik lingkungan sendiri | di VPS salinan `bukti/kunci/cosign.pub` adalah kunci laptop, S11 gagal 6 putaran |
+| K30 | Tes S8 menunggu event penolakan (maks 20 detik) | race di VPS: 401 tiba sebelum event lewat Vector |
+| K31 | Judul blok `bukti/log/*` ditulis UTC berlabel WIB (bug lama). Berkas bertanda tangan tidak diubah; diungkap di BAB 4.2 dan BAB 9; kode diperbaiki | kejujuran bukti |
+
+Hasil VPS (commit `6ce5c78`, biner dari `dccdad4`): 10 putaran tersimpan di `bukti/vps/tes/`; 1 gagal S8 (race), 6 gagal S11 (kunci), lalu 3 putaran 18.03 sampai 18.09 WIB lulus 45/45. S8 sembilan putaran: 1,00 sampai 2,01 detik, Wazuh 0,045 sampai 0,053 detik.
+

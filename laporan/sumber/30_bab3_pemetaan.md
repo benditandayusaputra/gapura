@@ -4,18 +4,18 @@
 
 | Komponen rancangan | Status di prototipe | Keterangan |
 | --- | --- | --- |
-| GAPURA Gateway (PEP utama) | dibangun nyata | Rust (axum, hyper, tokio, rustls dengan aws-lc-rs, cedar-policy), satu-satunya komponen yang menerima input dari Z1 |
-| Policy Engine (Cedar) | dibangun nyata | dievaluasi di dalam proses gateway, skema divalidasi mode *strict* |
+| GAPURA Gateway (PEP utama, NIST SP 800-207 [4]) | dibangun nyata | Rust (axum, hyper, tokio, rustls dengan aws-lc-rs, cedar-policy), satu-satunya komponen yang menerima input dari Z1 |
+| Policy Engine (Cedar [17]) | dibangun nyata | dievaluasi di dalam proses gateway, skema divalidasi mode *strict* |
 | Trust algorithm (skor risiko 40/60/80) | dibangun nyata | empat sinyal dengan bobot proposal; sinyal perangkat dan ancaman berasal dari panel simulasi |
-| TLS 1.3 X25519MLKEM768 | dibangun nyata | jalur publik, antarlayanan (mTLS), telemetri, dan PostgreSQL |
-| IdP dengan *passkey* | dibangun nyata | Keycloak 26.8.2, alur masuk hanya *passkey*, token 5 menit terikat DPoP |
-| DPoP (RFC 9449) | dibangun nyata | kunci perangkat tidak dapat diekspor di browser, verifikasi lengkap di gateway |
-| *Step-up* (RFC 9470) | dibangun nyata | tantangan `insufficient_user_authentication` dengan `acr_values` |
-| CAEP *session-revoked* (OpenID SSF) | dibangun nyata | SET bertanda tangan ES256 dari SOAR ke gateway |
-| Mikrosegmentasi dan identitas SPIFFE | dibangun nyata (disederhanakan) | jaringan Docker internal per zona, SVID X.509 TTL 1 jam diterbitkan `pki-tool`, bukan SPIRE |
-| PostgreSQL 18 dengan RLS dan pgAudit | dibangun nyata | lapis kedua BOLA, enkripsi kolom sensitif |
+| TLS 1.3 X25519MLKEM768 [8], [9] | dibangun nyata | jalur publik, antarlayanan (mTLS), telemetri, dan PostgreSQL |
+| IdP dengan *passkey* (WebAuthn [11]) | dibangun nyata | Keycloak 26.8.2, alur masuk hanya *passkey*, token 5 menit terikat DPoP |
+| DPoP (RFC 9449 [12]) | dibangun nyata | kunci perangkat tidak dapat diekspor di browser, verifikasi lengkap di gateway |
+| *Step-up* (RFC 9470 [13]) | dibangun nyata | tantangan `insufficient_user_authentication` dengan `acr_values` |
+| CAEP *session-revoked* (OpenID SSF [15], SET [14]) | dibangun nyata | SET bertanda tangan ES256 dari SOAR ke gateway |
+| Mikrosegmentasi dan identitas SPIFFE [16] | dibangun nyata (disederhanakan) | jaringan Docker internal per zona, SVID X.509 TTL 1 jam diterbitkan `pki-tool`, bukan SPIRE |
+| PostgreSQL 18 dengan RLS [21] dan pgAudit | dibangun nyata | lapis kedua BOLA, enkripsi kolom sensitif |
 | Vector, Wazuh, SOAR | dibangun nyata | Wazuh 4.14.11 *single-node*, aturan 100100 sampai 100150, *playbook* SOAR dalam Rust |
-| *Audit ledger* ML-DSA-65 | dibangun nyata | rantai *hash* SQLite, tanda tangan ML-DSA-65 (FIPS 204) |
+| *Audit ledger* ML-DSA-65 | dibangun nyata | rantai *hash* SQLite, tanda tangan ML-DSA-65 (FIPS 204 [7]) |
 | MDM/EDR | disimulasikan | panel Sinyal berlabel "simulasi" |
 | Umpan intelijen ancaman (MISP) | disimulasikan | daftar IOC lokal |
 | Kafka 72 jam | digantikan | buffer disk Vector |

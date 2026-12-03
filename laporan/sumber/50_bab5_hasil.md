@@ -68,7 +68,7 @@ Gambar 5.3 diambil dari Chrome di Windows setelah login *passkey*. Panel kanan b
 
 ## 5.3 S3 Phishing AiTM gagal
 
-**Klaim yang diuji.** *Passkey* tidak bisa dipancing situs tiruan.
+**Klaim yang diuji.** *Passkey* tidak bisa dipancing situs tiruan karena kredensial WebAuthn terikat ke RP ID [11].
 
 **Langkah.** Halaman tiruan di `https://phish.localhost` (pita SIMULASI PHISHING) memanggil WebAuthn dengan `rpId: "gapura.localhost"` saat Sari menekan Masuk dengan passkey.
 
@@ -87,7 +87,7 @@ Gambar 5.5 diambil dari Chrome asli dengan *passkey* Sari tersedia di *authentic
 
 ## 5.4 S4 BOLA: membaca order orang lain
 
-**Klaim yang diuji.** Otorisasi per objek oleh Cedar, RLS sebagai lapis kedua.
+**Klaim yang diuji.** Otorisasi per objek oleh Cedar menutup BOLA (OWASP API1:2023 [18]), RLS sebagai lapis kedua.
 
 **Langkah.** Dengan sesi sah, Sari meminta `ORD-2026-00107` milik Budi, lalu tiga ID lain. Kueri langsung di PostgreSQL sebagai peran aplikasi dengan `app.principal_id = sari`.
 
@@ -117,7 +117,7 @@ app.principal_id=sari, order ORD-2026-00101 (milik Sari): 1 baris
 
 ## 5.5 S5 Token dicuri dan dipakai ulang
 
-**Klaim yang diuji.** Token curian tidak berguna tanpa kunci perangkat; percobaan pemakaian ulang memicu respons.
+**Klaim yang diuji.** Token curian tidak berguna tanpa kunci perangkat (DPoP [12]); percobaan pemakaian ulang memicu respons.
 
 **Langkah.** Sari aktif dengan kunci K1. *Malware* mengambil token (tanpa K1). Penyerang memakai token dengan kuncinya sendiri (K2), tanpa bukti DPoP, dan memutar ulang permintaan Sari yang tersadap.
 
@@ -184,7 +184,7 @@ Gambar 5.14 menggabungkan dua sisi. Container penyerang melaporkan apa yang bisa
 
 ## 5.8 S8 Honeytoken memicu respons otomatis
 
-**Klaim yang diuji.** Penahanan kurang dari 1 menit (P6) dan MTTD paling lama 5 menit (P4), tanpa analis.
+**Klaim yang diuji.** Penahanan kurang dari 1 menit (P6) dan MTTD paling lama 5 menit (P4), tanpa analis, dengan pencabutan sesi lewat CAEP [15].
 
 **Langkah.** Akun Dimas (staf SDM) dianggap sudah dikuasai: penyerang memegang token dan kunci DPoP-nya. Penyerang membuka "Rekap Gaji Direksi 2026.xlsx", lalu mencoba dokumen lain setiap detik.
 
@@ -216,7 +216,7 @@ Tabel 5.9 menunjukkan bahwa Wazuh menyalakan aturan 100100 hanya 0,048 detik set
 
 ## 5.9 S9 Agen telemetri dimatikan
 
-**Klaim yang diuji.** Deteksi *Defense Impairment*, pola yang muncul sebelum enkripsi ransomware.
+**Klaim yang diuji.** Deteksi *Defense Impairment* (ATT&CK T1562.001 [19]), pola yang muncul sebelum enkripsi ransomware.
 
 | Yang diharapkan | Yang terjadi (putaran terakhir) |
 | --- | --- |
@@ -254,7 +254,7 @@ Gambar 5.21 menunjukkan bahwa verifikasi menunjuk blok yang diubah. Payload blok
 
 ## 5.11 S11 Image tanpa tanda tangan
 
-**Klaim yang diuji.** 100% *image* produksi bertanda tangan (P5).
+**Klaim yang diuji.** 100% *image* produksi bertanda tangan (P5), diverifikasi cosign [20].
 
 **Langkah.** Image layanan didorong ke registry lokal dan ditandatangani cosign dengan kunci lokal, tanpa unggahan ke *transparency log* karena demo harus berjalan luring. *Image* tiruan `svc-order:disusupi` dibuat tanpa tanda tangan. `just pasang` menjalankan `cosign verify` sebelum mengganti container.
 

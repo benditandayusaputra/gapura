@@ -15,7 +15,11 @@ IT System Architecture Competition DEFORKA FEST 2026, Subtema 3 Zero Trust Secur
 :::
 
 ::: {custom-style="Subtitle"}
-[NAMA TIM]
+Tim: Saya
+:::
+
+::: {custom-style="Subtitle"}
+Repositori: github.com/benditandayusaputra/gapura
 :::
 
 ::: {custom-style="Subtitle"}

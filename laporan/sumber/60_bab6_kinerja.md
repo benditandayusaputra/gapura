@@ -67,7 +67,7 @@ Di luar beban, evaluasi Cedar saja berjalan dengan p50 92,5 µs dan p99 188 µs 
 
 Table: Tabel 6.4 Panjang pesan handshake TLS hasil tshark
 
-*Key share* klien naik dari 32 menjadi 1.216 byte (tepat 1.184 byte, kunci publik ML-KEM-768) dan *key share* server dari 32 menjadi 1.120 byte (tepat 1.088 byte, ciphertext ML-KEM-768), sama dengan angka proposal. ClientHello klasik 8 byte lebih panjang di luar materi kunci karena OpenSSL menyertakan ekstensi `ec_point_formats` (4 byte isi ditambah 4 byte header) hanya bila grup kurva eliptik klasik ditawarkan (diperiksa dengan `tshark -V`). Karena itu selisih ClientHello terukur 1.184 dikurangi 8, yaitu 1.176 byte.
+*Key share* klien naik dari 32 menjadi 1.216 byte (tepat 1.184 byte, kunci publik ML-KEM-768 menurut FIPS 203 [6]) dan *key share* server dari 32 menjadi 1.120 byte (tepat 1.088 byte, ciphertext ML-KEM-768), sama dengan angka proposal. ClientHello klasik 8 byte lebih panjang di luar materi kunci karena OpenSSL menyertakan ekstensi `ec_point_formats` (4 byte isi ditambah 4 byte header) hanya bila grup kurva eliptik klasik ditawarkan (diperiksa dengan `tshark -V`). Karena itu selisih ClientHello terukur 1.184 dikurangi 8, yaitu 1.176 byte.
 
 ## 6.5 Pembahasan
 

@@ -2,7 +2,7 @@
 
 ## 7.1 Grup TLS dari tiga sumber
 
-Klaim P7 proposal (100% kanal hibrida pascakuantum) diperiksa dari tiga sumber yang tidak saling bergantung:
+Klaim P7 proposal (100% kanal hibrida pascakuantum, grup X25519MLKEM768 [9]) diperiksa dari tiga sumber yang tidak saling bergantung:
 
 | Sumber | Apa yang diperiksa | Hasil | Bukti |
 | --- | --- | --- | --- |
@@ -27,9 +27,9 @@ Table: Tabel 7.2 Grup TLS pada jalur internal
 
 ## 7.3 ML-DSA-65 pada ledger dan manifest
 
-*Audit ledger* menandatangani setiap blok dengan ML-DSA-65 (FIPS 204) lewat aws-lc-rs 1.19.0. Ukuran kunci publik 1.952 byte dan tanda tangan 3.309 byte, sesuai parameter ML-DSA-65. Kesesuaian implementasi diuji tiga cara (tes otomatis `cargo test -p ledger`):
+*Audit ledger* menandatangani setiap blok dengan ML-DSA-65 (FIPS 204 [7]) lewat aws-lc-rs 1.19.0 [25]. Ukuran kunci publik 1.952 byte dan tanda tangan 3.309 byte, sesuai parameter ML-DSA-65. Kesesuaian implementasi diuji tiga cara (tes otomatis `cargo test -p ledger`):
 
-1. Crate `fips204` (implementasi Rust murni yang independen) lulus 15 vektor resmi NIST ACVP sigVer ML-DSA-65 (antarmuka eksternal, *pure*).
+1. Crate `fips204` (implementasi Rust murni yang independen) lulus 15 vektor resmi NIST ACVP [10] sigVer ML-DSA-65 (antarmuka eksternal, *pure*).
 2. aws-lc-rs lulus vektor ACVP yang dapat dinyatakan lewat API-nya (konteks kosong).
 3. Tanda tangan aws-lc-rs diterima `fips204` dan sebaliknya; tanda tangan yang diubah satu bit ditolak keduanya.
 

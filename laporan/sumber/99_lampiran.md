@@ -5,8 +5,8 @@
 Prasyarat: Windows dengan Docker Desktop (backend WSL2, RAM WSL minimal 12 GB), Git, `just`, dan Python 3.10 atau lebih baru (hanya untuk screenshot). Toolchain Rust dan Node tidak dibutuhkan: semua build berjalan di container Debian trixie.
 
 ```
-git clone <repositori prototipe>
-cd 05_Prototipe
+git clone https://github.com/benditandayusaputra/gapura.git
+cd gapura
 just bootstrap        # image Rust, CA internal, SVID, kunci, rahasia demo, sertifikat Wazuh
 just up               # 17 container
 just reset            # kondisi awal demo
@@ -17,7 +17,7 @@ just verifikasi-bukti # verifikasi manifest dengan gapura-ledger dan OpenSSL 3.5
 just laporan          # laporan DOCX dan PDF
 ```
 
-Setiap perintah `just` punya padanan `docker compose` di `README.md`. Rahasia demo dibuat ulang oleh `just bootstrap` di `.secrets/` dan `.env`; tidak ada kredensial di repositori.
+Kode sumber ada di repositori publik [2]. Setiap perintah `just` punya padanan `docker compose` di `README.md`. Langkah deploy ke server dengan domain publik ada di `deploy/vps/README.md` (BAB 2.5). Rahasia demo dibuat ulang oleh `just bootstrap` di `.secrets/` dan `.env`; tidak ada kredensial di repositori.
 
 ## Lampiran B Daftar berkas bukti
 
@@ -32,6 +32,7 @@ Daftar lengkap beserta *hash* SHA-256 setiap berkas ada di `bukti/MANIFEST.sha25
 | `bukti/tes/` | JUnit XML setiap run skenario, ringkasan tiga putaran, hasil axe-core |
 | `bukti/lingkungan/` | info perangkat, versi Docker dan WSL, daftar container, digest image, jaringan, port, commit Git |
 | `bukti/kunci/` | kunci publik ML-DSA-65 ledger dan kunci publik cosign |
+| `bukti/vps/` | deploy daring: JUnit semua putaran di VPS, ringkasan tiga putaran, log skenario, lingkungan server, konfigurasi Caddy |
 
 Table: Tabel B.1 Isi folder bukti
 
