@@ -1,0 +1,3 @@
+# Skrip shell harus LF agar berjalan di Linux.
+*.sh text eol=lf
+deploy/wazuh/integrations/custom-gapura text eol=lf
