@@ -1,6 +1,8 @@
 <script lang="ts">
-  // S3: a look-alike page on another origin asks the browser for a passkey of gapura.localhost.
+  // S3: a look-alike page on another origin asks the browser for a passkey of the real RP ID
+  // (default gapura.localhost; the harness passes ?rp= when the stack runs on another domain).
   // The browser binds passkeys to their RP ID, so it refuses: there is nothing for the attacker to relay.
+  const rpId = new URLSearchParams(location.search).get('rp') ?? 'gapura.localhost';
   let result = $state<{ name: string; message: string; at: string } | null>(null);
   let attempted = $state(false);
 
@@ -10,7 +12,7 @@
       await navigator.credentials.get({
         publicKey: {
           challenge: crypto.getRandomValues(new Uint8Array(32)),
-          rpId: 'gapura.localhost',
+          rpId,
           userVerification: 'required',
           timeout: 20000
         }
@@ -35,7 +37,7 @@
     </section>
     <section class="card explain" aria-live="polite">
       <h2>Penjelasan simulasi</h2>
-      <p>Halaman ini meminta passkey untuk <span class="mono">gapura.localhost</span> dari origin <span class="mono">{location.origin}</span> (pola Adversary-in-the-Middle).</p>
+      <p>Halaman ini meminta passkey untuk <span class="mono">{rpId}</span> dari origin <span class="mono">{location.origin}</span> (pola Adversary-in-the-Middle).</p>
       {#if result}
         <p class="res" data-testid="phish-result">Jawaban browser: <strong class="mono">{result.name}</strong></p>
         <p class="mono small">{result.message}</p>

@@ -102,11 +102,12 @@ fn init(out: &Path) -> Result<()> {
     if !web.exists() {
         let issuer = load_issuer(&pki, "browser-ca")?;
         let key = KeyPair::generate_for(&PKCS_ECDSA_P256_SHA256)?;
-        let names = ["*.gapura.localhost", "gapura.localhost", "phish.localhost"].map(String::from).to_vec();
-        let cert = leaf(names, None, "gapura.localhost", Duration::days(360))?.signed_by(&key, &issuer)?;
+        let d = std::env::var("GAPURA_DOMAIN").unwrap_or_else(|_| "gapura.localhost".into());
+        let names = vec![format!("*.{d}"), d.clone(), "phish.localhost".into()];
+        let cert = leaf(names, None, &d, Duration::days(360))?.signed_by(&key, &issuer)?;
         write(&pki.join("web.key"), &key.serialize_pem())?;
         write(&web, &format!("{}{}", cert.pem(), fs::read_to_string(pki.join("browser-ca.crt"))?))?;
-        println!("created web certificate for *.gapura.localhost");
+        println!("created web certificate for *.{d}");
     }
 
     // Signing keys: gateway identity assertions, SOAR CAEP SETs.

@@ -18,7 +18,9 @@ use jsonwebtoken::{Algorithm, EncodingKey, Header};
 use serde_json::{Value, json};
 use tokio::net::TcpListener;
 
-const ISSUER_KC: &str = "https://auth.gapura.localhost/realms/nusaniaga";
+static ISSUER_KC: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
+    format!("https://auth.{}/realms/nusaniaga", std::env::var("GAPURA_DOMAIN").unwrap_or_else(|_| "gapura.localhost".into()))
+});
 const WATCHED: &[&str] = &["svc-order", "svc-customer", "svc-hr"];
 
 struct Soar {
@@ -233,7 +235,7 @@ impl Soar {
         let now = now_ms() / 1000;
         let set = json!({
             "iss": "https://soar.gapura.internal", "aud": "https://gateway.gapura.internal", "iat": now, "jti": jti,
-            "sub_id": {"format": "iss_sub", "iss": ISSUER_KC, "sub": sub},
+            "sub_id": {"format": "iss_sub", "iss": ISSUER_KC.as_str(), "sub": sub},
             "events": {"https://schemas.openid.net/secevent/caep/event-type/session-revoked": {
                 "event_timestamp": now, "initiating_entity": "policy", "reason_admin": {"id": reason}}},
             "gapura_incident": incident, "gapura_scenario": scenario,

@@ -4,7 +4,10 @@
 
 export type App = 'konsol' | 'niaga';
 
-export const REALM = 'https://auth.gapura.localhost/realms/nusaniaga';
+// All browser-facing hosts share one base domain: the current host minus its first label
+// (konsol.gapura.localhost -> gapura.localhost), so the same build runs locally and on a public domain.
+export const DOMAIN = typeof location === 'undefined' ? 'gapura.localhost' : location.hostname.replace(/^[^.]+\./, '');
+export const REALM = `https://auth.${DOMAIN}/realms/nusaniaga`;
 const TOKEN_URL = `${REALM}/protocol/openid-connect/token`;
 const CLIENT: Record<App, string> = { konsol: 'konsol-web', niaga: 'niaga-web' };
 

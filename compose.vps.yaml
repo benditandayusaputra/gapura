@@ -1,0 +1,10 @@
+# Override untuk deploy VPS (dipakai lewat COMPOSE_FILE=compose.yaml:compose.vps.yaml di .env server).
+# Gateway ikut network `web` milik Caddy server; tidak ada port host. Lihat deploy/vps/README.md.
+services:
+  gateway:
+    ports: !reset []
+    networks:
+      web: { aliases: [gapura-gateway] }
+
+networks:
+  web: { external: true }

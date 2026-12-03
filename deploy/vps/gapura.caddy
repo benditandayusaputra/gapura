@@ -1,0 +1,18 @@
+# Caddy di VPS: TLS publik (Let's Encrypt, X25519MLKEM768 ditawarkan Caddy 2.11), lalu hop TLS ke
+# gateway GAPURA dengan SNI yang sama dan CA demo sebagai trust anchor. Disalin ke /srv/proxy/sites/.
+api.gapura.benditandayusaputra.io, auth.gapura.benditandayusaputra.io, konsol.gapura.benditandayusaputra.io, niaga.gapura.benditandayusaputra.io {
+	header Strict-Transport-Security "max-age=31536000"
+	# Konsol admin Keycloak dan realm master tidak dibuka ke publik.
+	@admin {
+		host auth.gapura.benditandayusaputra.io
+		path /admin /admin/* /realms/master /realms/master/*
+	}
+	respond @admin "Tidak tersedia untuk publik" 403
+	reverse_proxy https://gapura-gateway:443 {
+		transport http {
+			tls_server_name {http.request.host}
+			tls_trust_pool file /etc/caddy/sites/gapura-browser-ca.pem
+		}
+		flush_interval -1
+	}
+}

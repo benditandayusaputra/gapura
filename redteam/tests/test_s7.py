@@ -28,7 +28,7 @@ def test_s7_z1_cannot_reach_internal(soc, evidence):
         "detail": "penyerang di Z1 mencoba menjangkau layanan internal: " + "; ".join(lines),
         "probes": results, "attack": {"mitre": "T1021", "tactic": "TA0008 Lateral Movement"}})
     assert all(v != "TERHUBUNG" for v in results.values()), results
-    gw = probe("api.gapura.localhost", 443)
+    gw = probe(f"api.{gapura.DOMAIN}", 443)
     assert gw == "TERHUBUNG", "gateway harus satu-satunya yang terjangkau"
 
 

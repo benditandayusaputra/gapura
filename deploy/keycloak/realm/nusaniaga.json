@@ -545,7 +545,7 @@
     "ES256",
     "RS256"
   ],
-  "webAuthnPolicyPasswordlessRpId": "gapura.localhost",
+  "webAuthnPolicyPasswordlessRpId": "${GAPURA_DOMAIN:gapura.localhost}",
   "webAuthnPolicyPasswordlessAttestationConveyancePreference": "none",
   "webAuthnPolicyPasswordlessAuthenticatorAttachment": "not specified",
   "webAuthnPolicyPasswordlessRequireResidentKey": "Yes",
@@ -952,10 +952,10 @@
       "alwaysDisplayInConsole": false,
       "clientAuthenticatorType": "client-secret",
       "redirectUris": [
-        "https://konsol.gapura.localhost/*"
+        "https://konsol.${GAPURA_DOMAIN:gapura.localhost}/*"
       ],
       "webOrigins": [
-        "https://konsol.gapura.localhost"
+        "https://konsol.${GAPURA_DOMAIN:gapura.localhost}"
       ],
       "notBefore": 0,
       "bearerOnly": false,
@@ -969,7 +969,7 @@
       "protocol": "openid-connect",
       "attributes": {
         "realm_client": "false",
-        "post.logout.redirect.uris": "https://konsol.gapura.localhost/*",
+        "post.logout.redirect.uris": "https://konsol.${GAPURA_DOMAIN:gapura.localhost}/*",
         "pkce.code.challenge.method": "S256",
         "use.refresh.tokens": "true",
         "dpop.bound.access.tokens": "true"
@@ -995,10 +995,10 @@
       "alwaysDisplayInConsole": false,
       "clientAuthenticatorType": "client-secret",
       "redirectUris": [
-        "https://niaga.gapura.localhost/*"
+        "https://niaga.${GAPURA_DOMAIN:gapura.localhost}/*"
       ],
       "webOrigins": [
-        "https://niaga.gapura.localhost"
+        "https://niaga.${GAPURA_DOMAIN:gapura.localhost}"
       ],
       "notBefore": 0,
       "bearerOnly": false,
@@ -1012,7 +1012,7 @@
       "protocol": "openid-connect",
       "attributes": {
         "realm_client": "false",
-        "post.logout.redirect.uris": "https://niaga.gapura.localhost/*",
+        "post.logout.redirect.uris": "https://niaga.${GAPURA_DOMAIN:gapura.localhost}/*",
         "pkce.code.challenge.method": "S256",
         "use.refresh.tokens": "true",
         "dpop.bound.access.tokens": "true"

@@ -18,27 +18,27 @@ def s_client(host: str, group: str) -> subprocess.CompletedProcess:
 def test_s1_hybrid_only_on_api(soc, evidence):
     start = time.strftime("%Y-%m-%dT%H:%M:%S")
     ver = subprocess.run(["openssl", "version"], capture_output=True, text=True).stdout.strip()
-    hy = s_client("api.gapura.localhost", "X25519MLKEM768")
+    hy = s_client(f"api.{gapura.DOMAIN}", "X25519MLKEM768")
     out_hy = hy.stdout + hy.stderr
     assert "Negotiated TLS1.3 group: X25519MLKEM768" in out_hy, out_hy
     assert "Verification: OK" in out_hy, out_hy
-    cl = s_client("api.gapura.localhost", "X25519")
+    cl = s_client(f"api.{gapura.DOMAIN}", "X25519")
     out_cl = cl.stdout + cl.stderr
     assert cl.returncode != 0 and "handshake failure" in out_cl, out_cl
-    fb = s_client("niaga.gapura.localhost", "X25519")
+    fb = s_client(f"niaga.{gapura.DOMAIN}", "X25519")
     out_fb = fb.stdout + fb.stderr
     assert "Protocol version: TLSv1.3" in out_fb, out_fb
     evidence("S1_openssl.txt",
-             f"$ {ver}\n$ openssl s_client -connect api.gapura.localhost:443 -groups X25519MLKEM768 -brief\n{out_hy}\n"
-             f"$ openssl s_client -connect api.gapura.localhost:443 -groups X25519 -brief\n{out_cl}\n"
-             f"$ openssl s_client -connect niaga.gapura.localhost:443 -groups X25519 -brief\n{out_fb}")
+             f"$ {ver}\n$ openssl s_client -connect api.{gapura.DOMAIN}:443 -groups X25519MLKEM768 -brief\n{out_hy}\n"
+             f"$ openssl s_client -connect api.{gapura.DOMAIN}:443 -groups X25519 -brief\n{out_cl}\n"
+             f"$ openssl s_client -connect niaga.{gapura.DOMAIN}:443 -groups X25519 -brief\n{out_fb}")
     # Gateway recorded both outcomes.
     failed = gapura.wait_events(soc, lambda e: e.get("activity") == "handshake_failed"
-                                and (e.get("resource") or {}).get("id") == "api.gapura.localhost"
+                                and (e.get("resource") or {}).get("id") == f"api.{gapura.DOMAIN}"
                                 and e.get("time", "") >= start, timeout=15, **{"class": "tls"})
     assert failed, "event handshake_failed tidak tercatat"
     fallback = gapura.wait_events(soc, lambda e: (e.get("tls") or {}).get("group") == "X25519"
-                                  and (e.get("resource") or {}).get("id") == "niaga.gapura.localhost"
+                                  and (e.get("resource") or {}).get("id") == f"niaga.{gapura.DOMAIN}"
                                   and e.get("severity") == "medium" and e.get("time", "") >= start, timeout=15, **{"class": "tls"})
     assert fallback, "event peringatan cadangan klasik tidak tercatat"
 

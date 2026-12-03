@@ -174,8 +174,9 @@ export["users"] = [
 export["users"].append({"username": "service-account-soar", "enabled": True, "serviceAccountClientId": "soar",
                         "realmRoles": ["default-roles-nusaniaga"],
                         "clientRoles": {"realm-management": ["manage-users", "view-users"]}})
+# The browser-facing domain becomes a Keycloak import placeholder (GAPURA_DOMAIN, default local demo).
 with open(OUT, "w", encoding="utf-8") as f:
-    json.dump(export, f, indent=2, ensure_ascii=False)
+    f.write(json.dumps(export, indent=2, ensure_ascii=False).replace("gapura.localhost", "${GAPURA_DOMAIN:gapura.localhost}"))
 for e in execs:
     print("  flow:", "  " * e["level"], e.get("displayName"), e["requirement"])
 print(f"realm exported to {OUT}: {len(export['users'])} users, browserFlow={export.get('browserFlow')}")

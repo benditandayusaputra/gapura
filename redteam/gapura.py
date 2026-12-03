@@ -6,7 +6,7 @@
   role of the user's device key (in the real browser app the key is a non-extractable WebCrypto key).
 - Every request carries `x-gapura-scenario` so events can be tied to the scenario in the report.
 
-Only targets the local stack (*.gapura.localhost through the gateway on z1).
+Only targets the local stack (*.$GAPURA_DOMAIN through the gateway on z1).
 """
 from __future__ import annotations
 
@@ -31,10 +31,11 @@ GATEWAY_IP = os.environ.get("GATEWAY_IP", "172.30.1.10")
 CA = os.environ.get("BROWSER_CA", "/run/pki/browser-ca.crt")
 WEB_CERT = os.environ.get("WEB_CERT", "/run/pki/web.crt")
 STATE = os.environ.get("STATE_DIR", "/state")
-AUTH = "https://auth.gapura.localhost"
-API = "https://api.gapura.localhost"
-KONSOL = "https://konsol.gapura.localhost"
-NIAGA = "https://niaga.gapura.localhost"
+DOMAIN = os.environ.get("GAPURA_DOMAIN", "gapura.localhost")
+AUTH = f"https://auth.{DOMAIN}"
+API = f"https://api.{DOMAIN}"
+KONSOL = f"https://konsol.{DOMAIN}"
+NIAGA = f"https://niaga.{DOMAIN}"
 REALM = f"{AUTH}/realms/nusaniaga"
 TOKEN_URL = f"{REALM}/protocol/openid-connect/token"
 
@@ -142,7 +143,7 @@ def browser():
         from playwright.sync_api import sync_playwright
         _PW = sync_playwright().start()
         _BROWSER = _PW.chromium.launch(args=[
-            f"--host-resolver-rules=MAP *.gapura.localhost {GATEWAY_IP},MAP phish.localhost {GATEWAY_IP}",
+            f"--host-resolver-rules=MAP *.{DOMAIN} {GATEWAY_IP},MAP phish.localhost {GATEWAY_IP}",
             f"--ignore-certificate-errors-spki-list={spki_hash()}",
         ])
     return _BROWSER

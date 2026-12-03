@@ -1,8 +1,9 @@
 // Live state of Ruang Kendali: event stream (SSE via gateway) and environment probes.
 
 import { call, stream } from '$lib/api';
+import { DOMAIN } from '$lib/auth';
 
-export const KONSOL = 'https://konsol.gapura.localhost';
+export const KONSOL = `https://konsol.${DOMAIN}`;
 const CAP = 5000;
 
 type Listener = (e: any) => void;

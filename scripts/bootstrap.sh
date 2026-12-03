@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 W="$(pwd -W 2>/dev/null || pwd)"
 mkdir -p .secrets
 ./scripts/build-rust.sh
-MSYS_NO_PATHCONV=1 docker run --rm -u root -v "$W/.secrets":/secrets gapura/rust:dev pki-tool init /secrets
+MSYS_NO_PATHCONV=1 docker run --rm -u root -e GAPURA_DOMAIN="${GAPURA_DOMAIN:-gapura.localhost}" -v "$W/.secrets":/secrets gapura/rust:dev pki-tool init /secrets
 
 rnd() { head -c 32 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c "${1:-28}"; }
 if [ ! -f .env ]; then

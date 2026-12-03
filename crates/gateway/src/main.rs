@@ -11,7 +11,7 @@ use std::collections::HashMap;
 use std::net::IpAddr;
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicU64, Ordering};
-use std::sync::{Arc, RwLock};
+use std::sync::{Arc, LazyLock, RwLock};
 use std::time::{Duration, Instant};
 
 use anyhow::{Context as _, Result};
@@ -34,9 +34,13 @@ use authz::{Ask, Outcome, Pdp};
 use risk::{Posture, RiskEngine};
 use token::{DpopError, JtiCache, Jwks};
 
-const API_HOST: &str = "api.gapura.localhost";
-const NIAGA_ORIGIN: &str = "https://niaga.gapura.localhost";
-const ISSUER: &str = "https://auth.gapura.localhost/realms/nusaniaga";
+/// Base domain of the browser-facing hosts (api., auth., konsol., niaga., wazuh.). Default: local demo.
+static DOMAIN: LazyLock<String> = LazyLock::new(|| env("GAPURA_DOMAIN", "gapura.localhost"));
+static API_HOST: LazyLock<String> = LazyLock::new(|| format!("api.{}", *DOMAIN));
+static NIAGA_ORIGIN: LazyLock<String> = LazyLock::new(|| format!("https://niaga.{}", *DOMAIN));
+static ISSUER: LazyLock<String> = LazyLock::new(|| format!("https://auth.{}/realms/nusaniaga", *DOMAIN));
+/// S3 look-alike origin, outside the passkey RP ID. Reachable only inside the stack.
+const PHISH_HOST: &str = "phish.localhost";
 const SESSION_REVOKED: &str = "https://schemas.openid.net/secevent/caep/event-type/session-revoked";
 
 fn env(k: &str, d: &str) -> String {
@@ -106,7 +110,7 @@ async fn main() -> Result<()> {
     };
 
     let gw: G = Arc::new(Gw {
-        jwks: Jwks::new(format!("{kc}/realms/nusaniaga/protocol/openid-connect/certs"), ISSUER, "gapura-api"),
+        jwks: Jwks::new(format!("{kc}/realms/nusaniaga/protocol/openid-connect/certs"), &ISSUER, "gapura-api"),
         jti: JtiCache::default(),
         risk: RiskEngine::default(),
         pdp: Pdp::load(&PathBuf::from(env("POLICY_DIR", "/etc/gapura/policies")))?,
@@ -178,12 +182,14 @@ async fn main() -> Result<()> {
     let browser = tls::public_server_config(web_key.clone(), tls::provider_hybrid_then_classic())?;
     let picker_gw = gw.clone();
     let picker: common::server::Picker = Arc::new(move |sni: Option<&str>| match sni {
-        Some(API_HOST) => Some(if *picker_gw.profile.read().unwrap() == Profile::Baseline {
+        Some(h) if h == *API_HOST => Some(if *picker_gw.profile.read().unwrap() == Profile::Baseline {
             api_classic.clone()
         } else {
             api_hybrid.clone()
         }),
-        Some(h) if h.ends_with(".gapura.localhost") || h == "phish.localhost" => Some(browser.clone()),
+        Some(h) if h.strip_suffix(DOMAIN.as_str()).is_some_and(|p| p.ends_with('.')) || h == PHISH_HOST => {
+            Some(browser.clone())
+        }
         _ => None,
     });
     let g1 = gw.clone();
@@ -275,24 +281,27 @@ fn host_of(req: &Request) -> String {
 async fn entry(State(gw): State<G>, req: Request) -> Response {
     let host = host_of(&req);
     let console = gw.services["console-api"].clone();
-    match host.as_str() {
-        API_HOST => api(gw, req, false).await,
-        "konsol.gapura.localhost" if req.uri().path().starts_with("/api/") => api(gw, req, true).await,
-        "konsol.gapura.localhost" | "niaga.gapura.localhost" | "phish.localhost" => {
-            forward(&gw.upstream, &console, req, HeaderMap::new()).await
-        }
-        "auth.gapura.localhost" => {
+    let sub = if host == PHISH_HOST {
+        PHISH_HOST
+    } else {
+        host.strip_suffix(DOMAIN.as_str()).and_then(|p| p.strip_suffix('.')).unwrap_or_default()
+    };
+    match sub {
+        "api" => api(gw, req, false).await,
+        "konsol" if req.uri().path().starts_with("/api/") => api(gw, req, true).await,
+        "konsol" | "niaga" | PHISH_HOST => forward(&gw.upstream, &console, req, HeaderMap::new()).await,
+        "auth" => {
             let mut extra = HeaderMap::new();
             if let Some(ip) = req.extensions().get::<Arc<ConnInfo>>().and_then(|c| c.peer) {
                 extra.insert("x-forwarded-for", HeaderValue::from_str(&ip.ip().to_string()).unwrap());
             }
             extra.insert("x-forwarded-proto", HeaderValue::from_static("https"));
-            extra.insert("x-forwarded-host", HeaderValue::from_static("auth.gapura.localhost"));
+            extra.insert("x-forwarded-host", HeaderValue::from_str(&host).unwrap());
             extra.insert("x-forwarded-port", HeaderValue::from_static("443"));
             let kc = gw.keycloak.clone();
             forward(&gw.plain, &kc, req, extra).await
         }
-        "wazuh.gapura.localhost" => {
+        "wazuh" => {
             let u = gw.wazuh_url.clone();
             forward(&gw.wazuh, &u, req, HeaderMap::new()).await
         }
@@ -371,8 +380,8 @@ impl Rec {
 }
 
 fn cors(h: &mut HeaderMap, origin: Option<&HeaderValue>) {
-    if origin.is_some_and(|o| o == NIAGA_ORIGIN) {
-        h.insert("access-control-allow-origin", HeaderValue::from_static(NIAGA_ORIGIN));
+    if origin.is_some_and(|o| o == NIAGA_ORIGIN.as_str()) {
+        h.insert("access-control-allow-origin", HeaderValue::from_str(&NIAGA_ORIGIN).unwrap());
         h.insert("vary", HeaderValue::from_static("origin"));
         h.insert(
             "access-control-expose-headers",

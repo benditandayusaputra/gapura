@@ -2,6 +2,16 @@
 
 Folder ini berisi spesifikasi lengkap untuk membangun prototipe dan simulasi GAPURA yang berjalan di laptop, beserta laporan bukti yang siap dikumpulkan. Pembangunan dikerjakan Claude Code (Opus 5.5, effort xHigh) fase demi fase. Folder ini sekaligus menjadi repo Git prototipe.
 
+## Tautan cepat
+
+| Apa | Di mana |
+| --- | --- |
+| Laporan uji (PDF dan DOCX) | [laporan/Laporan_Uji_Prototipe_GAPURA.pdf](laporan/Laporan_Uji_Prototipe_GAPURA.pdf) |
+| Bukti bertanda tangan ML-DSA-65 | [bukti/](bukti/), verifikasi dengan `just verifikasi-bukti` (BAB 8 laporan) |
+| Demo daring: Ruang Kendali | <https://konsol.gapura.benditandayusaputra.io> (akun `juri1` sampai `juri3`, daftarkan *passkey* saat masuk pertama) |
+| Demo daring: Nusa Niaga | <https://niaga.gapura.benditandayusaputra.io> (akun `tamu1` sampai `tamu3`) |
+| Cara deploy di VPS | [deploy/vps/README.md](deploy/vps/README.md) |
+
 ## Isi paket
 
 | Berkas | Isi |

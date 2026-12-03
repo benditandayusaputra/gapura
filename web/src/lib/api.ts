@@ -1,8 +1,8 @@
 // API calls through the GAPURA gateway with a fresh DPoP proof per request.
 
-import { type App, dpopProof, freshToken } from './auth';
+import { type App, DOMAIN, dpopProof, freshToken } from './auth';
 
-export const API = 'https://api.gapura.localhost';
+export const API = `https://api.${DOMAIN}`;
 
 export class ApiError extends Error {
   constructor(

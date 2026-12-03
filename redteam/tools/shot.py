@@ -12,7 +12,7 @@ def ui_login(page, user):
     page.click("text=Masuk dengan passkey")
     end = time.time() + 40
     while time.time() < end:
-        if "auth.gapura.localhost" not in page.url and page.locator("text=Masuk dengan passkey").count() == 0:
+        if f"auth.{gapura.DOMAIN}" not in page.url and page.locator("text=Masuk dengan passkey").count() == 0:
             return
         if page.locator("#username").count() and page.locator("#username").is_visible():
             if not page.locator("#username").input_value():
