@@ -5,7 +5,7 @@ Perbedaan dengan lokal hanya tiga hal:
 
 1. `GAPURA_DOMAIN` berisi domain publik (lokal: `gapura.localhost`). Gateway, SOAR, Keycloak, sertifikat gateway, harness tes, dan aplikasi web membaca domain dari variabel ini (aplikasi web menurunkannya dari nama host browser).
 2. `compose.vps.yaml` memasukkan gateway ke network `web` milik reverse proxy server (alias `gapura-gateway`) dan menghapus port host `127.0.0.1:443`.
-3. TLS publik diterminasi Caddy (`gapura.caddy`) dengan sertifikat Let's Encrypt. Caddy 2.11 menawarkan X25519MLKEM768 ke browser, lalu membuka hop TLS kedua ke gateway dengan SNI yang sama dan CA demo sebagai trust anchor. Kebijakan grup per SNI tetap ditegakkan gateway pada hop itu (`api` hanya X25519MLKEM768).
+3. TLS publik diterminasi Caddy (`gapura.caddy`) dengan sertifikat Let's Encrypt. Kebijakan grup di tepi sama dengan gateway lokal: `api` hanya menerima X25519MLKEM768 (`curves x25519mlkem768`), host browser menawarkan X25519MLKEM768 dengan cadangan klasik. Caddy lalu membuka hop TLS kedua ke gateway dengan SNI yang sama dan CA demo sebagai trust anchor, dan gateway menegakkan kebijakan grup yang sama pada hop itu.
 
 Yang sengaja tidak dibuka ke publik: konsol admin Keycloak dan realm `master` (403 di Caddy), dashboard Wazuh, dan halaman phishing S3 (`phish.localhost`, hanya bisa dijangkau container penyerang di dalam stack).
 

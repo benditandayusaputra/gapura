@@ -1,7 +1,7 @@
 <script lang="ts">
   import Glyph from '$lib/components/Glyph.svelte';
   import { clock, dateTime } from '$lib/format';
-  import { logout } from '$lib/auth';
+  import { DOMAIN, logout } from '$lib/auth';
   import { K } from './store.svelte';
   let now = $state(new Date());
   $effect(() => {
@@ -19,7 +19,7 @@
     <span class="sub">Ruang Kendali</span>
   </div>
   <div class="env">
-    <span class="caps">LOKAL</span>
+    <span class="caps">{DOMAIN.endsWith('.localhost') ? 'LOKAL' : 'DARING (VPS)'}</span>
     <span class="dot">.</span>
     {#if env}
       <span class:warn={env.containers.healthy < env.containers.total}>{env.containers.healthy}/{env.containers.total} container sehat</span>
