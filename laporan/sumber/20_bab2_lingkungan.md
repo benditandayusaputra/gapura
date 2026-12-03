@@ -75,7 +75,7 @@ Setelah bukti lokal diambil, kode yang sama dipasang di satu VPS dan diuji ulang
 
 | Butir | Nilai |
 | --- | --- |
-| Server | VPS Debian 13 (trixie), kernel 6.12, 4 vCPU, 15 GB RAM, dipakai bersama aplikasi lain milik tim |
+| Server | VPS Debian 13 (trixie), kernel 6.12, 4 vCPU, 15 GB RAM, dipakai bersama aplikasi lain milik penulis |
 | Docker | Engine 29.10.0, Compose v5.8.0 |
 | Tepi TLS | Caddy 2.11.9 dengan sertifikat Let's Encrypt |
 | Commit | `6ce5c78`; biner Rust dan aplikasi web dibangun di server dari `dccdad4`, commit sesudahnya hanya mengubah skrip dan *harness* tes |

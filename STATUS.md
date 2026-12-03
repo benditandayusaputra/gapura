@@ -25,7 +25,7 @@ Nama tim di sampul laporan masih `[NAMA TIM]` (belum diisi pengguna).
 1. D1: tinjau screenshot `bukti/ss/` (Peta SS-01, Mode Juri SS-21) dan setujui atau minta perubahan desain.
 2. CA demo: terpasang 2026-12-03 di store Root pengguna (thumbprint 3DF40CEB...B806, berlaku sampai 2028-12-02).
 3. Screenshot manual: SS-03 (Docker Desktop/Task Manager), SS-04 (Wi-Fi mati + `just uji-semua` lulus), SS-05 (Chrome DevTools Security, X25519MLKEM768), SS-07 (Wireshark key_share), SS-08 (dialog Windows Hello). Setelah ada, BAB 9 butir 11 diperbarui dan laporan dibangun ulang.
-4. Nama tim: "Saya" (diberikan 2026-12-03, sudah di sampul).
+4. Peserta tunggal: nama tim = Bendi Tandayu Saputra (2026-12-03). Sampul laporan dan proposal (Google Docs) sudah diperbarui; PDF proposal `01_Proposal/BendiTandayuSaputra_ITSA_UST-PERMIKOMNAS.pdf`.
 5. Gladi dua kali dan video cadangan OBS (Fase 5).
 
 ## T0.1 Prasyarat (2026-12-03)

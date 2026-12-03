@@ -15,7 +15,7 @@ IT System Architecture Competition DEFORKA FEST 2026, Subtema 3 Zero Trust Secur
 :::
 
 ::: {custom-style="Subtitle"}
-Tim: Saya
+Disusun oleh: Bendi Tandayu Saputra, Universitas Bina Nusantara
 :::
 
 ::: {custom-style="Subtitle"}

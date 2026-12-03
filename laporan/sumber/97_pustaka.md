@@ -2,13 +2,13 @@
 
 Rujukan bernomor di badan laporan, misalnya [8], mengacu ke daftar berikut. Semua tautan diakses 3 Desember 2026.
 
-**Dokumen tim dan artefak prototipe**
+**Dokumen penulis dan artefak prototipe**
 
-[1] Tim Saya, *GAPURA: Arsitektur Zero Trust Pascakuantum dan Memory-Safe untuk Transformasi Digital Enterprise yang Aman dan Tangguh*, proposal IT System Architecture Competition DEFORKA FEST 2026, Subtema 3 Zero Trust Security Architecture, 2026.
+[1] B. T. Saputra, *GAPURA: Arsitektur Zero Trust Pascakuantum dan Memory-Safe untuk Transformasi Digital Enterprise yang Aman dan Tangguh*, proposal IT System Architecture Competition DEFORKA FEST 2026, Subtema 3 Zero Trust Security Architecture, 2026.
 
-[2] Tim Saya, *Repositori prototipe GAPURA* (kode sumber, kebijakan, skrip uji, bukti bertanda tangan, dan laporan ini), GitHub. <https://github.com/benditandayusaputra/gapura>
+[2] B. T. Saputra, *Repositori prototipe GAPURA* (kode sumber, kebijakan, skrip uji, bukti bertanda tangan, dan laporan ini), GitHub. <https://github.com/benditandayusaputra/gapura>
 
-[3] Tim Saya, *Demo daring prototipe GAPURA* (Ruang Kendali dan Nusa Niaga). <https://konsol.gapura.benditandayusaputra.io>, <https://niaga.gapura.benditandayusaputra.io>
+[3] B. T. Saputra, *Demo daring prototipe GAPURA* (Ruang Kendali dan Nusa Niaga). <https://konsol.gapura.benditandayusaputra.io>, <https://niaga.gapura.benditandayusaputra.io>
 
 **Arsitektur Zero Trust**
 
