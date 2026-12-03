@@ -196,6 +196,7 @@ Atas permintaan pengguna: repo di-push ke `github.com/benditandayusaputra/gapura
 | K29 | `pasang.sh` memverifikasi dengan `.secrets/cosign/cosign.pub` milik lingkungan sendiri | di VPS salinan `bukti/kunci/cosign.pub` adalah kunci laptop, S11 gagal 6 putaran |
 | K30 | Tes S8 menunggu event penolakan (maks 20 detik) | race di VPS: 401 tiba sebelum event lewat Vector |
 | K31 | Judul blok `bukti/log/*` ditulis UTC berlabel WIB (bug lama). Berkas bertanda tangan tidak diubah; diungkap di BAB 4.2 dan BAB 9; kode diperbaiki | kejujuran bukti |
+| K32 | `bukti/** -text` di `.gitattributes` dan data mentah benchmark (`*.json.gz`, 258 MB) ikut di-commit | clone baru di Windows gagal verifikasi: autocrlf sistem mengubah byte bukti, dan 24 berkas mentah yang tercantum di manifest di-ignore. Setelah perbaikan, clone Windows dan Linux lolos (231 berkas, ML-DSA-65 valid) |
 
 Hasil VPS (commit `6ce5c78`, biner dari `dccdad4`): 10 putaran tersimpan di `bukti/vps/tes/`; 1 gagal S8 (race), 6 gagal S11 (kunci), lalu 3 putaran 18.03 sampai 18.09 WIB lulus 45/45. S8 sembilan putaran: 1,00 sampai 2,01 detik, Wazuh 0,045 sampai 0,053 detik.
 
