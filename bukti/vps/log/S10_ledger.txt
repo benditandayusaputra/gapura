@@ -1,0 +1,60 @@
+# 2026-12-03 10:50:05 WIB
+sebelum: {'ok': True, 'blocks': 59, 'first_bad': None, 'reason': None, 'alg': 'ML-DSA-65', 'fingerprint': 'f4bc9da5fda6c3991225cfeabde5d48d38cc3bbb9b06fb0bbdbc6664c7a17ae3', 'duration_ms': 3.661497, 'verified_at': '2026-12-03T17:50:04.909+07:00'}
+blok dirusak: #59
+sesudah: {'ok': False, 'blocks': 59, 'first_bad': 59, 'reason': 'hash isi tidak cocok: payload diubah setelah ditandatangani', 'alg': 'ML-DSA-65', 'fingerprint': 'f4bc9da5fda6c3991225cfeabde5d48d38cc3bbb9b06fb0bbdbc6664c7a17ae3', 'duration_ms': 3.075032, 'verified_at': '2026-12-03T17:50:04.929+07:00'}
+Wazuh 100150: 2026-12-03T17:50:04.963+07:00
+
+# 2026-12-03 10:52:48 WIB
+sebelum: {'ok': True, 'blocks': 59, 'first_bad': None, 'reason': None, 'alg': 'ML-DSA-65', 'fingerprint': 'f4bc9da5fda6c3991225cfeabde5d48d38cc3bbb9b06fb0bbdbc6664c7a17ae3', 'duration_ms': 2.780785, 'verified_at': '2026-12-03T17:52:45.888+07:00'}
+blok dirusak: #59
+sesudah: {'ok': False, 'blocks': 59, 'first_bad': 59, 'reason': 'hash isi tidak cocok: payload diubah setelah ditandatangani', 'alg': 'ML-DSA-65', 'fingerprint': 'f4bc9da5fda6c3991225cfeabde5d48d38cc3bbb9b06fb0bbdbc6664c7a17ae3', 'duration_ms': 3.1801500000000003, 'verified_at': '2026-12-03T17:52:45.900+07:00'}
+Wazuh 100150: 2026-12-03T17:52:45.942+07:00
+
+# 2026-12-03 10:54:39 WIB
+sebelum: {'ok': True, 'blocks': 59, 'first_bad': None, 'reason': None, 'alg': 'ML-DSA-65', 'fingerprint': 'f4bc9da5fda6c3991225cfeabde5d48d38cc3bbb9b06fb0bbdbc6664c7a17ae3', 'duration_ms': 2.574297, 'verified_at': '2026-12-03T17:54:36.931+07:00'}
+blok dirusak: #59
+sesudah: {'ok': False, 'blocks': 59, 'first_bad': 59, 'reason': 'hash isi tidak cocok: payload diubah setelah ditandatangani', 'alg': 'ML-DSA-65', 'fingerprint': 'f4bc9da5fda6c3991225cfeabde5d48d38cc3bbb9b06fb0bbdbc6664c7a17ae3', 'duration_ms': 2.3826110000000003, 'verified_at': '2026-12-03T17:54:36.938+07:00'}
+Wazuh 100150: 2026-12-03T17:54:36.982+07:00
+
+# 2026-12-03 10:56:38 WIB
+sebelum: {'ok': True, 'blocks': 60, 'first_bad': None, 'reason': None, 'alg': 'ML-DSA-65', 'fingerprint': 'f4bc9da5fda6c3991225cfeabde5d48d38cc3bbb9b06fb0bbdbc6664c7a17ae3', 'duration_ms': 3.054152, 'verified_at': '2026-12-03T17:56:37.703+07:00'}
+blok dirusak: #60
+sesudah: {'ok': False, 'blocks': 60, 'first_bad': 60, 'reason': 'hash isi tidak cocok: payload diubah setelah ditandatangani', 'alg': 'ML-DSA-65', 'fingerprint': 'f4bc9da5fda6c3991225cfeabde5d48d38cc3bbb9b06fb0bbdbc6664c7a17ae3', 'duration_ms': 3.5466059999999997, 'verified_at': '2026-12-03T17:56:37.713+07:00'}
+Wazuh 100150: 2026-12-03T17:56:37.756+07:00
+
+# 2026-12-03 10:59:00 WIB
+sebelum: {'ok': True, 'blocks': 59, 'first_bad': None, 'reason': None, 'alg': 'ML-DSA-65', 'fingerprint': 'f4bc9da5fda6c3991225cfeabde5d48d38cc3bbb9b06fb0bbdbc6664c7a17ae3', 'duration_ms': 2.494467, 'verified_at': '2026-12-03T17:58:58.169+07:00'}
+blok dirusak: #59
+sesudah: {'ok': False, 'blocks': 59, 'first_bad': 59, 'reason': 'hash isi tidak cocok: payload diubah setelah ditandatangani', 'alg': 'ML-DSA-65', 'fingerprint': 'f4bc9da5fda6c3991225cfeabde5d48d38cc3bbb9b06fb0bbdbc6664c7a17ae3', 'duration_ms': 3.1364840000000003, 'verified_at': '2026-12-03T17:58:58.178+07:00'}
+Wazuh 100150: 2026-12-03T17:58:58.221+07:00
+
+# 2026-12-03 11:00:51 WIB
+sebelum: {'ok': True, 'blocks': 59, 'first_bad': None, 'reason': None, 'alg': 'ML-DSA-65', 'fingerprint': 'f4bc9da5fda6c3991225cfeabde5d48d38cc3bbb9b06fb0bbdbc6664c7a17ae3', 'duration_ms': 5.226759, 'verified_at': '2026-12-03T18:00:49.207+07:00'}
+blok dirusak: #59
+sesudah: {'ok': False, 'blocks': 59, 'first_bad': 59, 'reason': 'hash isi tidak cocok: payload diubah setelah ditandatangani', 'alg': 'ML-DSA-65', 'fingerprint': 'f4bc9da5fda6c3991225cfeabde5d48d38cc3bbb9b06fb0bbdbc6664c7a17ae3', 'duration_ms': 3.435229, 'verified_at': '2026-12-03T18:00:49.225+07:00'}
+Wazuh 100150: 2026-12-03T18:00:49.261+07:00
+
+# 2026-12-03 11:02:42 WIB
+sebelum: {'ok': True, 'blocks': 59, 'first_bad': None, 'reason': None, 'alg': 'ML-DSA-65', 'fingerprint': 'f4bc9da5fda6c3991225cfeabde5d48d38cc3bbb9b06fb0bbdbc6664c7a17ae3', 'duration_ms': 2.862036, 'verified_at': '2026-12-03T18:02:40.150+07:00'}
+blok dirusak: #59
+sesudah: {'ok': False, 'blocks': 59, 'first_bad': 59, 'reason': 'hash isi tidak cocok: payload diubah setelah ditandatangani', 'alg': 'ML-DSA-65', 'fingerprint': 'f4bc9da5fda6c3991225cfeabde5d48d38cc3bbb9b06fb0bbdbc6664c7a17ae3', 'duration_ms': 2.716759, 'verified_at': '2026-12-03T18:02:40.162+07:00'}
+Wazuh 100150: 2026-12-03T18:02:40.203+07:00
+
+# 2026-12-03 11:05:25 WIB
+sebelum: {'ok': True, 'blocks': 59, 'first_bad': None, 'reason': None, 'alg': 'ML-DSA-65', 'fingerprint': 'f4bc9da5fda6c3991225cfeabde5d48d38cc3bbb9b06fb0bbdbc6664c7a17ae3', 'duration_ms': 2.906291, 'verified_at': '2026-12-03T18:05:23.620+07:00'}
+blok dirusak: #59
+sesudah: {'ok': False, 'blocks': 59, 'first_bad': 59, 'reason': 'hash isi tidak cocok: payload diubah setelah ditandatangani', 'alg': 'ML-DSA-65', 'fingerprint': 'f4bc9da5fda6c3991225cfeabde5d48d38cc3bbb9b06fb0bbdbc6664c7a17ae3', 'duration_ms': 2.439255, 'verified_at': '2026-12-03T18:05:23.631+07:00'}
+Wazuh 100150: 2026-12-03T18:05:23.673+07:00
+
+# 2026-12-03 11:07:18 WIB
+sebelum: {'ok': True, 'blocks': 59, 'first_bad': None, 'reason': None, 'alg': 'ML-DSA-65', 'fingerprint': 'f4bc9da5fda6c3991225cfeabde5d48d38cc3bbb9b06fb0bbdbc6664c7a17ae3', 'duration_ms': 2.9064910000000004, 'verified_at': '2026-12-03T18:07:16.099+07:00'}
+blok dirusak: #59
+sesudah: {'ok': False, 'blocks': 59, 'first_bad': 59, 'reason': 'hash isi tidak cocok: payload diubah setelah ditandatangani', 'alg': 'ML-DSA-65', 'fingerprint': 'f4bc9da5fda6c3991225cfeabde5d48d38cc3bbb9b06fb0bbdbc6664c7a17ae3', 'duration_ms': 2.688928, 'verified_at': '2026-12-03T18:07:16.109+07:00'}
+Wazuh 100150: 2026-12-03T18:07:16.152+07:00
+
+# 2026-12-03 11:09:17 WIB
+sebelum: {'ok': True, 'blocks': 59, 'first_bad': None, 'reason': None, 'alg': 'ML-DSA-65', 'fingerprint': 'f4bc9da5fda6c3991225cfeabde5d48d38cc3bbb9b06fb0bbdbc6664c7a17ae3', 'duration_ms': 3.722669, 'verified_at': '2026-12-03T18:09:17.343+07:00'}
+blok dirusak: #59
+sesudah: {'ok': False, 'blocks': 59, 'first_bad': 59, 'reason': 'hash isi tidak cocok: payload diubah setelah ditandatangani', 'alg': 'ML-DSA-65', 'fingerprint': 'f4bc9da5fda6c3991225cfeabde5d48d38cc3bbb9b06fb0bbdbc6664c7a17ae3', 'duration_ms': 3.1305069999999997, 'verified_at': '2026-12-03T18:09:17.358+07:00'}
+Wazuh 100150: 2026-12-03T18:09:17.396+07:00
+

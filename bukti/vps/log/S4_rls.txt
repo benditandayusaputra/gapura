@@ -1,0 +1,60 @@
+# 2026-12-03 10:48:46 WIB
+peran basis data: svc_order
+SET LOCAL app.principal_id = $principal; SELECT count(*) FROM orders WHERE id = $order
+app.principal_id=sari, order ORD-2026-00107 (milik Budi): 0 baris
+app.principal_id=sari, order ORD-2026-00101 (milik Sari): 1 baris
+
+# 2026-12-03 10:51:32 WIB
+peran basis data: svc_order
+SET LOCAL app.principal_id = $principal; SELECT count(*) FROM orders WHERE id = $order
+app.principal_id=sari, order ORD-2026-00107 (milik Budi): 0 baris
+app.principal_id=sari, order ORD-2026-00101 (milik Sari): 1 baris
+
+# 2026-12-03 10:53:24 WIB
+peran basis data: svc_order
+SET LOCAL app.principal_id = $principal; SELECT count(*) FROM orders WHERE id = $order
+app.principal_id=sari, order ORD-2026-00107 (milik Budi): 0 baris
+app.principal_id=sari, order ORD-2026-00101 (milik Sari): 1 baris
+
+# 2026-12-03 10:55:21 WIB
+peran basis data: svc_order
+SET LOCAL app.principal_id = $principal; SELECT count(*) FROM orders WHERE id = $order
+app.principal_id=sari, order ORD-2026-00107 (milik Budi): 0 baris
+app.principal_id=sari, order ORD-2026-00101 (milik Sari): 1 baris
+
+# 2026-12-03 10:57:42 WIB
+peran basis data: svc_order
+SET LOCAL app.principal_id = $principal; SELECT count(*) FROM orders WHERE id = $order
+app.principal_id=sari, order ORD-2026-00107 (milik Budi): 0 baris
+app.principal_id=sari, order ORD-2026-00101 (milik Sari): 1 baris
+
+# 2026-12-03 10:59:38 WIB
+peran basis data: svc_order
+SET LOCAL app.principal_id = $principal; SELECT count(*) FROM orders WHERE id = $order
+app.principal_id=sari, order ORD-2026-00107 (milik Budi): 0 baris
+app.principal_id=sari, order ORD-2026-00101 (milik Sari): 1 baris
+
+# 2026-12-03 11:01:29 WIB
+peran basis data: svc_order
+SET LOCAL app.principal_id = $principal; SELECT count(*) FROM orders WHERE id = $order
+app.principal_id=sari, order ORD-2026-00107 (milik Budi): 0 baris
+app.principal_id=sari, order ORD-2026-00101 (milik Sari): 1 baris
+
+# 2026-12-03 11:04:11 WIB
+peran basis data: svc_order
+SET LOCAL app.principal_id = $principal; SELECT count(*) FROM orders WHERE id = $order
+app.principal_id=sari, order ORD-2026-00107 (milik Budi): 0 baris
+app.principal_id=sari, order ORD-2026-00101 (milik Sari): 1 baris
+
+# 2026-12-03 11:06:01 WIB
+peran basis data: svc_order
+SET LOCAL app.principal_id = $principal; SELECT count(*) FROM orders WHERE id = $order
+app.principal_id=sari, order ORD-2026-00107 (milik Budi): 0 baris
+app.principal_id=sari, order ORD-2026-00101 (milik Sari): 1 baris
+
+# 2026-12-03 11:07:53 WIB
+peran basis data: svc_order
+SET LOCAL app.principal_id = $principal; SELECT count(*) FROM orders WHERE id = $order
+app.principal_id=sari, order ORD-2026-00107 (milik Budi): 0 baris
+app.principal_id=sari, order ORD-2026-00101 (milik Sari): 1 baris
+

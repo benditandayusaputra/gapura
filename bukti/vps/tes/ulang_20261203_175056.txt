@@ -1,0 +1,21 @@
+== putaran 1/3 (2026-12-03 17:50:56 WIB)
+reset selesai dalam 14 detik
+1 failed, 14 passed in 86.12s (0:01:26)
+hasil putaran 1: GAGAL
+E       AssertionError: image bertanda tangan pipeline seharusnya diterima
+tests/test_s11.py:13: AssertionError
+FAILED tests/test_s11.py::test_s11_unsigned_image_refused - AssertionError: i...
+== putaran 2/3 (2026-12-03 17:52:48 WIB)
+reset selesai dalam 13 detik
+1 failed, 14 passed in 84.75s (0:01:24)
+hasil putaran 2: GAGAL
+E       AssertionError: image bertanda tangan pipeline seharusnya diterima
+tests/test_s11.py:13: AssertionError
+FAILED tests/test_s11.py::test_s11_unsigned_image_refused - AssertionError: i...
+== putaran 3/3 (2026-12-03 17:54:39 WIB)
+reset selesai dalam 13 detik
+1 failed, 14 passed in 89.42s (0:01:29)
+hasil putaran 3: GAGAL
+E       AssertionError: image bertanda tangan pipeline seharusnya diterima
+tests/test_s11.py:13: AssertionError
+FAILED tests/test_s11.py::test_s11_unsigned_image_refused - AssertionError: i...

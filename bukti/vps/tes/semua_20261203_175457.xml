@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="gapura-20261203_175457" errors="0" failures="1" skipped="0" tests="15" time="89.430" timestamp="2026-12-03T10:55:09.409813+00:00" hostname="f888513371a1"><testcase classname="tests.test_s1" name="test_s1_hybrid_only_on_api" time="2.660" /><testcase classname="tests.test_s1" name="test_s1_internal_hop_hybrid" time="2.075" /><testcase classname="tests.test_s2" name="test_s2_passkey_login_and_allow" time="1.932" /><testcase classname="tests.test_s3" name="test_s3_rpid_mismatch_rejected" time="1.742" /><testcase classname="tests.test_s4" name="test_s4_bola_denied_by_cedar" time="3.279" /><testcase classname="tests.test_s4" name="test_s4_rls_second_layer" time="0.014" /><testcase classname="tests.test_s4" name="test_s4_enumeration_alert" time="7.065" /><testcase classname="tests.test_s5" name="test_s5_token_theft" time="2.235" /><testcase classname="tests.test_s6" name="test_s6_bands_40_60_80" time="8.105" /><testcase classname="tests.test_s7" name="test_s7_z1_cannot_reach_internal" time="32.554" /><testcase classname="tests.test_s7" name="test_s7_mtls_peer_rejected" time="0.542" /><testcase classname="tests.test_s8" name="test_s8_honeytoken_to_revocation_under_60s" time="6.238" /><testcase classname="tests.test_s9" name="test_s9_heartbeat_loss_quarantine" time="18.604" /><testcase classname="tests.test_s10" name="test_s10_ledger_tamper_detected" time="2.246" /><testcase classname="tests.test_s11" name="test_s11_unsigned_image_refused" time="0.009"><failure message="AssertionError: image bertanda tangan pipeline seharusnya diterima&#10;assert []">soc = Session(user='anggit', key=&lt;gapura.DpopKey object at 0x7fd77f0dd940&gt;, token='eyJhbGciOiJFUzI1NiIsInR5cCIgOiAiSldUIiwia...2gwIn0.T-H7T00OIeLmqMlWy5WK1e7FyFxfV1qTFBrOCMhpU--ZdZXgoloWDW5XrMEiA_uU3Kji9YQtCaqkhOZT5-7kGQ', client_id='konsol-web')
+
+    def test_s11_unsigned_image_refused(soc):
+        rej = gapura.events(soc, scenario=S, activity="image_rejected", limit=20)
+        ok = gapura.events(soc, scenario=S, activity="image_accepted", limit=20)
+        assert rej, "belum ada penolakan image tercatat: jalankan scripts/s11.sh (just pasang svc-order:disusupi)"
+        assert "cosign verify gagal" in rej[0]["detail"]
+&gt;       assert ok, "image bertanda tangan pipeline seharusnya diterima"
+E       AssertionError: image bertanda tangan pipeline seharusnya diterima
+E       assert []
+
+tests/test_s11.py:13: AssertionError</failure></testcase></testsuite></testsuites>

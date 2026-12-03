@@ -1,0 +1,15 @@
+## image bertanda tangan pipeline
+$ cosign verify --key cosign.pub --insecure-ignore-tlog=true localhost:5000/gapura/svc-order@sha256:dbff98bb14f6f9396d85ad7c14af93d308373c60e0de19b3727b30098c5efeec
+WARNING: Skipping tlog verification is an insecure practice that lacks transparency and auditability verification for the signature.
+
+Verification for localhost:5000/gapura/svc-order@sha256:dbff98bb14f6f9396d85ad7c14af93d308373c60e0de19b3727b30098c5efeec --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+VERIFIKASI BERHASIL: localhost:5000/gapura/svc-order:1.0 boleh dipasang (mode uji: container tidak diganti)
+
+## image tiruan (tanpa tanda tangan)
+$ cosign verify --key cosign.pub --insecure-ignore-tlog=true localhost:5000/gapura/svc-order@sha256:663fc2f5299fb016a991cee2833575281184a4463fbff2feb3cf8993379703ee
+WARNING: Skipping tlog verification is an insecure practice that lacks transparency and auditability verification for the signature.
+Error: no signatures found
+error during command execution: no signatures found
+PEMASANGAN DITOLAK: localhost:5000/gapura/svc-order:disusupi tidak bertanda tangan pipeline GAPURA. Container svc-order tidak diubah.

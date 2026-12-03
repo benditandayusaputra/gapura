@@ -1,0 +1,3 @@
+commit: 6ce5c785a6ed5057f44d5436fd3d9eb3d25d0d6a
+GAPURA_DOMAIN=gapura.benditandayusaputra.io
+COMPOSE_FILE=compose.yaml:compose.vps.yaml

@@ -23,7 +23,7 @@ def evidence():
         d = os.path.join(BUKTI, "log")
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, name), "a", encoding="utf-8") as f:
-            f.write(f"# {time.strftime('%Y-%m-%d %H:%M:%S')} WIB\n{text.rstrip()}\n\n")
+            f.write(f"# {time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime(time.time() + 7 * 3600))} WIB\n{text.rstrip()}\n\n")
     return write
 
 

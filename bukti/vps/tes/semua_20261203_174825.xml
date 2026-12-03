@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="gapura-20261203_174825" errors="0" failures="1" skipped="0" tests="15" time="89.548" timestamp="2026-12-03T10:48:35.930340+00:00" hostname="f888513371a1"><testcase classname="tests.test_s1" name="test_s1_hybrid_only_on_api" time="2.340" /><testcase classname="tests.test_s1" name="test_s1_internal_hop_hybrid" time="1.696" /><testcase classname="tests.test_s2" name="test_s2_passkey_login_and_allow" time="1.731" /><testcase classname="tests.test_s3" name="test_s3_rpid_mismatch_rejected" time="1.551" /><testcase classname="tests.test_s4" name="test_s4_bola_denied_by_cedar" time="3.294" /><testcase classname="tests.test_s4" name="test_s4_rls_second_layer" time="0.016" /><testcase classname="tests.test_s4" name="test_s4_enumeration_alert" time="7.060" /><testcase classname="tests.test_s5" name="test_s5_token_theft" time="2.713" /><testcase classname="tests.test_s6" name="test_s6_bands_40_60_80" time="10.470" /><testcase classname="tests.test_s7" name="test_s7_z1_cannot_reach_internal" time="32.771" /><testcase classname="tests.test_s7" name="test_s7_mtls_peer_rejected" time="0.538" /><testcase classname="tests.test_s8" name="test_s8_honeytoken_to_revocation_under_60s" time="3.264"><failure message="IndexError: list index out of range">soc = Session(user='anggit', key=&lt;gapura.DpopKey object at 0x7f66d97a1940&gt;, token='eyJhbGciOiJFUzI1NiIsInR5cCIgOiAiSldUIiwia...ktVIn0.QYvFH4RgfGTRyeSeOIaYDnz1Fnj_5yjp35uQeJywucITTAio3IF8W5KZyj7ruWyPHm-YrUgRECgIGz24dPdZ9Q', client_id='konsol-web')
+evidence = &lt;function evidence.&lt;locals&gt;.write at 0x7f66d8c174c0&gt;
+
+    def test_s8_honeytoken_to_revocation_under_60s(soc, evidence):
+        dimas = gapura.login("dimas")          # penyerang memegang token dan kunci DPoP dari laptop yang terinfeksi
+        assert dimas.call("GET", f"{gapura.API}/documents", S).status_code == 200
+        r = dimas.call("GET", f"{gapura.API}/documents/{HONEYTOKEN}", S)
+        assert r.status_code == 200, "akses honeytoken harus diizinkan (jebakan)"
+        trace = r.headers["x-gapura-trace"]
+        denied = None
+        t_end = time.time() + 75
+        while time.time() &lt; t_end:
+            time.sleep(1)
+            rr = dimas.call("GET", f"{gapura.API}/documents/DOC-HR-0001", S)
+            if rr.status_code == 401:
+                denied = rr
+                break
+        assert denied is not None, "penyerang tidak pernah ditolak"
+        assert denied.json()["reason"] == "session_revoked"
+    
+        ev = lambda **q: gapura.events(soc, scenario=S, limit=2000, **q)
+        access = [e for e in ev(trace=trace) if e.get("class") == "authorization"][0]
+        detect = [e for e in ev(activity="honeytoken_access")][0]
+        alert = gapura.wait_events(soc, lambda e: e["rule"]["id"] == "100100", timeout=30, scenario=S, activity="wazuh_alert")[0]
+        steps = sorted(ev(activity="playbook_step"), key=lambda e: e["time"])
+        revoked = [e for e in ev(activity="session_revoked")][0]
+&gt;       first_deny = [e for e in ev(trace=denied.headers["x-gapura-trace"]) if e.get("class") == "authorization"][0]
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+tests/test_s8.py:39: IndexError</failure></testcase><testcase classname="tests.test_s9" name="test_s9_heartbeat_loss_quarantine" time="18.123" /><testcase classname="tests.test_s10" name="test_s10_ledger_tamper_detected" time="3.816" /><testcase classname="tests.test_s11" name="test_s11_unsigned_image_refused" time="0.013" /></testsuite></testsuites>

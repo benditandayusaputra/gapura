@@ -1,0 +1,19 @@
+SERVICE           IMAGE                                                                                                   STATUS                    PORTS
+console-api       gapura/rust:dev                                                                                         Up 2 minutes              
+gateway           gapura/rust:dev                                                                                         Up 22 minutes (healthy)   
+keycloak          gapura/keycloak:26.8.2                                                                                  Up 22 minutes (healthy)   8080/tcp, 8443/tcp, 9000/tcp
+ledger            gapura/rust:dev                                                                                         Up 22 minutes             
+pki               gapura/rust:dev                                                                                         Up 22 minutes             
+postgres          gapura/postgres:18.7                                                                                    Up 22 minutes (healthy)   5432/tcp
+redteam           gapura/redteam:dev                                                                                      Up 22 minutes             
+registry          registry:3.1.2                                                                                          Up 22 minutes             127.0.0.1:5000->5000/tcp
+soar              gapura/rust:dev                                                                                         Up 22 minutes             
+svc-customer      gapura/rust:dev                                                                                         Up 22 minutes             
+svc-hr            gapura/rust:dev                                                                                         Up 22 minutes             
+svc-order         gapura/rust:dev                                                                                         Up 22 minutes             
+trafficgen        gapura/redteam:dev                                                                                      Up 22 minutes             
+vector            timberio/vector:0.63.0-debian@sha256:66a72f7c2ba5e0a8a188cf8d5ea50eb7f9802b24150190fed33e577eb60bba54   Up 22 minutes             
+vector-relay      gapura/rust:dev                                                                                         Up 22 minutes             
+wazuh-dashboard   wazuh/wazuh-dashboard:4.14.11@sha256:af5d20412a212fe26cabce3e25325ed374d878c5a394524870709697d437d3b4   Up 22 minutes             443/tcp
+wazuh-indexer     wazuh/wazuh-indexer:4.14.11@sha256:d7ebaad728e966403060912bc015a2618e152ac0459b66e8cc91db9ef06eeaea     Up 22 minutes             9200/tcp
+wazuh-manager     gapura/wazuh-manager:4.14.11                                                                            Up 22 minutes             1514-1516/tcp, 514/udp, 55000/tcp

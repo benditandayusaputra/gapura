@@ -1,0 +1,50 @@
+# 2026-12-03 10:48:54 WIB
+kunci DPoP penyerang (K2): HTTP 401 dpop_key_mismatch
+tanpa bukti DPoP: HTTP 401 dpop_missing
+replay bukti Sari: HTTP 401 dpop_replay
+
+# 2026-12-03 10:51:36 WIB
+kunci DPoP penyerang (K2): HTTP 401 dpop_key_mismatch
+tanpa bukti DPoP: HTTP 401 dpop_missing
+replay bukti Sari: HTTP 401 dpop_replay
+
+# 2026-12-03 10:53:27 WIB
+kunci DPoP penyerang (K2): HTTP 401 dpop_key_mismatch
+tanpa bukti DPoP: HTTP 401 dpop_missing
+replay bukti Sari: HTTP 401 dpop_replay
+
+# 2026-12-03 10:55:29 WIB
+kunci DPoP penyerang (K2): HTTP 401 dpop_key_mismatch
+tanpa bukti DPoP: HTTP 401 dpop_missing
+replay bukti Sari: HTTP 401 dpop_replay
+
+# 2026-12-03 10:57:49 WIB
+kunci DPoP penyerang (K2): HTTP 401 dpop_key_mismatch
+tanpa bukti DPoP: HTTP 401 dpop_missing
+replay bukti Sari: HTTP 401 dpop_replay
+
+# 2026-12-03 10:59:40 WIB
+kunci DPoP penyerang (K2): HTTP 401 dpop_key_mismatch
+tanpa bukti DPoP: HTTP 401 dpop_missing
+replay bukti Sari: HTTP 401 dpop_replay
+
+# 2026-12-03 11:01:31 WIB
+kunci DPoP penyerang (K2): HTTP 401 dpop_key_mismatch
+tanpa bukti DPoP: HTTP 401 dpop_missing
+replay bukti Sari: HTTP 401 dpop_replay
+
+# 2026-12-03 11:04:13 WIB
+kunci DPoP penyerang (K2): HTTP 401 dpop_key_mismatch
+tanpa bukti DPoP: HTTP 401 dpop_missing
+replay bukti Sari: HTTP 401 dpop_replay
+
+# 2026-12-03 11:06:06 WIB
+kunci DPoP penyerang (K2): HTTP 401 dpop_key_mismatch
+tanpa bukti DPoP: HTTP 401 dpop_missing
+replay bukti Sari: HTTP 401 dpop_replay
+
+# 2026-12-03 11:07:58 WIB
+kunci DPoP penyerang (K2): HTTP 401 dpop_key_mismatch
+tanpa bukti DPoP: HTTP 401 dpop_missing
+replay bukti Sari: HTTP 401 dpop_replay
+

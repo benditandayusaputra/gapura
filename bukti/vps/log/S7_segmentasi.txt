@@ -1,0 +1,90 @@
+# 2026-12-03 10:49:39 WIB
+Dari container penyerang (z1-internet, 172.30.1.66):
+postgres:5432          nama tidak terselesaikan
+svc-hr:8443            nama tidak terselesaikan
+keycloak:8080          nama tidak terselesaikan
+172.30.4.10:5432       timeout (tidak ada rute)
+172.30.3.13:8443       timeout (tidak ada rute)
+172.30.5.20:8080       timeout (tidak ada rute)
+
+# 2026-12-03 10:52:19 WIB
+Dari container penyerang (z1-internet, 172.30.1.66):
+postgres:5432          nama tidak terselesaikan
+svc-hr:8443            nama tidak terselesaikan
+keycloak:8080          nama tidak terselesaikan
+172.30.4.10:5432       timeout (tidak ada rute)
+172.30.3.13:8443       timeout (tidak ada rute)
+172.30.5.20:8080       timeout (tidak ada rute)
+
+# 2026-12-03 10:54:10 WIB
+Dari container penyerang (z1-internet, 172.30.1.66):
+postgres:5432          nama tidak terselesaikan
+svc-hr:8443            nama tidak terselesaikan
+keycloak:8080          nama tidak terselesaikan
+172.30.4.10:5432       timeout (tidak ada rute)
+172.30.3.13:8443       timeout (tidak ada rute)
+172.30.5.20:8080       timeout (tidak ada rute)
+
+# 2026-12-03 10:56:11 WIB
+Dari container penyerang (z1-internet, 172.30.1.66):
+postgres:5432          nama tidak terselesaikan
+svc-hr:8443            nama tidak terselesaikan
+keycloak:8080          nama tidak terselesaikan
+172.30.4.10:5432       timeout (tidak ada rute)
+172.30.3.13:8443       timeout (tidak ada rute)
+172.30.5.20:8080       timeout (tidak ada rute)
+
+# 2026-12-03 10:58:31 WIB
+Dari container penyerang (z1-internet, 172.30.1.66):
+postgres:5432          nama tidak terselesaikan
+svc-hr:8443            nama tidak terselesaikan
+keycloak:8080          nama tidak terselesaikan
+172.30.4.10:5432       timeout (tidak ada rute)
+172.30.3.13:8443       timeout (tidak ada rute)
+172.30.5.20:8080       timeout (tidak ada rute)
+
+# 2026-12-03 11:00:21 WIB
+Dari container penyerang (z1-internet, 172.30.1.66):
+postgres:5432          nama tidak terselesaikan
+svc-hr:8443            nama tidak terselesaikan
+keycloak:8080          nama tidak terselesaikan
+172.30.4.10:5432       timeout (tidak ada rute)
+172.30.3.13:8443       timeout (tidak ada rute)
+172.30.5.20:8080       timeout (tidak ada rute)
+
+# 2026-12-03 11:02:13 WIB
+Dari container penyerang (z1-internet, 172.30.1.66):
+postgres:5432          nama tidak terselesaikan
+svc-hr:8443            nama tidak terselesaikan
+keycloak:8080          nama tidak terselesaikan
+172.30.4.10:5432       timeout (tidak ada rute)
+172.30.3.13:8443       timeout (tidak ada rute)
+172.30.5.20:8080       timeout (tidak ada rute)
+
+# 2026-12-03 11:04:56 WIB
+Dari container penyerang (z1-internet, 172.30.1.66):
+postgres:5432          nama tidak terselesaikan
+svc-hr:8443            nama tidak terselesaikan
+keycloak:8080          nama tidak terselesaikan
+172.30.4.10:5432       timeout (tidak ada rute)
+172.30.3.13:8443       timeout (tidak ada rute)
+172.30.5.20:8080       timeout (tidak ada rute)
+
+# 2026-12-03 11:06:50 WIB
+Dari container penyerang (z1-internet, 172.30.1.66):
+postgres:5432          nama tidak terselesaikan
+svc-hr:8443            nama tidak terselesaikan
+keycloak:8080          nama tidak terselesaikan
+172.30.4.10:5432       timeout (tidak ada rute)
+172.30.3.13:8443       timeout (tidak ada rute)
+172.30.5.20:8080       timeout (tidak ada rute)
+
+# 2026-12-03 11:08:45 WIB
+Dari container penyerang (z1-internet, 172.30.1.66):
+postgres:5432          nama tidak terselesaikan
+svc-hr:8443            nama tidak terselesaikan
+keycloak:8080          nama tidak terselesaikan
+172.30.4.10:5432       timeout (tidak ada rute)
+172.30.3.13:8443       timeout (tidak ada rute)
+172.30.5.20:8080       timeout (tidak ada rute)
+

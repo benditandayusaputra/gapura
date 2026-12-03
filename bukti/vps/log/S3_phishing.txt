@@ -1,0 +1,130 @@
+# 2026-12-03 10:48:43 WIB
+origin: https://phish.localhost, rpId diminta: gapura.benditandayusaputra.io
+Penjelasan simulasi
+
+Halaman ini meminta passkey untuk gapura.benditandayusaputra.io dari origin https://phish.localhost (pola Adversary-in-the-Middle).
+
+Jawaban browser: SecurityError
+
+The relying party ID is not a registrable domain suffix of, nor equal to the current domain. Subsequently, an attempt to fetch the .well-known/webauthn resource of the claimed RP ID failed.
+
+Passkey terikat ke alamat asli, jadi browser menolak memberikannya. Tidak ada kata sandi yang bisa dicuri dan tidak ada asersi yang sampai ke penyerang.
+signCount passkey Sari sebelum [3], sesudah [3]: tidak ada asersi yang dibuat
+
+# 2026-12-03 10:51:29 WIB
+origin: https://phish.localhost, rpId diminta: gapura.benditandayusaputra.io
+Penjelasan simulasi
+
+Halaman ini meminta passkey untuk gapura.benditandayusaputra.io dari origin https://phish.localhost (pola Adversary-in-the-Middle).
+
+Jawaban browser: SecurityError
+
+The relying party ID is not a registrable domain suffix of, nor equal to the current domain. Subsequently, an attempt to fetch the .well-known/webauthn resource of the claimed RP ID failed.
+
+Passkey terikat ke alamat asli, jadi browser menolak memberikannya. Tidak ada kata sandi yang bisa dicuri dan tidak ada asersi yang sampai ke penyerang.
+signCount passkey Sari sebelum [8], sesudah [8]: tidak ada asersi yang dibuat
+
+# 2026-12-03 10:53:21 WIB
+origin: https://phish.localhost, rpId diminta: gapura.benditandayusaputra.io
+Penjelasan simulasi
+
+Halaman ini meminta passkey untuk gapura.benditandayusaputra.io dari origin https://phish.localhost (pola Adversary-in-the-Middle).
+
+Jawaban browser: SecurityError
+
+The relying party ID is not a registrable domain suffix of, nor equal to the current domain. Subsequently, an attempt to fetch the .well-known/webauthn resource of the claimed RP ID failed.
+
+Passkey terikat ke alamat asli, jadi browser menolak memberikannya. Tidak ada kata sandi yang bisa dicuri dan tidak ada asersi yang sampai ke penyerang.
+signCount passkey Sari sebelum [13], sesudah [13]: tidak ada asersi yang dibuat
+
+# 2026-12-03 10:55:17 WIB
+origin: https://phish.localhost, rpId diminta: gapura.benditandayusaputra.io
+Penjelasan simulasi
+
+Halaman ini meminta passkey untuk gapura.benditandayusaputra.io dari origin https://phish.localhost (pola Adversary-in-the-Middle).
+
+Jawaban browser: SecurityError
+
+The relying party ID is not a registrable domain suffix of, nor equal to the current domain. Subsequently, an attempt to fetch the .well-known/webauthn resource of the claimed RP ID failed.
+
+Passkey terikat ke alamat asli, jadi browser menolak memberikannya. Tidak ada kata sandi yang bisa dicuri dan tidak ada asersi yang sampai ke penyerang.
+signCount passkey Sari sebelum [18], sesudah [18]: tidak ada asersi yang dibuat
+
+# 2026-12-03 10:57:39 WIB
+origin: https://phish.localhost, rpId diminta: gapura.benditandayusaputra.io
+Penjelasan simulasi
+
+Halaman ini meminta passkey untuk gapura.benditandayusaputra.io dari origin https://phish.localhost (pola Adversary-in-the-Middle).
+
+Jawaban browser: SecurityError
+
+The relying party ID is not a registrable domain suffix of, nor equal to the current domain. Subsequently, an attempt to fetch the .well-known/webauthn resource of the claimed RP ID failed.
+
+Passkey terikat ke alamat asli, jadi browser menolak memberikannya. Tidak ada kata sandi yang bisa dicuri dan tidak ada asersi yang sampai ke penyerang.
+signCount passkey Sari sebelum [23], sesudah [23]: tidak ada asersi yang dibuat
+
+# 2026-12-03 10:59:35 WIB
+origin: https://phish.localhost, rpId diminta: gapura.benditandayusaputra.io
+Penjelasan simulasi
+
+Halaman ini meminta passkey untuk gapura.benditandayusaputra.io dari origin https://phish.localhost (pola Adversary-in-the-Middle).
+
+Jawaban browser: SecurityError
+
+The relying party ID is not a registrable domain suffix of, nor equal to the current domain. Subsequently, an attempt to fetch the .well-known/webauthn resource of the claimed RP ID failed.
+
+Passkey terikat ke alamat asli, jadi browser menolak memberikannya. Tidak ada kata sandi yang bisa dicuri dan tidak ada asersi yang sampai ke penyerang.
+signCount passkey Sari sebelum [28], sesudah [28]: tidak ada asersi yang dibuat
+
+# 2026-12-03 11:01:26 WIB
+origin: https://phish.localhost, rpId diminta: gapura.benditandayusaputra.io
+Penjelasan simulasi
+
+Halaman ini meminta passkey untuk gapura.benditandayusaputra.io dari origin https://phish.localhost (pola Adversary-in-the-Middle).
+
+Jawaban browser: SecurityError
+
+The relying party ID is not a registrable domain suffix of, nor equal to the current domain. Subsequently, an attempt to fetch the .well-known/webauthn resource of the claimed RP ID failed.
+
+Passkey terikat ke alamat asli, jadi browser menolak memberikannya. Tidak ada kata sandi yang bisa dicuri dan tidak ada asersi yang sampai ke penyerang.
+signCount passkey Sari sebelum [33], sesudah [33]: tidak ada asersi yang dibuat
+
+# 2026-12-03 11:04:07 WIB
+origin: https://phish.localhost, rpId diminta: gapura.benditandayusaputra.io
+Penjelasan simulasi
+
+Halaman ini meminta passkey untuk gapura.benditandayusaputra.io dari origin https://phish.localhost (pola Adversary-in-the-Middle).
+
+Jawaban browser: SecurityError
+
+The relying party ID is not a registrable domain suffix of, nor equal to the current domain. Subsequently, an attempt to fetch the .well-known/webauthn resource of the claimed RP ID failed.
+
+Passkey terikat ke alamat asli, jadi browser menolak memberikannya. Tidak ada kata sandi yang bisa dicuri dan tidak ada asersi yang sampai ke penyerang.
+signCount passkey Sari sebelum [38], sesudah [38]: tidak ada asersi yang dibuat
+
+# 2026-12-03 11:05:58 WIB
+origin: https://phish.localhost, rpId diminta: gapura.benditandayusaputra.io
+Penjelasan simulasi
+
+Halaman ini meminta passkey untuk gapura.benditandayusaputra.io dari origin https://phish.localhost (pola Adversary-in-the-Middle).
+
+Jawaban browser: SecurityError
+
+The relying party ID is not a registrable domain suffix of, nor equal to the current domain. Subsequently, an attempt to fetch the .well-known/webauthn resource of the claimed RP ID failed.
+
+Passkey terikat ke alamat asli, jadi browser menolak memberikannya. Tidak ada kata sandi yang bisa dicuri dan tidak ada asersi yang sampai ke penyerang.
+signCount passkey Sari sebelum [43], sesudah [43]: tidak ada asersi yang dibuat
+
+# 2026-12-03 11:07:50 WIB
+origin: https://phish.localhost, rpId diminta: gapura.benditandayusaputra.io
+Penjelasan simulasi
+
+Halaman ini meminta passkey untuk gapura.benditandayusaputra.io dari origin https://phish.localhost (pola Adversary-in-the-Middle).
+
+Jawaban browser: SecurityError
+
+The relying party ID is not a registrable domain suffix of, nor equal to the current domain. Subsequently, an attempt to fetch the .well-known/webauthn resource of the claimed RP ID failed.
+
+Passkey terikat ke alamat asli, jadi browser menolak memberikannya. Tidak ada kata sandi yang bisa dicuri dan tidak ada asersi yang sampai ke penyerang.
+signCount passkey Sari sebelum [48], sesudah [48]: tidak ada asersi yang dibuat
+
