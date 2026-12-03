@@ -1,3 +1,5 @@
 # Skrip shell harus LF agar berjalan di Linux.
 *.sh text eol=lf
 deploy/wazuh/integrations/custom-gapura text eol=lf
+# Bukti bertanda tangan: byte harus persis sama di setiap checkout (tanpa konversi akhir baris).
+bukti/** -text

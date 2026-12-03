@@ -13,7 +13,6 @@ laporan/build/
 .env
 evidence/.venv/
 .percobaan/
-bukti/bench/raw*/*.json.gz
 bukti/tmp/
 bukti/ss/dev/
 laporan/build/
