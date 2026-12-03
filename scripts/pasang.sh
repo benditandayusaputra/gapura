@@ -10,7 +10,7 @@ DIGEST=$(docker inspect --format '{{index .RepoDigests 0}}' $REF 2>/dev/null | s
 [ -n "$DIGEST" ] || { echo "image $REF tidak ditemukan di registry lokal"; exit 2; }
 VREF=localhost:5000/gapura/${IMG%%:*}@$DIGEST
 echo "$ cosign verify --key cosign.pub --insecure-ignore-tlog=true $VREF"
-if docker run --rm --network container:gapura-registry-1 -v "$W/bukti/kunci":/k:ro gcr.io/projectsigstore/cosign:v3.1.6 \
+if docker run --rm --network container:gapura-registry-1 -v "$W/.secrets/cosign/cosign.pub":/k/cosign.pub:ro gcr.io/projectsigstore/cosign:v3.1.6 \
      verify --key /k/cosign.pub --insecure-ignore-tlog=true "$VREF" > /tmp/cosign.$$ 2>&1; then
   cat /tmp/cosign.$$ | head -5
   if [ "${PASANG_DRY:-0}" = 1 ]; then
